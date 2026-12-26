@@ -1,7 +1,32 @@
 [
-{"version": "1.4", "archivo": "raulquiz-5.apk", "novedades": "Islas, escenas y mapa con dibujos propios, frutas del derecho y del revés, verdadero o falso, y spoilers por arco."},
-{"version": "1.3", "archivo": "raulquiz-4.apk", "novedades": "Ocho modos nuevos (casos, infiltrado, supervivencia, experto...), logros, fuente en las preguntas y botón de reportar."},
-{"version": "1.2", "archivo": "raulquiz-3.apk", "novedades": "La historia en 24 capítulos, hasta el 1202 del manga, 257 preguntas y botón para activar o quitar los spoilers."},
-{"version": "1.1", "archivo": "raulquiz-2.apk", "novedades": "Seis niveles que se desbloquean, modo Tres vidas, 185 preguntas, 26 adivinanzas y 19 misterios."},
-{"version": "1.0", "archivo": "raulquiz-1.apk", "novedades": "Primera versión."}
+ {
+  "version": "1.5",
+  "archivo": "raulquiz-6.apk",
+  "novedades": "Perfil de pirata con tus aciertos, récords y evolución. Repaso de las preguntas que fallas. Copia de seguridad para recuperar tu partida o pasarla a otro móvil. Spoilers por arco o por capítulo exacto. Capítulo del manga en cada pregunta. 12 logros nuevos, 7 de ellos secretos. Tu partida se conserva."
+ },
+ {
+  "version": "1.4",
+  "archivo": "raulquiz-5.apk",
+  "novedades": "Islas, escenas y mapa con dibujos propios, frutas del derecho y del revés, verdadero o falso, y spoilers por arco."
+ },
+ {
+  "version": "1.3",
+  "archivo": "raulquiz-4.apk",
+  "novedades": "Ocho modos nuevos (casos, infiltrado, supervivencia, experto...), logros, fuente en las preguntas y botón de reportar."
+ },
+ {
+  "version": "1.2",
+  "archivo": "raulquiz-3.apk",
+  "novedades": "La historia en 24 capítulos, hasta el 1202 del manga, 257 preguntas y botón para activar o quitar los spoilers."
+ },
+ {
+  "version": "1.1",
+  "archivo": "raulquiz-2.apk",
+  "novedades": "Seis niveles que se desbloquean, modo Tres vidas, 185 preguntas, 26 adivinanzas y 19 misterios."
+ },
+ {
+  "version": "1.0",
+  "archivo": "raulquiz-1.apk",
+  "novedades": "Primera versión."
+ }
 ]
