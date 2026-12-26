@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.11",
+  "archivo": "raulquiz-12.apk",
+  "novedades": "Respuestas falsas sin spoilers: cada una se filtra según el capítulo hasta el que has leído. En la Travesía, la nota sale solo de las preguntas válidas: las anuladas ni penalizan ni cuentan como acierto. Los niveles que ya tenías abiertos se conservan."
+ },
+ {
   "version": "1.10",
   "archivo": "raulquiz-11.apk",
   "novedades": "Contenido corregido: Shuri y Gunko, los Seraphim, los años de Roger, el combate contra Kaido en la azotea y el nombre de Kabaji. El límite de spoilers empieza ahora en el capítulo 1 e incluye todos los arcos. Las preguntas de La historia también se pueden reportar. La Travesía explica cómo puntúan las preguntas anuladas. Tu partida se conserva."
