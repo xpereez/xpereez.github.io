@@ -68,7 +68,7 @@ button:disabled{opacity:.55}
 <p id="aviso" class="ancho" role="alert" hidden></p>
 <form id="f" hidden>
   <div class="ancho fila">
-    <textarea id="t" rows="1" maxlength="4000" aria-label="Tu petición" placeholder="Escribe tu petición"></textarea>
+    <textarea id="t" rows="1" aria-label="Tu petición" placeholder="Escribe tu petición"></textarea>
     <button id="b">Enviar</button>
   </div>
 </form>
@@ -78,7 +78,8 @@ const $=id=>document.getElementById(id);
 const guarda={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let clave=location.hash.slice(1)||guarda.get("raulquiz-clave")||"";
 const ESTADOS={pendiente:"Recibida",aprobada:"En marcha",hecha:"Respondida",rechazada:"No se hará"};
-const ERRORES={clave_no_valida:"Este enlace no funciona. Pide uno nuevo a quien te lo pasó.",limite_diario:"Has llegado al máximo de 40 peticiones en 24 horas. Prueba más tarde.",texto_no_valido:"Escribe un mensaje de hasta 4000 caracteres."};
+const ERRORES={clave_no_valida:"Este enlace no funciona. Pide uno nuevo a quien te lo pasó.",limite_diario:"Has llegado al máximo de 40 peticiones en 24 horas. Prueba más tarde.",texto_no_valido:"Tu mensaje es demasiado largo para enviarlo de una vez. Divídelo en dos."};
+const MAX=20000,num=n=>n.toLocaleString("es-ES");
 let firma="",envio=null,bloqueada=false;
 
 async function rpc(fn,datos){
@@ -137,9 +138,13 @@ async function carga(){
   catch(e){falla(e,"No hay conexión. Lo vuelvo a intentar en unos segundos.")}
 }
 function alto(){const t=$("t");t.style.height="auto";t.style.height=t.scrollHeight+2+"px"}
-$("t").addEventListener("input",()=>{alto();guarda.set("raulquiz-borrador",$("t").value);envio=null});
+// Avisa antes de enviar: nunca se recorta el texto
+function largo(){const n=$("t").value.trim().length,pasa=n>MAX;if(pasa||cortado)avisa(pasa?"Tu mensaje tiene "+num(n)+" letras y caben "+num(MAX)+". Divídelo en dos para que llegue entero.":"");cortado=pasa}
+let cortado=false;
+$("t").addEventListener("input",()=>{alto();largo();guarda.set("raulquiz-borrador",$("t").value);envio=null});
 $("f").addEventListener("submit",async ev=>{
   ev.preventDefault();const texto=$("t").value.trim();if(!texto||$("b").disabled)return;
+  if(texto.length>MAX)return largo();
   envio??=crypto.randomUUID();$("b").disabled=true;$("t").readOnly=true;
   try{
     await rpc("enviar_mensaje",{p_envio:envio,p_texto:texto});
@@ -150,7 +155,7 @@ $("f").addEventListener("submit",async ev=>{
 addEventListener("hashchange",()=>location.reload());
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)carga()});
 setInterval(()=>{if(!document.hidden&&!$("b").disabled)carga()},20000);
-$("t").value=guarda.get("raulquiz-borrador")||"";
+$("t").value=guarda.get("raulquiz-borrador")||"";largo();
 if(clave)carga();else{bloqueada=true;avisa("Abre el enlace completo que te han pasado.")}
 </script>
 </body>
