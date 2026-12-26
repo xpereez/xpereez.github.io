@@ -1,2 +1,5 @@
-[{"version":"1.1","archivo":"raulquiz-2.apk","novedades":"Seis niveles que se desbloquean, modo Tres vidas, 185 preguntas, 26 adivinanzas y 19 misterios."},
-{"version":"1.0","archivo":"raulquiz-1.apk","novedades":"Primera versión."}]
+[
+{"version": "1.2", "archivo": "raulquiz-3.apk", "novedades": "La historia en 24 capítulos, hasta el 1202 del manga, 257 preguntas y botón para activar o quitar los spoilers."},
+{"version": "1.1", "archivo": "raulquiz-2.apk", "novedades": "Seis niveles que se desbloquean, modo Tres vidas, 185 preguntas, 26 adivinanzas y 19 misterios."},
+{"version": "1.0", "archivo": "raulquiz-1.apk", "novedades": "Primera versión."}
+]
