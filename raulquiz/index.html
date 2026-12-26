@@ -61,7 +61,7 @@ button:disabled{opacity:.55}
 <main id="zona">
   <div id="vacio" class="ancho" hidden>
     <p><strong>Aquí le pides cosas a Claude para la app.</strong></p>
-    <p>Escribe qué quieres añadir, cambiar o arreglar. Cuando se apruebe tu petición, Claude la hace y te responde aquí.</p>
+    <p>Escribe qué quieres añadir, cambiar o arreglar. Verás enseguida que ha llegado, y Claude te responde aquí cuando esté lista.</p>
   </div>
   <ul id="lista" class="ancho" aria-live="polite"></ul>
 </main>
@@ -77,7 +77,7 @@ const API="https://djnwjgvtmpjydvjsaxum.supabase.co/rest/v1/rpc/", KEY="sb_publi
 const $=id=>document.getElementById(id);
 const guarda={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let clave=location.hash.slice(1)||guarda.get("raulquiz-clave")||"";
-const ESTADOS={pendiente:"Esperando aprobación",aprobada:"Aprobada, en marcha",hecha:"Respondida",rechazada:"No aprobada"};
+const ESTADOS={pendiente:"Recibida",aprobada:"En marcha",hecha:"Respondida",rechazada:"No se hará"};
 const ERRORES={clave_no_valida:"Este enlace no funciona. Pide uno nuevo a quien te lo pasó.",limite_diario:"Has llegado al máximo de 40 peticiones en 24 horas. Prueba más tarde.",texto_no_valido:"Escribe un mensaje de hasta 4000 caracteres."};
 let firma="",envio=null,bloqueada=false;
 
