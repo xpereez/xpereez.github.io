@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.15",
+  "archivo": "raulquiz-16.apk",
+  "novedades": "Tu aventura pirata: un solo nivel para toda la app. Todos los modos suman experiencia, y al subir ganas berries y cartas. Desaparecen las temporadas, que eran otro sistema de puntos aparte. Estadísticas más cortas y cuánto sabes de cada tema. Tu nivel de partida cuenta lo que ya has jugado."
+ },
+ {
   "version": "1.14",
   "archivo": "raulquiz-15.apk",
   "novedades": "Mucho más sencilla. Cuatro apartados abajo: Inicio, Jugar, Explorar y Mi pirata. En Jugar hay seis opciones y dentro de cada una, tres como mucho. Los modos que se parecían se han juntado o se han quitado. Conservas tu progreso, tus berries, tus logros y tus cartas."
