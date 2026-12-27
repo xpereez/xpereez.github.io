@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.33",
+  "archivo": "raulquiz-34.apk",
+  "novedades": "Aventura: el capitán Morgan, jefe de Shells Town, con dos fases, y el modo difícil de esa isla. Los marines se giran antes, cortan hacia atrás si te pones a su espalda y hacia arriba si saltas por encima."
+ },
+ {
   "version": "1.32",
   "archivo": "raulquiz-33.apk",
   "novedades": "Aventura: segunda isla, Shells Town (primera parte), con marines que se cubren, cañones, elevadores y un escondite. Modo difícil más duro: ataques encadenados, golpes del jefe que quitan 2 y sin carne en la pelea. El resumen separa los récords de normal y difícil."
