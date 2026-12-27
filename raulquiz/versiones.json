@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.13",
+  "archivo": "raulquiz-14.apk",
+  "novedades": "Cada pregunta dice ahora si su respuesta está comprobada en la fuente oficial, y cuál es, o si está pendiente. 17 preguntas nuevas sacadas de los capítulos 1, 2, 3, 1200, 1201 y 1202. Corregidas varias de Elbaph y la de Toko."
+ },
+ {
   "version": "1.12",
   "archivo": "raulquiz-13.apk",
   "novedades": "Inicio nuevo y barra inferior con Jugar, Explorar, Progresar y Mi pirata. Las partidas se guardan y puedes continuarlas. Aviso antes de salir, tutorial corto, reglas en cada modalidad y centro de ayuda. Berries mejor explicados, adivinanzas al azar, reto diario fijo todo el día y menos preguntas repetidas."
