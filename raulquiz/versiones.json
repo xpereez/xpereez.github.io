@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.19",
+  "archivo": "raulquiz-20.apk",
+  "novedades": "176 respuestas más contrastadas con One Piece Wiki. Corregidas tres preguntas y textos que afirmaban de más: Oars Jr., Barbanegra y Zunesha."
+ },
+ {
   "version": "1.18",
   "archivo": "raulquiz-19.apk",
   "novedades": "Quiz clásico: elige cuántas preguntas quieres, de 5 a 30. Con la dificultad en Cualquiera, va saliendo al azar. Y ninguna pregunta se repite hasta que han salido todas las del tema y la dificultad que elijas, aunque cierres la app."
