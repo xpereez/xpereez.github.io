@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.23",
+  "archivo": "raulquiz-24.apk",
+  "novedades": "Primera prueba de Grand Line Adventure, el juego de plataformas: Jugar, Aventuras. Moverse, saltar, atacar, esquivar y un recorrido corto de la Isla del Amanecer, sin enemigos todavía. Al llegar al barco sale un resumen con los FPS para copiar."
+ },
+ {
   "version": "1.22",
   "archivo": "raulquiz-23.apk",
   "novedades": "Ajuste de la 1.21: el capítulo solo sale en las respuestas contrastadas cuando la referencia es del mismo arco. Lo demás, igual."
