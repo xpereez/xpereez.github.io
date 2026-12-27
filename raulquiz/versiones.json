@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.20",
+  "archivo": "raulquiz-21.apk",
+  "novedades": "Aspecto nuevo en toda la app: tarjetas limpias, botones más grandes, un color para cada tema y animaciones cortas. Sonidos nuevos para tocar, acertar, fallar, berries, cartas, fin de ronda, logros y subir de nivel. Efectos y música se controlan por separado en Mi pirata, Ajustes, y el altavoz de Inicio lo silencia todo. La música viene apagada. Ahora siempre ves cuánto te falta para el siguiente nivel."
+ },
+ {
   "version": "1.19",
   "archivo": "raulquiz-20.apk",
   "novedades": "176 respuestas más contrastadas con One Piece Wiki. Corregidas tres preguntas y textos que afirmaban de más: Oars Jr., Barbanegra y Zunesha."
