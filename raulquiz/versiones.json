@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.16",
+  "archivo": "raulquiz-17.apk",
+  "novedades": "Solo correcciones. Repasadas una por una todas las preguntas que faltaban por comprobar y corregidos doce textos: explicaciones inexactas, pistas poco claras y nombres que no coincidían con la edición española."
+ },
+ {
   "version": "1.15",
   "archivo": "raulquiz-16.apk",
   "novedades": "Tu aventura pirata: un solo nivel para toda la app. Todos los modos suman experiencia, y al subir ganas berries y cartas. Desaparecen las temporadas, que eran otro sistema de puntos aparte. Estadísticas más cortas y cuánto sabes de cada tema. Tu nivel de partida cuenta lo que ya has jugado."
