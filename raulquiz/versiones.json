@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.22",
+  "archivo": "raulquiz-23.apk",
+  "novedades": "Ajuste de la 1.21: el capítulo solo sale en las respuestas contrastadas cuando la referencia es del mismo arco. Lo demás, igual."
+ },
+ {
   "version": "1.21",
   "archivo": "raulquiz-22.apk",
   "novedades": "217 respuestas más contrastadas con su capítulo, de Arabasta a Impel Down. Ya son 640 de 969. Corregidas las explicaciones de Yokozuna y del primer cartel de Nami."
