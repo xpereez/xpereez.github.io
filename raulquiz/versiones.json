@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.14",
+  "archivo": "raulquiz-15.apk",
+  "novedades": "Mucho más sencilla. Cuatro apartados abajo: Inicio, Jugar, Explorar y Mi pirata. En Jugar hay seis opciones y dentro de cada una, tres como mucho. Los modos que se parecían se han juntado o se han quitado. Conservas tu progreso, tus berries, tus logros y tus cartas."
+ },
+ {
   "version": "1.13",
   "archivo": "raulquiz-14.apk",
   "novedades": "Cada pregunta dice ahora si su respuesta está comprobada en la fuente oficial, y cuál es, o si está pendiente. 17 preguntas nuevas sacadas de los capítulos 1, 2, 3, 1200, 1201 y 1202. Corregidas varias de Elbaph y la de Toko."
