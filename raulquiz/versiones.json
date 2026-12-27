@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.18",
+  "archivo": "raulquiz-19.apk",
+  "novedades": "Quiz clásico: elige cuántas preguntas quieres, de 5 a 30. Con la dificultad en Cualquiera, va saliendo al azar. Y ninguna pregunta se repite hasta que han salido todas las del tema y la dificultad que elijas, aunque cierres la app."
+ },
+ {
   "version": "1.17",
   "archivo": "raulquiz-18.apk",
   "novedades": "17 casos nuevos en Casos por resolver: ya son 28. Favoritos: toca la estrella de un modo para tenerlo en Inicio, y guarda también preguntas y cartas. Las preguntas guardadas se pueden volver a jugar. Y 203 respuestas contrastadas en One Piece Wiki, sobre todo de Elbaph, Egghead, Wano y Dressrosa, con varias corregidas."
