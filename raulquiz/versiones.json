@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.12",
+  "archivo": "raulquiz-13.apk",
+  "novedades": "Inicio nuevo y barra inferior con Jugar, Explorar, Progresar y Mi pirata. Las partidas se guardan y puedes continuarlas. Aviso antes de salir, tutorial corto, reglas en cada modalidad y centro de ayuda. Berries mejor explicados, adivinanzas al azar, reto diario fijo todo el día y menos preguntas repetidas."
+ },
+ {
   "version": "1.11",
   "archivo": "raulquiz-12.apk",
   "novedades": "Respuestas falsas sin spoilers: cada una se filtra según el capítulo hasta el que has leído. En la Travesía, la nota sale solo de las preguntas válidas: las anuladas ni penalizan ni cuentan como acierto. Los niveles que ya tenías abiertos se conservan."
