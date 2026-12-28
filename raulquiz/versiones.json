@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.53",
+  "archivo": "raulquiz-54.apk",
+  "novedades": "Mapa nuevo del RPG: Rumbo al Baratie. Un viaje a bordo del Going Merry con el cañón de proa, una pelea en cubierta, un rato para explorar el barco y las tablas del mar, y un barco de la Marina al que hay que devolverle los cañonazos. Trae dos desafíos, tres medallas, un recuerdo escondido, música propia y modo difícil. Se abre al terminar el bosque de Syrup."
+ },
+ {
   "version": "1.52",
   "archivo": "raulquiz-53.apk",
   "novedades": "Corregido: el botón atrás del móvil podía dejar la partida colgada entre jefe y jefe en Los grandes enemigos."
