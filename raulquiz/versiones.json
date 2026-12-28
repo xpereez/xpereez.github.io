@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.52",
+  "archivo": "raulquiz-53.apk",
+  "novedades": "Corregido: el botón atrás del móvil podía dejar la partida colgada entre jefe y jefe en Los grandes enemigos."
+ },
+ {
   "version": "1.51",
   "archivo": "raulquiz-52.apk",
   "novedades": "Orange Town tiene tres desvíos: un tendedero de saltos, un refugio bajo la calle y una ruta por los tejados, con cofres dorados y un montacargas que se abre desde arriba."
