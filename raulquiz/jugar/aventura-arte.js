@@ -318,6 +318,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   creaLG1(txt,hoja,uno);
   creaLG2(txt,hoja,uno);
   creaDR1(txt,hoja,uno);
+  creaDR2(txt,hoja,uno);
   creab(txt,hoja,uno);
 //</creas>
   // Fondos que se repiten: cielo, nubes, isla con molinos y dos filas de selva
@@ -938,6 +939,31 @@ function creaDR1(txt,hoja,uno){hoja("lapin",44,30,JABALI,lapin);hoja("soldadow",
   uno("munecon",40,56,x=>{ovalo(x,NIEVE2,20,42,18,14);ovalo(x,NIEVE,18,39,14,11);ovalo(x,NIEVE2,20,20,12,12);ovalo(x,NIEVE,18,18,9,9);r(x,TINTA,17,15,2,3);r(x,TINTA,24,15,2,3);linea(x,"#ff8a3a",21,20,30,21,3);r(x,"#d0564a",9,28,22,4);r(x,"#d0564a",27,30,4,12);r(x,"#c0463a",10,4,20,6);r(x,"#c0463a",14,0,12,6);linea(x,"#5a3b24",4,34,-2,24,2)});
   uno("rec_drum_snow",32,32,x=>{r(x,"#d0564a",4,10,24,8);r(x,"#b04038",4,16,24,3);r(x,"#d0564a",18,16,7,13);for(const a of[8,14,20])r(x,"#fff",a,10,3,8);r(x,"#fff",18,22,7,2);for(let i=0;i<4;i++)r(x,"#fff",18+i*2,29,1,2)});
   uno("bufanda3",24,20,x=>{r(x,"#d0564a",2,6,18,6);r(x,"#d0564a",13,10,5,9);for(const a of[5,10,15])r(x,"#fff",a,6,2,6)})}
+// ---------- Drum, la montaña. Wapol y su montura, el castillo, los cuervos, los carámbanos y Sanji fuera de combate ----------
+// Wapol: ancho, con la mandíbula de hierro y una capa de piel (132 x 104)
+const wapolT=tipo({W:132,H:104,pierna:20,torso:38,br:24,brazo:10,hombro:22,paso:9,abre:12,gp:10,piel:"#e8b48e",manga:"#7a4f9a",manga2:"#5f3b7c",pant:"#4a4566",pant2:"#3a3550",bota:"#8a5a3c",
+  detras:(x,cx,h,p,cad)=>{ovalo(x,"#f4efe2",cx-10,h+22,31,25);for(let i=0;i<7;i++)ovalo(x,i%2?"#d9d0ba":"#f4efe2",cx-38+i*8,h+44-Math.abs(i-3),5,6)},
+  cuerpo:(x,cx,h,p,cad)=>{ovalo(x,"#7a4f9a",cx,h+20,27,23);ovalo(x,"#96689a",cx+8,h+15,15,13);ovalo(x,"#c9c2d9",cx+7,h+24,15,15);for(let i=0;i<3;i++)r(x,"#d9b25a",cx+6,h+14+i*8,4,4);r(x,"#d9b25a",cx-24,cad-6,48,6);r(x,"#f4efe2",cx-20,h-2,42,8)},
+  cabeza:(x,cx,h,p)=>{h-=20;ovalo(x,"#e8b48e",cx+4,h+7,16,13);r(x,"#6a4a86",cx-13,h-5,30,7);for(const a of[-11,-2,7,14]){linea(x,"#d9b25a",cx+a,h-5,cx+a+1,h-12,4)}r(x,"#d9b25a",cx-13,h-3,31,3);ovalo(x,"#6a4a86",cx-12,h+2,5,6);
+    const j=p.boca?12:0;r(x,"#8a93ad",cx-7,h+10+j,27,9);r(x,"#b8c0d4",cx-7,h+10+j,27,2);r(x,"#59607a",cx-7,h+17+j,27,2);if(j){r(x,"#5a1f1b",cx-5,h+8,24,j+2);r(x,"#d0707a",cx-1,h+6+j,16,4);for(let i=0;i<5;i++)r(x,"#fff",cx-4+i*5,h+8,4,4)}for(let i=0;i<5;i++)r(x,"#e9f0f6",cx-5+i*5,h+(j?j+6:10),4,5);
+    if(p.e==="x"){for(const a of[3,12]){linea(x,TINTA,cx+a,h,cx+a+4,h+4,1);linea(x,TINTA,cx+a+4,h,cx+a,h+4,1)}}else for(const a of[2,11]){r(x,"#fff",cx+a,h,6,5);r(x,TINTA,cx+a+3,h+1,3,3);linea(x,TINTA,cx+a-1,h-(a<5?3:1),cx+a+7,h-(a<5?1:3),2)}r(x,"#c98a62",cx+9,h+5,5,3)}});
+const WAPOLS=GESTOS.concat([{b:4,l:7,a1:[.5,-.9],a2:[-.6,-.8],boca:1,p1:8,p2:-8},{b:2,a1:[.7,.1],a2:[.4,.2]}]);
+// Un hipopótamo peludo, que es como viaja Wapol (110 x 62)
+const hipo=(x,ox,p)=>{const b=p.b||0,cx=ox+48;for(const[a,q]of[[-26,p.q||0],[-8,-(p.q||0)],[12,p.q||0],[28,-(p.q||0)]])r(x,"#a89a86",cx+a+q,44,11,16);ovalo(x,"#d9cdb8",cx,32+b,40,18);ovalo(x,"#f4efe2",cx-3,25+b,34,10);for(let i=0;i<9;i++)linea(x,"#f4efe2",cx-34+i*8,40+b,cx-37+i*8,49+b,4);ovalo(x,"#c9b8a4",cx+42,27+b,18,14);ovalo(x,"#b8a590",cx+52,32+b,10,9);r(x,"#5a3b44",cx+55,27+b,3,3);r(x,TINTA,cx+38,19+b,3,4);r(x,"#fff",cx+48,39+b,4,5);ovalo(x,"#c9b8a4",cx+32,13+b,5,4);r(x,"#c0463a",cx-14,15+b,28,8);r(x,"#d9b25a",cx-14,21+b,28,3)};
+const cuervon=(x,ox,p)=>{const cx=ox+22,y=16,C="#3a4460",C2="#59668a";for(const d of[-1,1]){x.fillStyle=d<0?C:C2;x.beginPath();x.moveTo(cx-5,y);x.lineTo(cx+d*20,y+p.a);x.lineTo(cx+d*11,y+6);x.lineTo(cx+5,y+4);x.fill()}ovalo(x,C,cx,y+2,8,5);ovalo(x,C2,cx+8,y-2,5,5);r(x,"#e2b04a",cx+12,y-2,6,3);r(x,"#fff",cx+8,y-4,3,3);r(x,"#c92f22",cx+9,y-3,2,2);r(x,NIEVE,cx-5,y-3,8,2);linea(x,C,cx-7,y+3,cx-14,y+5,4)};
+function creaDR2(txt,hoja,uno){hoja("wapol",132,104,WAPOLS,wapolT);hoja("hipo",110,62,[{},{b:1,q:3}],hipo);hoja("cuervon",44,32,[{a:-11},{a:1},{a:10}],cuervon);
+  uno("sanjid",40,22,x=>{r(x,"#23202c",8,8,20,8);r(x,"#23202c",24,12,13,4);r(x,"#5a3b24",34,11,5,6);r(x,"#eebb92",2,8,8,7);r(x,"#f0cf5a",0,5,10,5);r(x,"#f0cf5a",0,9,3,5);r(x,TINTA,6,11,2,1);linea(x,"#23202c",12,15,16,20,3)});
+  uno("carambano",16,34,x=>{for(let i=0;i<32;i+=2){const w=Math.max(2,14-i*.42);r(x,"#9fd0ea",8-w/2,i,w,2);r(x,"#d8f2ff",8-w/2,i,w*.4,2)}r(x,NIEVE,0,0,16,3)});
+  uno("canto",24,22,x=>{ovalo(x,"#445270",12,12,11,9);ovalo(x,"#6a7a9a",10,9,8,6);r(x,NIEVE,5,3,11,3)});
+  uno("aristas",64,64,x=>{r(x,"#6f7f9c",0,0,64,64);for(const[a,b,w,c]of[[4,6,16,"#7c8caa"],[30,2,20,"#64748f"],[10,28,24,"#64748f"],[44,24,16,"#7c8caa"],[0,48,14,"#7c8caa"],[26,46,22,"#7c8caa"],[52,50,10,"#64748f"]]){r(x,c,a,b,w,10);r(x,"#5a6a88",a,b+10,w,2)}},0);
+  // El castillo de cerca y su puerta
+  uno("castillod",260,230,x=>{const P="#a9b8d0",P2="#8798b6",P3="#6f81a2";r(x,P,30,80,200,150);for(let y=84;y<230;y+=14)for(let a=30+(y%28?0:12);a<226;a+=26)r(x,P2,a,y,24,2);r(x,P2,30,80,40,150);for(const[a,w,y]of[[6,46,40],[208,46,30],[106,50,6]]){r(x,P,a,y,w,230-y);r(x,P2,a,y,w*.35,230-y);for(let i=0;i<4;i++)r(x,P3,a+i*w/4,y-8,w/7,10);for(let i=0;i<w;i+=2)r(x,"#59668a",a+i,y-10-Math.min(i,w-i)*.9,2,4+Math.min(i,w-i)*.9);ovalo(x,NIEVE,a+w/2,y-8,w*.6,5);r(x,"#ffe08a",a+w/2-4,y+18,8,13)}
+    ovalo(x,"#59668a",131,176,30,34);r(x,"#59668a",101,176,60,54);r(x,"#7d5431",106,176,50,54);ovalo(x,"#7d5431",131,178,25,28);for(let i=0;i<6;i++)r(x,"#5a3b24",106+i*9,152+Math.abs(i-2.5)*6,2,80);r(x,"#d9b25a",124,196,4,8);r(x,"#d9b25a",134,196,4,8);r(x,NIEVE,30,76,200,6);for(let i=0;i<14;i++)r(x,NIEVE,32+i*14,80,8,4+i%3*4)});
+  uno("manaza",70,120,x=>{linea(x,"#8a5a3c",44,0,36,70,30);linea(x,"#a8764f",38,0,30,70,10);ovalo(x,"#8a5a3c",32,86,22,18);for(const a of[14,26,38,50])linea(x,"#8a5a3c",a,92,a-3,112,9);ovalo(x,"#a8764f",26,80,10,7);for(let i=0;i<8;i++)linea(x,"#a8764f",30+i%4*8,14+i*8,27+i%4*8,22+i*8,2)});
+  uno("columnas",480,170,x=>{for(const[a,w,y]of[[34,34,50],[112,26,96],[196,38,72],[286,24,110],[340,32,40],[410,40,84],[462,20,104]]){for(let j=y;j<170;j+=2){const u=w/2+(j-y)*.07+Math.sin(j*.3)*1.5;r(x,"#8da2c2",a-u,j,u*2,2);r(x,"#7288aa",a-u,j,u*.6,2)}ovalo(x,NIEVE,a,y,Math.round(w*.62),6);for(let i=0;i<4;i++)r(x,NIEVE,a-w/2+i*w/4,y+3,4,5+i%2*6)}},0);
+  uno("patal",34,40,x=>{linea(x,"#dfeaf6",16,40,18,16,17);linea(x,"#ffffff",14,40,16,16,9);ovalo(x,"#ffffff",18,13,12,10);for(const a of[8,15,22,28])linea(x,"#59678a",a,8,a+(a-18)*.2,0,3)});
+  uno("frascor",18,26,x=>{r(x,"#8a5a3c",6,0,6,5);r(x,"#cfe9f5",4,5,10,3);r(x,"#a8d4ea",1,8,16,17);r(x,"#e6f7ff",3,10,3,12);r(x,"#fff3d0",5,13,10,8);r(x,"#8a5a3c",7,15,3,4);r(x,"#8a5a3c",11,15,3,4)});
+  uno("rec_drum_peak",32,32,x=>{r(x,"#8a5a3c",12,3,8,6);r(x,"#cfe9f5",10,8,12,4);r(x,"#a8d4ea",6,12,20,18);r(x,"#e6f7ff",9,14,3,14);r(x,"#fff3d0",11,17,13,9);r(x,"#8a5a3c",13,19,4,5);r(x,"#8a5a3c",18,19,4,5)})}
 function creab(txt,hoja,uno){
   // El barquito de papel de Mila, dibujado con tiza
   uno("barquito",20,14,x=>{const c="#fff9e6",o="#5b4a3a88";linea(x,o,1,9,19,9,3);linea(x,o,10,1,4,8,3);linea(x,o,10,1,16,8,3);x.fillStyle=c;x.beginPath();x.moveTo(10,1);x.lineTo(16,8);x.lineTo(4,8);x.fill();x.beginPath();x.moveTo(1,8);x.lineTo(19,8);x.lineTo(15,13);x.lineTo(5,13);x.fill();linea(x,"#c9bfa0",10,2,10,8,1);linea(x,"#c9bfa0",5,10,15,10,1)});
