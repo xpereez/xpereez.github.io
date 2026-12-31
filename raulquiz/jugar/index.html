@@ -168,7 +168,7 @@ const SAGAS=[
   ["Reverse Mountain",["reverse_mountain"]],
   ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
   ["Little Garden",["little_garden_jungle","little_garden_wax"]],
-  ["Drum",["drum_snow","drum_peak"]]];
+  ["Drum",["drum_snow","drum_peak","drum_castle"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -283,6 +283,12 @@ MAPA({id:"drum_peak",nombre:"Drum, la montaña",arco:"dr",tema:"nieve",mejoras:2
   dificil:"Más soldados, más rocas y el hielo aguanta menos. Llegar arriba da 180 millones de berries",
   ruta:"Nami arde de fiebre y Sanji no se levanta. La doctora vive arriba del todo.",
   hoja:[11,124,"La doctora ha bajado esta noche. Le ha quitado la tos a Teo y a cambio se ha llevado la mesa, dos sillas y el gorro de dormir de mi padre. Teo quería saber cuántos años tiene. Ella ha dicho que está en la flor de la vida. Me he quedado sin silla para reírme. Mila."]});
+MAPA({id:"drum_castle",nombre:"Drum, el castillo",arco:"dr",tema:"nieve",mejoras:21,cielo:["#46568a","#c9b8dc","#ffd4e6"],
+  silueta:[[0,26,40,2],[8,8,24,18],[5,2,7,24],[28,0,7,26],[16,-4,8,30],[17,-9,2,5],[21,-9,2,5]],
+  trae:"Un castillo lleno de nieve, un médico que se esconde al revés y un rey que se come lo que pilla",
+  dificil:"Más balas contra la bandera y Wapol no deja casi huecos. Vencerlo da 220 millones de berries",
+  ruta:"Alguien te ha metido en una cama. Huele a medicina y a ciruelas.",
+  hoja:[11,18,"Nos vamos mañana. Esta noche ha nevado de color rosa. Teo ha sacado la lengua y dice que sabe a nieve normal. Luego se ha quedado callado mucho rato, mirando. Yo no lloro. Es que hace frío. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -361,7 +367,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.80";
+const VERSION="1.81";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
