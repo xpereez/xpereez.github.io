@@ -162,7 +162,7 @@ details{background:var(--mar2);border-radius:var(--r);padding:0 16px}summary{pad
 // Para añadir una isla: un archivo partes/mapas/<id>.js (su ficha MAPA y su NU), su dibujo en partes/mapas/<id>-arte.js, y su id en el sitio que le toque de SAGAS.
 // El id no se cambia nunca: con él se guardan las partidas. El orden sí se puede cambiar.
 const SAGAS=[
-  ["East Blue",["dawn_coast","shells_town","orange_town","orange_circus","syrup_village","syrup_forest","baratie_voyage","baratie_restaurant","baratie_krieg"]],
+  ["East Blue",["dawn_coast","shells_town","orange_town","orange_circus","syrup_village","syrup_forest","baratie_voyage","baratie_restaurant","baratie_duel","baratie_krieg"]],
   ["Conomi y Arlong Park",["cocoyashi_village","arlong_courtyard","arlong_tower"]],
   ["Loguetown",["loguetown_city","loguetown_scaffold"]],
   ["Reverse Mountain",["reverse_mountain"]],
@@ -208,6 +208,10 @@ MAPA({id:"baratie_restaurant",nombre:"El Baratie",arco:"ba",silueta:"baratie",te
   dificil:"Fogones más rápidos, hachazos seguidos y un jefe que no da respiro. Vencerlo da 240 millones de berries",
   ruta:"No pises las rejillas de los fogones cuando brillan.",
   hoja:[103,14,"Me recogió un cocinero con una pierna de palo. No quiso cobrarme. Un chico rubio me llenó el plato dos veces, sin preguntar, y se enfadó cuando le di las gracias."]});
+MAPA({id:"baratie_duel",nombre:"El duelo",largo:"El Baratie, el duelo",arco:"ba",silueta:"cruz",tema:"baratie",mejoras:12,aparte:1,
+  trae:"Zoro contra el mejor espadachín del mundo. Aparte: no hace falta para seguir",
+  dificil:"Hay que aguantarle más, y no perdona ni un despiste",
+  ruta:"Este no se gana pegando más. Se para, y entonces se pega."});
 MAPA({id:"baratie_krieg",nombre:"El Baratie, segunda parte",largo:"El Baratie, Krieg",arco:"ba",silueta:"galeon",tema:"baratie",mejoras:12,
   trae:"Los restos del galeón, el hombre demonio y Don Krieg",
   dificil:"Bolas de hierro sin descanso, más púas y menos tiempo para la máscara. Entre los dos jefes dan 440 millones de berries",
@@ -255,6 +259,10 @@ MAPA({id:"whisky_zoro_battle",nombre:"Whisky Peak, cien contra uno",arco:"wp",si
   hoja:[99,18,"Encontré la cruz. Lleva mi nombre, y es letra de Teo. Debajo no hay nadie: hay medio mapa y una nota. «Si creen que has muerto, dejarán de buscarte. Me metí con gente mala, hermana. Sigue el mapa entero, que yo voy delante». Ya no discutimos por el lado. Queda una carta por entregar, y sé a quién."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
+// El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
+const PREVIO=i=>{let j=i-1;while(j>0&&MAPAS[j].aparte)j--;return j};
+// El primer mapa sin terminar: antes los de la historia que los que van aparte; -1 si no falta ninguno
+const PORHACER=ya=>{const i=MAPAS.findIndex((m,k)=>!m.aparte&&!ya(k));return i<0?MAPAS.findIndex((_,k)=>!ya(k)):i};
 // Partidas de antes de la 1.72: los mapas iban por letra y por puesto. Estas dos listas no se tocan
 const LEGADO=[["","dawn_coast"],["s","shells_town"],["o","orange_town"],["b","orange_circus"],["y","syrup_village"],["k","syrup_forest"],["m","baratie_voyage"],["r","baratie_restaurant"],["g","baratie_krieg"],["c","cocoyashi_village"],["a","arlong_courtyard"],["l","arlong_tower"],["t","loguetown_city"],["w","loguetown_scaffold"],["h","reverse_mountain"],["p","whisky_welcome"],["q","whisky_zoro_battle"]];
 const RETOS_LEGADO="a1,s1,o1,c1,y1,k1,a2,s2,o2,c2,y2,k2,m1,m2,r1,r2,g1,g2,cc1,cc2,ap1,ap2,l1,l2,t1,t2,w1,w2,h1,h2,p1,p2,q1,q2".split(",");
@@ -327,7 +335,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.73";
+const VERSION="1.74";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -520,18 +528,19 @@ ciudad:[[0,24,40,4],[1,12,9,12],[0,10,11,2],[12,7,7,17],[11,5,9,2],[21,14,8,10],
 patibulo:[[0,25,40,3],[8,9,24,2],[10,11,2,14],[28,11,2,14],[14,16,12,1],[15,11,1,14],[24,11,1,14],[19,-1,2,10],[16,3,8,2]],
 montana:[[0,25,40,3],[4,19,32,6],[8,13,24,6],[12,7,16,6],[16,1,3,6],[21,1,3,6],[35,11,3,14],[34,8,5,3]],
 cactus:[[0,24,40,4],[4,8,5,16],[0,12,4,3],[0,8,2,4],[9,14,4,3],[11,10,2,4],[17,16,9,8],[16,13,11,3],[30,5,6,19],[26,10,4,3],[26,6,2,4],[36,13,4,3],[38,9,2,4]],
+cruz:[[0,25,40,3],[17,-3,6,28],[8,6,24,5],[18,-1,1,24],[2,20,10,5],[28,20,10,5]],
 luna:[[0,24,40,4],[2,15,9,9],[1,12,11,3],[13,18,8,6],[12,15,10,3],[29,9,5,15],[25,13,4,3],[25,9,2,4],[34,15,4,3],[36,11,2,4],[14,0,8,2],[12,2,12,5],[14,7,8,2]]};
 const sil_=(k,cl)=>{const e=h("span",{cl:"sil "+(cl||"")});e.innerHTML='<svg viewBox="0 -4 40 32" shape-rendering="crispEdges" aria-hidden="true">'+(SIL[k]||SIL.isla).map(([x,y,w,a])=>`<rect x="${x}" y="${y}" width="${w}" height="${a}"/>`).join("")+"</svg>";return e};
 const SAGAS_=SAGAS.map(([t,l])=>[t,l.filter(k=>k in IX).map(k=>IX[k])]).filter(s=>s[1].length);
 let abiertas=null;
 const seNombra=i=>!!E.nom&&E.limite>=TRAMOS[MAPAS[i].arco][0];
-function porSagas(a,H,p,otra){const D=modoDificil,V=i=>a[(D?"vd":"v")+NIVELES_[i][0]],abre=i=>D?H("v"+NIVELES_[i][0]):!i||H("v"+NIVELES_[i][0])||H("vd"+NIVELES_[i][0])||H("v"+NIVELES_[i-1][0])||H("vd"+NIVELES_[i-1][0]);
-  let sig=NIVELES_.findIndex((x,i)=>abre(i)&&!V(i)&&(D||!NIVELES_.slice(i+1).some(y=>H("v"+y[0]))));const aqui=p?p.i:sig<0?NIVELES_.length-1:sig;if(!abiertas)abiertas=new Set([SAGAS_.findIndex(s=>s[1].includes(aqui))]);
+function porSagas(a,H,p,otra){const D=modoDificil,V=i=>a[(D?"vd":"v")+NIVELES_[i][0]],abre=i=>D?H("v"+NIVELES_[i][0]):!i||H("v"+NIVELES_[i][0])||H("vd"+NIVELES_[i][0])||H("v"+NIVELES_[PREVIO(i)][0])||H("vd"+NIVELES_[PREVIO(i)][0]);
+  let sig=NIVELES_.findIndex((x,i)=>abre(i)&&!V(i)&&!MAPAS[i].aparte&&(D||!NIVELES_.slice(i+1).some(y=>H("v"+y[0]))));const aqui=p?p.i:sig<0?NIVELES_.length-1:sig;if(!abiertas)abiertas=new Set([SAGAS_.findIndex(s=>s[1].includes(aqui))]);
   const faltan=NIVELES_.some((x,i)=>!abre(i));
   return[...SAGAS_.map(([t,l],n)=>{const ab=l.filter(abre),ce=l.filter(i=>!abre(i)),he=l.filter(V).length;
     if(!ab.length)return h("div",{cl:"saga cerrada"},h("div",{cl:"sagat"},h("span",{cl:"tx"},h("b",{textContent:seNombra(l[0])?t:"Saga "+(n+1)}),h("span",{textContent:l.length===1?"Un mapa por descubrir":l.length+" mapas por descubrir"})),h("span",{cl:"fila_"},...l.map(i=>sil_(MAPAS[i].silueta,"no")))));
     const si=abiertas.has(n),b=h("button",{cl:"sagat",on:()=>{if(si)abiertas.delete(n);else abiertas.add(n);const y=scrollY;isla();scrollTo(0,y)}},h("span",{cl:"tx"},h("b",{textContent:t}),h("span",{textContent:he+" de "+l.length+(D?" en difícil. ":" superados. ")+"Medallas: "+l.reduce((m,i)=>m+Aventura.medallas(i),0)+" de "+l.length*3})),h("span",{cl:"flecha",textContent:"›"}));b.setAttribute("aria-expanded",si);
-    return h("div",{cl:"saga"+(si?" abierta":"")},b,si?h("div",{cl:"lista"},...ab.map(i=>{const[k,nom,nuevo,duro]=NIVELES_[i],v=V(i);return h("button",{cl:"tj mapa "+(i===sig&&!p?"p":D?"c-eni":"c-mun"),on:otra(D?1:0,i)},sil_(MAPAS[i].silueta),h("span",{cl:"tx"},h("b",{textContent:(i+1)+". "+nom}),h("span",{textContent:v?Aventura.reloj(a[(D?"mtd":"mt")+k])+" · "+Aventura.medallas(i)+" de 3 medallas":D?duro:nuevo})))}),
+    return h("div",{cl:"saga"+(si?" abierta":"")},b,si?h("div",{cl:"lista"},...ab.map(i=>{const[k,nom,nuevo,duro]=NIVELES_[i],v=V(i);return h("button",{cl:"tj mapa "+(i===sig&&!p?"p":D?"c-eni":"c-mun"),on:otra(D?1:0,i)},sil_(MAPAS[i].silueta),h("span",{cl:"tx"},h("b",{textContent:MAPAS[i].aparte?nom:(i+1-MAPAS.slice(0,i).filter(q=>q.aparte).length)+". "+nom}),h("span",{textContent:v?Aventura.reloj(a[(D?"mtd":"mt")+k])+" · "+Aventura.medallas(i)+" de 3 medallas":D?duro:nuevo})))}),
       ce.length?h("div",{cl:"porver"},...ce.map(i=>h("div",{cl:"velado"},sil_(MAPAS[i].silueta,"no"),h("b",{textContent:i+1}),seNombra(i)?h("span",{textContent:NIVELES_[i][1]}):null))):null):null)}),
     faltan&&!D?h("button",{cl:"mini",textContent:E.nom?"Ocultar los nombres de lo que falta":"Ver los nombres de lo que falta",on:()=>{E.nom=E.nom?0:1;guarda();const y=scrollY;isla();scrollTo(0,y)}}):null]}
 // Inicio: la aventura ocupa el sitio principal; el nivel ya está en la barra de abajo

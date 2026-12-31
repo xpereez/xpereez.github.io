@@ -302,6 +302,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   uno("arbol",90,120,x=>{r(x,"#6b432b",38,50,12,68);r(x,"#8a5a38",40,50,4,68);linea(x,"#6b432b",44,66,66,48,5);ovalo(x,"#2f7340",44,36,38,24);ovalo(x,"#2f7340",24,48,20,15);ovalo(x,"#2f7340",66,48,20,14);ovalo(x,"#46974a",40,29,30,16);ovalo(x,"#46974a",64,44,14,8);ovalo(x,"#76bd55",36,21,18,8);ovalo(x,"#76bd55",20,42,9,5)});
   uno("flor",10,14,x=>{r(x,"#3f8a3d",4,6,2,7);r(x,"#f7f3ff",3,2,4,4);r(x,"#ffc94d",4,3,2,2)});
 //<creas>
+  crea17(txt,hoja,uno);
   crea8(txt,hoja,uno);
   crea9(txt,hoja,uno);
   crea10(txt,hoja,uno);
@@ -459,7 +460,7 @@ function sala(txt,w,a,q){const k="sala"+q+"_"+w+"_"+a;if(txt.exists(k))return k;
   else{for(let y=0;y<a;y+=12)for(let i=0;i<w;i+=12){r(x,"#dfeaf0",i,y,12,12);r(x,"#b9cdd8",i,y+11,12,1);r(x,"#b9cdd8",i+11,y,1,12)}for(let y=0;y<a;y+=24)r(x,"#7fb0c8",0,y,w,2);for(let i=26;i<w-60;i+=120){r(x,"#7d5431",i,62,74,4);for(let j=0;j<4;j++){const g=i+8+j*18;r(x,"#59607a",g,66,1,8);ovalo(x,["#c8733a","#59607a","#8a93ad","#c8733a"][j],g,79,6,5)}for(let j=0;j<5;j++)r(x,["#d9402c","#f2d15a","#5fae4a","#fff","#a8794d"][j],i+6+j*13,54,7,8)}r(x,"#59607a",0,0,w,8);for(let i=70;i<w;i+=120){r(x,"#8a93ad",i,8,26,30);r(x,"#59607a",i-6,34,38,7)}}
   txt.addCanvas(k,x.canvas);return k}
 //<piezas>
-// ---------- Jefes hechos por piezas: cada uno pone medidas, colores, cabeza y armas; los gestos son comunes ----------
+// ---------- Lo común para dibujar personajes con gestos. Lo usan todos los mapas nuevos ----------
 // Cuadros: 0-1 en guardia, 2 coge impulso, 3 golpe o carrera, 4 alza, 5 aplasta, 6 se agacha, 7 en el aire, 8 mareado, 9 vencido, 10 grita, 11 lanza
 const GESTOS=[{a1:[.8,.5],a2:[-.7,.7]},{b:1,a1:[.8,.62],a2:[-.7,.6],p1:3,p2:-3},{b:2,l:-3,a1:[-.8,-.2],a2:[-.5,.6],p1:4,p2:-4},{b:3,l:5,a1:[1.35,0],a2:[-.9,.2],p1:9,p2:-10,boca:1},{b:-1,l:-1,a1:[.25,-1.3],a2:[-.45,-1.1],p1:3,p2:-3},{b:5,l:4,a1:[1.15,.75],a2:[.9,.85],p1:8,p2:-6,boca:1},{b:9,a1:[.7,.8],a2:[-.8,.7],p1:6,p2:-6},{a1:[.9,-.6],a2:[-.9,-.6],p1:6,p2:-6,s1:-6,s2:-3,boca:1},{b:5,l:1,a1:[.6,1.1],a2:[-.7,1.1],p1:4,p2:-5,e:"x"},{b:14,a1:[.9,.6],a2:[-1,.6],p1:11,p2:-11,e:"x"},{a1:[1,-.7],a2:[-1,-.7],boca:1},{a1:[1.15,-.35],a2:[-.5,.4],p1:5,p2:-5}];
 const tipo=D=>(x,ox,p)=>{const b=Math.min(p.b||0,D.pierna-6),l=p.l||0,c0=ox+D.W/2,F=D.H-2,cx=c0+l,cad=F-D.pierna+b,h=cad-D.torso,q=D.br;if(p.g){x.save();x.translate(c0,h+D.torso);x.rotate(p.g);x.translate(-c0,-h-D.torso)}
@@ -468,6 +469,24 @@ const tipo=D=>(x,ox,p)=>{const b=Math.min(p.b||0,D.pierna-6),l=p.l||0,c0=ox+D.W/
   for(const[d,z,s,c]of[[-1,p.p2||0,p.s2||0,D.pant2],[1,p.p1||0,p.s1||0,D.pant]]){const f=[c0+d*D.abre+z,F-4+s];miembro(x,c,[cx+d*D.paso,cad-1],f,d,D.gp);r(x,D.bota,f[0]-D.gp/2-1,f[1],D.gp+4,5)}
   D.cuerpo(x,cx,h,p,cad);D.cabeza(x,cx,h,p);if(D.arma)D.arma(x,m,p);miembro(x,D.manga,[cx+D.hombro,h+4],m,1,D.brazo,mano);if(D.delante)D.delante(x,cx,h,p,cad,m,n);if(p.g)x.restore()};
 const ojos=(x,a,b,p,d=5,c="#fff")=>{for(const i of[0,d])if(p.e==="x"){linea(x,TINTA,a+i,b,a+i+2,b+2,1);linea(x,TINTA,a+i+2,b,a+i,b+2,1)}else{r(x,c,a+i,b,3,3);r(x,TINTA,a+i+1,b,2,3)}};
+// ---------- El duelo. Ojos de Halcón de jugador contrario (150 x 114): cuchillo al principio, espada negra después ----------
+const espadaN=(x,q,a,k=1)=>{const u=Math.cos(a),v=Math.sin(a),P=(d,s)=>[q[0]+u*d-v*s,q[1]+v*d+u*s],L=(c,d1,s1,d2,s2,g)=>linea(x,c,...P(d1,s1),...P(d2,s2),g);L("#5a2a30",-9,0,3,0,3);L("#d9b25a",4,-9*k,4,9*k,3);L("#fbe49a",4,-5*k,4,5*k,1);L("#17161f",6,0,50*k,0,6);L("#3b3a52",8,-2,48*k,-1,1);L("#c3cad8",8,3,46*k,2,1)};
+const cuchillo17=(x,q,a)=>{const u=Math.cos(a),v=Math.sin(a);linea(x,"#d9b25a",q[0]+v*3,q[1]-u*3,q[0]-v*3,q[1]+u*3,2);linea(x,"#c3cad8",q[0]+u*2,q[1]+v*2,q[0]+u*13,q[1]+v*13,2);linea(x,"#fff",q[0]+u*3,q[1]+v*3-1,q[0]+u*11,q[1]+v*11-1,1)};
+const halconj=tipo({W:150,H:114,pierna:25,torso:19,br:14,brazo:4,hombro:7,paso:3,abre:5,gp:5,piel:"#e3b490",manga:"#23202c",manga2:"#17151f",pant:"#e8e2d2",pant2:"#c9c0aa",bota:"#23202c",
+  detras:(x,cx,h,p,cad)=>{for(let i=0;i<27;i++)r(x,i<20?"#23202c":"#17151f",cx-11-i*.15,h+1+i,20+i*.3,1);for(let i=0;i<20;i++)r(x,"#7d2430",cx-11-i*.12,h+3+i,3,1);if(!p.neg)espadaN(x,[cx-13,h+27],-1.02,.92)},
+  cuerpo:(x,cx,h,p,cad)=>{const S="#e3b490";r(x,"#23202c",cx-8,h,17,19);r(x,S,cx-2,h,8,14);r(x,"#cf9a74",cx+1,h+4,1,9);r(x,"#d9b25a",cx+1,h+3,2,6);r(x,"#d9b25a",cx,h+5,4,2);r(x,"#7d2430",cx-7,cad-5,15,6);r(x,"#a8323f",cx-7,cad-5,15,2);r(x,"#7d2430",cx+3,cad,4,8)},
+  cabeza:(x,cx,h,p)=>{const S="#e3b490",N="#23202c";h-=13;r(x,S,cx-4,h+2,11,12);r(x,N,cx-6,h+1,3,11);r(x,N,cx+1,h+11,5,1);r(x,N,cx+3,h+13,2,2);if(p.e==="x"){r(x,TINTA,cx,h+6,3,1);r(x,TINTA,cx+5,h+6,2,1)}else{r(x,"#ffd25a",cx,h+6,3,2);r(x,"#ffd25a",cx+5,h+6,2,2);r(x,TINTA,cx+1,h+6,1,2);r(x,TINTA,cx+5,h+6,1,2);r(x,N,cx-1,h+4,4,1);r(x,N,cx+5,h+4,3,1)}
+    r(x,N,cx-13,h,30,3);r(x,"#3b3448",cx-13,h,30,1);r(x,N,cx-7,h-6,16,7);r(x,"#7d2430",cx-7,h-1,16,1);r(x,"#fff",cx-17,h-8,12,4);r(x,"#d9dce6",cx-20,h-5,9,3);r(x,"#fff",cx-13,h-10,8,3)},
+  arma:(x,q,p)=>p.neg?espadaN(x,q,p.d===undefined?-.8:p.d):cuchillo17(x,q,p.d===undefined?-.8:p.d)});
+// 0 y 1 anda, 2 arma, 3 tajo, 4 alto, 5 bajo, 6 y 7 paso, 8 abierto, 9 inclinado, 10 quieto y mirando, 11 avanza, 12 guardia, 13 tajo que cruza
+const HALCON=[{a1:[.75,.75],a2:[-.4,.95],d:.5},{b:1,a1:[.75,.8],a2:[-.4,.95],p1:4,p2:-4,d:.55},{b:2,l:-2,a1:[-.6,-.5],a2:[-.3,.8],p1:4,p2:-4,d:-2.5},{b:3,l:5,a1:[1.4,.1],a2:[-.7,.5],p1:10,p2:-9,d:.05},{b:0,a1:[.2,-1.35],a2:[-.3,.8],p1:3,p2:-3,d:-1.9},{b:4,l:4,a1:[1.2,.8],a2:[-.7,.6],p1:9,p2:-8,d:.55},{b:6,l:4,a1:[.6,.7],a2:[-.9,.4],p1:11,p2:-9,d:2.6},{b:3,l:3,a1:[.9,.2],a2:[-.9,.2],p1:9,p2:-9,d:2.9},{b:4,l:-3,a1:[.7,1.05],a2:[-.7,1],p1:3,p2:-5,d:1.2,e:"x"},{b:3,a1:[.4,1],a2:[-.5,1],p1:3,p2:-3,d:1.4},{a1:[.35,.95],a2:[-.35,.95],p1:1,p2:-1,d:1.35},{b:2,l:4,a1:[.9,.5],a2:[-.6,.8],p1:7,p2:-7,d:-.2},{a1:[.8,.1],a2:[-.3,.9],p1:2,p2:-2,d:-1.1},{b:4,l:7,a1:[1.3,.5],a2:[-1,.1],p1:14,p2:-13,d:.3}];
+const HALCONES=HALCON.concat(HALCON.map(p=>({...p,neg:1})));
+function crea17(txt,hoja,uno){hoja("halconj",150,114,HALCONES,halconj);
+  uno("tajon",34,96,x=>{for(let i=0;i<92;i++){const u=i/92,w=Math.sin(Math.PI*u)*15;r(x,"#17161f",4+w,2+i,7,1);r(x,"#7fe3a0",9+w,2+i,3,1);r(x,"#e6ffee",12+w,2+i,2,1)}},0);
+  uno("tajob",44,18,x=>{for(let i=0;i<40;i++){const w=Math.sin(Math.PI*i/40)*11;r(x,"#17161f",2+i,16-w,1,3);r(x,"#7fe3a0",2+i,14-w,1,2);r(x,"#e6ffee",2+i,13-w,1,1)}},0);
+  for(const k of["tablac","rec17"])uno(k,k==="tablac"?22:14,k==="tablac"?16:11,x=>{const g=k==="tablac"?1:.64,R=(c,a,b,w,z)=>r(x,c,a*g,b*g,Math.max(1,w*g),Math.max(1,z*g));R("#8a5f3a",2,5,18,8);R("#a8794d",2,5,18,2);R("#6b452a",2,9,14,1);for(let i=0;i<8;i++)R("#efe6d0",16-i*.5,5+i,4+i*.5,1)});
+  uno("galeonp",120,150,x=>{const g=caja(230,150);const C="#8a5f3a",C2="#6b452a";for(let i=0;i<54;i++)r(x,i<4?"#d9b25a":i%12<2?C2:C,8+Math.round(i*.5),94+i,78-Math.round(i*.35),1);linea(x,"#5f3d25",50,94,30,14,5);for(let i=0;i<40;i++)r(x,i%9<1?"#cfc6b4":"#efe6d0",16-Math.round(i*.1),24+i,44-Math.round(Math.sin(i)*2),1);for(let i=0;i<54;i++)r(x,"#efe6d0",84+Math.round(i*.15),94+i,3,1)})}
+// ---------- Jefes hechos por piezas: cada uno pone medidas, colores, cabeza y armas; los gestos son comunes ----------
 // Sanji de jugador: pega solo con las piernas. pt: la pierna que golpea, desde la cadera; inv: cabeza abajo, apoyado en las manos
 function sanjij(x,ox,p){const S="#f0bf98",S2="#cf9468",N="#23232f",N2="#3a3a52",R="#f2d15a",R2="#c9a23c";
   if(p.inv){const cx=ox+22;miembro(x,N,[cx-2,26],[cx-6,36],-1,3,q=>r(x,S,q[0]-2,q[1],4,2));miembro(x,N,[cx+2,26],[cx+6,36],1,3,q=>r(x,S,q[0]-2,q[1],4,2));r(x,S,cx-4,27,9,7);r(x,R,cx-5,31,11,4);r(x,R,cx-5,27,3,6);r(x,N,cx-5,15,10,12);r(x,"#5a8fc8",cx,21,4,6);for(const d of p.inv===2?[-1,1]:[1,-1]){const q=[cx+d*(p.inv===2?12:19),d>0===(p.inv===2)?8:11];miembro(x,d>0?N2:N,[cx+d*2,16],q,0,4,z=>r(x,"#15151d",z[0]-2,z[1]-2,5,4))}for(let i=0;i<9;i++)r(x,"#ffd25a",cx+(p.inv===2?-20:-22)+i*5,4+Math.abs(i-4),3,1);return}
