@@ -103,7 +103,7 @@ function rey(x,ox,q){const V="#2f8f8a",V2="#1f6670",V3="#63c3a8",cx=ox+50,ab=[0,
 function cuello(x){ovalo(x,"#1f6670",16,15,15,13);ovalo(x,"#2f8f8a",16,13,13,10);r(x,"#63c3a8",6,8,18,3);r(x,"#d9573c",13,0,6,5);r(x,"#1f6670",5,19,22,3)}
 
 // Suelos: una tira de baldosas de 16
-const BALDOSAS=["nada","hierba","tierra","tierra2","izq","der","tabla","muelle","poste","roca","grieta","roca2","raiz","adoquin","piedra","piedra2","caja","teja","calle","ladrillo","ladrillo2","cubierta","casco","tejado","azulejo"];
+const BALDOSAS=["nada","hierba","tierra","tierra2","izq","der","tabla","muelle","poste","roca","grieta","roca2","raiz","adoquin","piedra","piedra2","caja","teja","calle","ladrillo","ladrillo2","cubierta","casco","tejado","azulejo","risco","risco2","panza"];
 function baldosas(){const x=caja(16*BALDOSAS.length,16),T="#7b4f32",T2="#64402b",T3="#94653f",G="#5fae4a",G2="#3f8a3d",G3="#9ad65c";
   const tierra=(o,s)=>{r(x,T,o,0,16,16);for(let i=0;i<7;i++){const a=(i*37+s*11)%15,b=(i*23+s*7)%14;r(x,i%2?T2:T3,o+a,b,i%3?2:3,1+i%2)}};
   tierra(16,1);r(x,G,16,0,16,5);r(x,G3,16,0,16,1);for(let i=0;i<8;i++)r(x,G2,16+i*2,4,1,[2,3,1,3,2,1,3,2][i]);r(x,G3,19,1,1,2);r(x,G3,27,1,1,2);
@@ -123,7 +123,7 @@ function baldosas(){const x=caja(16*BALDOSAS.length,16),T="#7b4f32",T2="#64402b"
   r(x,"#8a5f3a",336,0,16,16);r(x,"#d0a06c",336,0,16,3);r(x,"#a8794d",336,3,16,5);r(x,"#5f3d25",336,8,16,2);r(x,"#5f3d25",343,0,1,8);r(x,"#5f3d25",351,0,1,8);
   r(x,"#4f8a68",352,0,16,16);r(x,"#5f9e78",352,1,16,6);r(x,"#43785a",352,7,16,1);r(x,"#43785a",352,15,16,1);r(x,"#5f9e78",352,9,16,5);r(x,"#8cc79c",352,1,16,1);r(x,"#33614a",358,3,1,1);r(x,"#33614a",364,11,1,1);
   r(x,"#c8553a",368,0,16,16);for(let y=0;y<16;y+=5)for(let a=0;a<16;a+=8){r(x,"#a8412a",368+a,y+4,8,1);r(x,"#a8412a",368+(a+(y%2?4:0))%16,y,1,4)}r(x,"#e58462",368,0,16,2);
-  for(let y=0;y<16;y+=8)for(let a=0;a<16;a+=8)r(x,(a+y)%16?"#59607a":"#dfe5ee",384+a,y,8,8);r(x,"#8a93ad",384,0,16,2);return x.canvas}
+  for(let y=0;y<16;y+=8)for(let a=0;a<16;a+=8)r(x,(a+y)%16?"#59607a":"#dfe5ee",384+a,y,8,8);r(x,"#8a93ad",384,0,16,2);for(const[k,su]of[[25,1],[26,0]]){const a=k*16;r(x,"#9a5a46",a,0,16,16);for(const[b,c,w]of[[1,4,5],[9,3,6],[4,9,7],[12,10,4],[0,13,4]])r(x,"#b87558",a+b,c,w,2),r(x,"#7d4536",a+b,c+2,w,1);r(x,"#7d4536",a+7,6,1,3);if(su){r(x,"#d9a184",a,0,16,3);r(x,"#eec2a4",a,0,16,1);r(x,"#7d4536",a+3,3,2,1);r(x,"#7d4536",a+11,3,3,1)}}{const a=432;r(x,"#b85a68",a,0,16,16);r(x,"#cf7480",a+1,1,6,5);r(x,"#cf7480",a+9,2,6,6);r(x,"#cf7480",a+2,9,8,5);r(x,"#cf7480",a+12,10,3,5);r(x,"#e39aa0",a+2,2,3,1);r(x,"#e39aa0",a+10,3,3,1);r(x,"#e39aa0",a+4,10,4,1)}return x.canvas}
 
 // Marine raso con sable: 48 x 40, mira a la derecha. Cuadros: guardia (2), sable en alto, tajo, sin guardia y herido
 function marine(x,ox,p){const b=p.b||0,l=p.l||0,cx=ox+22+l,h=9+b,S="#eebb92",S2="#c98a62",BL="#f4f4ee",BL2="#c9cfda",AZ="#3a6fb5",sable=(q,d)=>{linea(x,"#e9f0f6",q[0],q[1],q[0]+d[0],q[1]+d[1],2);linea(x,"#a9b8c8",q[0]+1,q[1]+1,q[0]+d[0]+1,q[1]+d[1]+1,1);r(x,"#f0c63f",q[0]-2,q[1]-2,5,4)};
@@ -308,6 +308,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   crea11(txt,hoja,uno);
   crea12(txt,hoja,uno);
   crea13(txt,hoja,uno);
+  crea14(txt,hoja,uno);
   creab(txt,hoja,uno);
 //</creas>
   // Fondos que se repiten: cielo, nubes, isla con molinos y dos filas de selva
@@ -646,6 +647,39 @@ function crea13(txt,hoja,uno){const en=(k,w,h,d,f)=>uno(k,w,h,x=>{x.translate(0,
   en("dragon",46,56,6,x=>{const cx=22;for(let i=0;i<40;i++)r(x,i%7<2?"#2f5a45":"#3f7a5a",cx-9-i*.2,8+i,19+i*.4,1);r(x,"#23202c",cx-6,46,6,3);r(x,"#23202c",cx+3,46,6,3);ovalo(x,"#3f7a5a",cx,8,10,10);r(x,"#d9a27a",cx-1,4,9,10);r(x,TINTA,cx+1,7,2,2);r(x,TINTA,cx+5,7,2,2);r(x,"#a8412a",cx-1,8,2,6);r(x,"#7d1f1b",cx+2,12,5,1)});
   en("barrilv",26,30,0,x=>{ovalo(x,"#a8794d",13,5,10,4);for(let i=0;i<22;i++)r(x,i===4||i===16?"#59607a":i%2?"#8a5f3a":"#7d5431",3-Math.sin(i/22*3.14)*1.6,5+i,20+Math.sin(i/22*3.14)*3.2,1)});
   for(const k of["astillap","rec13"])uno(k,k==="rec13"?12:20,k==="rec13"?13:16,x=>{const g=k==="rec13"?.6:1;linea(x,"#6b4a30",2*g,13*g,16*g,4*g,k==="rec13"?3:5);linea(x,"#a8794d",3*g,11*g,15*g,3*g,1);linea(x,"#ffe98a",12*g,10*g,17*g,2*g,1)})}
+// ---------- 14: Reverse Mountain, Laboon y el Cabo Gemelo ----------
+function crea14(txt,hoja,uno){
+  uno("flujo",32,8,x=>{r(x,"rgba(120,196,236,.85)",0,2,32,6);r(x,"#d9f2ff",0,1,32,2);for(const[a,b,w]of[[2,4,9],[17,5,8],[10,6,6],[25,3,5]])r(x,"#fff",a,b,w,1)});
+  uno("espuma",26,8,x=>{ovalo(x,"#ffffffcc",13,5,12,3);ovalo(x,"#fff",9,4,5,2);ovalo(x,"#fff",18,4,4,2)});
+  uno("farallon",480,150,x=>{const h=i=>46+Math.sin(i*.021)*22+Math.sin(i*.052+1)*11+Math.sin(i*.13)*4;for(let i=0;i<480;i+=2){const y=Math.round((h(i)*(480-i)+h(i-480)*i)/480);r(x,"#a4644f",i,y,2,150-y);r(x,"#c98a6c",i,y,2,3);if(i%14<4)r(x,"#8d5342",i,y+10,2,150-y-10);if((i*7)%46<6)r(x,"#b87558",i,y+24,2,60)}});
+  uno("pezvol",26,18,x=>{ovalo(x,"#2f6f9f",13,10,10,5);ovalo(x,"#5aa6d6",13,8,8,3);r(x,"#cfeaf5",8,12,10,2);r(x,"#fff",19,7,3,3);r(x,"#10202c",20,8,2,2);r(x,"#2f6f9f",0,5,4,4);r(x,"#2f6f9f",0,11,4,4);r(x,"#2f6f9f",2,8,3,4);linea(x,"#8fd0f0",11,6,5,0,3);r(x,"#fff",21,12,1,2);r(x,"#fff",23,11,1,2)});
+  uno("rodante",30,30,x=>{ovalo(x,"#5d4a44",15,15,14,14);ovalo(x,"#8a6d60",14,13,12,11);ovalo(x,"#a4826f",11,10,6,5);linea(x,"#5d4a44",8,18,16,22,2);linea(x,"#5d4a44",19,8,23,14,2)});
+  // Laboon de frente, con la frente llena de cicatrices
+  uno("laboon",260,300,x=>{const A="#33424f",C="#3f5262",D="#263340";ovalo(x,A,130,150,126,146);r(x,A,4,150,252,150);ovalo(x,C,130,120,108,104);ovalo(x,A,130,150,112,100);for(const[a,b,c,d,w]of[[70,46,120,96,5],[150,30,120,84,5],[180,58,140,110,6],[96,26,150,66,4],[58,84,104,112,4],[196,92,160,64,4],[112,110,146,128,4],[84,66,62,102,3],[170,110,200,76,3]]){linea(x,"#6d5650",a,b,c,d,w+2);linea(x,"#b08478",a,b,c,d,w-1)}
+    for(const s of[-1,1]){ovalo(x,D,130+s*92,176,15,12);ovalo(x,"#fff",130+s*92,175,11,8);ovalo(x,"#10161c",130+s*90,176,5,6);r(x,"#fff",130+s*90-3,172,3,3);linea(x,D,130+s*92-16,160,130+s*92+16,158+(s>0?-3:3),4)}
+    r(x,D,24,214,212,5);r(x,"#e6ddc8",28,219,204,14);for(let i=0;i<13;i++)r(x,D,28+i*17,219,2,14);r(x,D,24,233,212,4);for(let i=0;i<11;i++)r(x,"#8fa0ab",30+i*20,244,8,56);for(let i=0;i<11;i++)r(x,"#6d7f8b",36+i*20,244,2,56)},0);
+  uno("boca",180,170,x=>{ovalo(x,"#33424f",120,90,116,86);ovalo(x,"#5a1f2c",124,96,98,68);ovalo(x,"#2c0f18",136,96,74,50);ovalo(x,"#c4626e",120,148,80,18);for(let i=0;i<9;i++){r(x,"#efe6d0",42+i*15,30+Math.abs(i-4)*3,9,12);r(x,"#efe6d0",42+i*15,134-Math.abs(i-4)*2,9,9)}},0);
+  // Dentro: un cielo pintado sobre la carne
+  uno("estomago",480,216,x=>{r(x,"#7cc3ee",0,0,480,216);r(x,"#a7dcf5",0,90,480,126);for(const[a,b,k]of[[70,46,20],[220,30,24],[360,60,18],[440,28,14]]){ovalo(x,"#fff",a,b,k*1.7,k*.6);ovalo(x,"#fff",a-k*.6,b-k*.4,k*.8,k*.6);ovalo(x,"#fff",a+k*.5,b-k*.5,k*.9,k*.7)}for(const a of[130,300,410])linea(x,"#fff",a,70,a+6,66,2),linea(x,"#fff",a+6,66,a+12,70,2);
+    for(let i=0;i<480;i+=2){const t=8+Math.sin(i*.039)*5+Math.sin(i*.092)*3;r(x,"#a8505c",i,0,2,t);r(x,"#d98088",i,t,2,3)}for(const a of[24,176,318,466]){linea(x,"#c4626e",a,0,a+(a%3-1)*9,216,7);linea(x,"#e39aa0",a-2,0,a-2+(a%3-1)*9,216,2)}for(const[a,b]of[[96,120],[260,104],[390,132],[210,168]]){r(x,"#c4626e",a,b,16,9);r(x,"#a8505c",a+3,b+2,8,4)}},0);
+  uno("acido",32,40,x=>{r(x,"#c8d85a",0,0,32,40);r(x,"#eef7a0",0,0,32,2);for(const[a,b,w]of[[3,6,8],[18,10,9],[8,20,6],[22,28,7]])r(x,"#dbe87c",a,b,w,2);r(x,"#a9bb3e",0,34,32,6)},0);
+  uno("casita",96,80,x=>{r(x,"#efe0c0",12,34,70,46);r(x,"#c9b48c",12,34,6,46);r(x,"#b5432f",4,28,86,8);r(x,"#d25a40",10,18,74,11);r(x,"#7d5431",40,50,18,30);r(x,"#e2b04a",53,64,2,3);r(x,"#5a3b24",20,46,14,14);r(x,"#9fd6ee",22,48,10,10);r(x,"#5a3b24",64,46,14,14);r(x,"#9fd6ee",66,48,10,10);r(x,"#6a6f7c",66,6,8,14)});
+  uno("palmera",56,84,x=>{linea(x,"#7d5431",26,83,30,30,6);linea(x,"#a8794d",25,83,29,30,2);for(const[a,b]of[[4,30],[8,16],[28,8],[48,14],[54,30]])linea(x,"#4f8f3a",30,28,a,b,5),linea(x,"#7fc04f",30,27,a,b-1,2);ovalo(x,"#7a4a22",28,32,3,3);ovalo(x,"#7a4a22",34,33,3,3)});
+  uno("tumbonac",44,24,x=>{linea(x,"#7d5431",2,8,16,20,3);linea(x,"#7d5431",16,20,40,18,3);r(x,"#7d5431",14,20,3,4);r(x,"#7d5431",36,18,3,6);linea(x,"#e9d9a8",4,6,17,17,3);linea(x,"#e9d9a8",17,17,40,15,3)});
+  // Crocus: la corona de pétalos, gafas y camisa de flores. 44 x 52
+  for(const k of["crocus","crocus2"])uno(k,44,52,x=>{const S="#e0a87c";for(let i=0;i<7;i++){const a=-2.9+i*.45,X=22+Math.cos(a)*14,Y=14+Math.sin(a)*12;ovalo(x,"#d9b23a",X,Y,5,5);ovalo(x,"#f2d56a",X,Y,3,3)}r(x,S,15,7,15,14);r(x,"#fff",13,18,18,7);r(x,"#fff",18,24,8,4);r(x,"#cfd4dc",15,22,14,2);r(x,"#23232f",17,12,6,4);r(x,"#23232f",25,12,6,4);r(x,"#23232f",23,13,2,1);r(x,S,30,15,3,3);r(x,"#c0463a",11,26,22,14);r(x,"#f2d56a",14,29,3,3);r(x,"#f2d56a",25,31,3,3);r(x,"#f2d56a",19,35,3,3);r(x,S,7,27,4,14);r(x,S,33,27,4,14);r(x,"#4a5a78",13,40,8,8);r(x,"#4a5a78",24,40,8,8);r(x,"#7d5431",12,48,9,3);r(x,"#7d5431",24,48,9,3)});
+  uno("mr9",34,48,x=>{const S="#f3c8a4";r(x,"#ffc94d",10,0,14,3);for(const a of[10,16,22])r(x,"#ffc94d",a,-0,2,6);r(x,"#ffc94d",10,4,14,3);r(x,"#d2703a",9,7,16,5);r(x,S,11,10,13,10);r(x,"#23232f",14,13,3,2);r(x,"#23232f",20,13,3,2);r(x,"#23232f",9,14,2,3);r(x,"#23232f",16,17,6,1);r(x,"#7a3f8f",9,21,17,14);r(x,"#fff",15,21,5,10);r(x,"#23232f",16,23,3,6);r(x,"#7a3f8f",5,22,4,11);r(x,"#7a3f8f",26,22,4,11);r(x,S,5,33,4,3);r(x,S,26,33,4,3);r(x,"#e9e2d0",10,35,6,9);r(x,"#e9e2d0",19,35,6,9);r(x,"#23232f",9,44,8,4);r(x,"#23232f",19,44,8,4)});
+  uno("miercoles",38,50,x=>{const S="#f6d0b0",P="#5aa6d6";linea(x,P,10,12,2,34,6);linea(x,"#8fd0f0",9,13,2,30,2);r(x,P,11,3,16,8);r(x,S,13,8,13,11);r(x,P,11,6,4,9);r(x,"#23232f",17,12,2,3);r(x,"#23232f",22,12,2,3);r(x,"#c0565a",18,17,5,1);r(x,"#2f7f6f",13,20,12,9);r(x,S,13,29,12,3);r(x,"#fff",11,31,16,8);r(x,"#d9d2c0",11,37,16,2);r(x,S,9,21,4,11);r(x,S,25,21,4,11);r(x,S,14,39,4,6);r(x,S,21,39,4,6);r(x,"#7d5431",13,44,6,5);r(x,"#7d5431",20,44,6,5)});
+  uno("botecaza",120,54,x=>{for(let y=22;y<46;y++){const d=Math.round((y-22)*.7);r(x,y<26?"#e9e2d0":"#7a3f8f",4+d,y,112-d*2,1)}r(x,"#5a2c6b",22,40,76,3);r(x,"#7d5431",92,2,4,22);r(x,"#23232f",60,12,30,9);r(x,"#4a4f5c",60,12,30,3);r(x,"#23232f",88,10,6,13);r(x,"#7d5431",62,20,14,4)});
+  uno("obus",22,14,x=>{r(x,"#2e323c",4,2,13,10);r(x,"#4a4f5c",4,2,13,3);ovalo(x,"#c0463a",17,7,4,5);r(x,"#ffc94d",0,4,4,6);r(x,"#ff8a3a",2,3,3,8)});
+  uno("faro",96,230,x=>{r(x,"#efe6d0",28,60,40,170);r(x,"#cfc3a4",28,60,8,170);for(const y of[90,140,190])r(x,"#c0463a",28,y,40,22),r(x,"#9a3327",28,y,8,22);r(x,"#5a5f6c",20,54,56,8);r(x,"#ffe98a",32,28,32,26);r(x,"#fff8d0",40,32,16,18);for(const a of[32,46,61])r(x,"#5a5f6c",a,28,3,26);r(x,"#c0463a",26,20,44,9);r(x,"#c0463a",36,12,24,9);r(x,"#5a5f6c",46,2,3,11);r(x,"#5a3b24",40,204,16,26);r(x,"#9fd6ee",44,120,9,11);r(x,"#9fd6ee",44,170,9,11)});
+  uno("compuerta",44,60,x=>{r(x,"#59607a",0,0,44,60);r(x,"#8a91a6",3,3,38,54);r(x,"#6d748a",6,6,32,48);ovalo(x,"#c0463a",22,30,11,11);ovalo(x,"#6d748a",22,30,7,7);linea(x,"#c0463a",12,30,32,30,3);linea(x,"#c0463a",22,20,22,40,3);for(const[a,b]of[[4,4],[37,4],[4,53],[37,53]])r(x,"#e9edf4",a,b,3,3)});
+  // La marca en la frente, en tres trazos: calavera, sombrero y huesos
+  uno("marca0",70,60,x=>{linea(x,"#fff",6,50,64,22,8);linea(x,"#fff",6,22,64,50,8);for(const[a,b]of[[5,20],[8,26],[62,20],[66,26],[4,48],[8,54],[62,54],[66,48]])ovalo(x,"#fff",a,b,5,5)});
+  uno("marca1",70,60,x=>{ovalo(x,"#fff",35,36,18,16);r(x,"#fff",25,46,20,9);ovalo(x,"#23232f",28,38,5,5);ovalo(x,"#23232f",42,38,5,5);r(x,"#23232f",34,43,3,3);for(const a of[29,34,39])r(x,"#23232f",a,50,2,5)});
+  uno("marca2",70,60,x=>{ovalo(x,"#ffc94d",35,24,28,5);ovalo(x,"#ffc94d",35,16,16,12);r(x,"#c0463a",19,17,32,5)});
+  uno("cubopintura",20,18,x=>{r(x,"#8a91a6",3,5,14,12);r(x,"#59607a",3,14,14,3);r(x,"#fff",3,4,14,3);r(x,"#fff",6,7,2,5);r(x,"#fff",13,7,2,3);linea(x,"#59607a",3,5,10,0,1);linea(x,"#59607a",17,5,10,0,1)});
+  for(const k of["canarota","rec14"])uno(k,k==="rec14"?12:22,k==="rec14"?13:18,x=>{const g=k==="rec14"?.6:1;linea(x,"#5a3b24",2*g,15*g,14*g,5*g,k==="rec14"?3:5);linea(x,"#a8794d",3*g,13*g,13*g,4*g,1);linea(x,"#ffe0a8",14*g,2*g,18*g,7*g,2);r(x,"#d9b25a",6*g,9*g,3*g,3*g)})}
 function creab(txt,hoja,uno){
   // El barquito de papel de Mila, dibujado con tiza
   uno("barquito",20,14,x=>{const c="#fff9e6",o="#5b4a3a88";linea(x,o,1,9,19,9,3);linea(x,o,10,1,4,8,3);linea(x,o,10,1,16,8,3);x.fillStyle=c;x.beginPath();x.moveTo(10,1);x.lineTo(16,8);x.lineTo(4,8);x.fill();x.beginPath();x.moveTo(1,8);x.lineTo(19,8);x.lineTo(15,13);x.lineTo(5,13);x.fill();linea(x,"#c9bfa0",10,2,10,8,1);linea(x,"#c9bfa0",5,10,15,10,1)});
