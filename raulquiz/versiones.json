@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.84",
+  "archivo": "raulquiz-85.apk",
+  "novedades": "Drum, la montaña: ya puedes pegar en la subida y abrir los 4 cofres. Castillo: ya no caes en bucle en el agujero de Wapol. El informe se escribe bien en la montaña y en el duelo."
+ },
+ {
   "version": "1.83",
   "archivo": "raulquiz-84.apk",
   "novedades": "Enemigos con ataques propios en cada saga, jefes más difíciles en normal, ya no hay sitio seguro debajo de los jefes, Mr. 3 y la avalancha de Drum más difíciles"
