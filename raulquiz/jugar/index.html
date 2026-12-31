@@ -157,23 +157,130 @@ details{background:var(--mar2);border-radius:var(--r);padding:0 16px}summary{pad
 <script src="datos.js"></script>
 <script src="dibujos.js"></script>
 <script>
+//<registro>
+// REGISTRO DE MAPAS. Todo lo que depende de un mapa sale de aquí: menú, desbloqueos, récords, medallas, retos, recuerdos, bitácora, timón y partida guardada.
+// Para añadir una isla: un archivo partes/mapas/<id>.js (su ficha MAPA y su NU), su dibujo en partes/mapas/<id>-arte.js, y su id en el sitio que le toque de SAGAS.
+// El id no se cambia nunca: con él se guardan las partidas. El orden sí se puede cambiar.
+const SAGAS=[
+  ["East Blue",["dawn_coast","shells_town","orange_town","orange_circus","syrup_village","syrup_forest","baratie_voyage","baratie_restaurant","baratie_krieg"]],
+  ["Conomi y Arlong Park",["cocoyashi_village","arlong_courtyard","arlong_tower"]],
+  ["Loguetown",["loguetown_city","loguetown_scaffold"]],
+  ["Reverse Mountain",["reverse_mountain"]],
+  ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]]];
+const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
+MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
+  trae:"El bosque, la colina y el Señor de la Costa",
+  dificil:"El jefe encadena ataques y no hay carne en la pelea. Vencerlo da 40 millones de berries",
+  ruta:"Paredes con grietas: pégales.",
+  hoja:[77,10,"Me llamo Mila y reparto cartas por mar. Dibujo un barquito en cada sitio donde paro, para saber volver. Hoy he dejado once cartas, y un niño con un sombrero de paja me ha robado el bocadillo."]});
+MAPA({id:"shells_town",nombre:"Shells Town",arco:"rd",silueta:"cuartel",tema:"pueblo",mejoras:4,
+  trae:"El pueblo, la muralla y el capitán Morgan",
+  dificil:"Marines y cañones más rápidos y un Morgan que encadena ataques. Vencerlo da 60 millones de berries",
+  ruta:"Las balas de cañón se devuelven a golpes.",
+  hoja:[141,8,"Aquí la Marina abre las cartas antes de dejarme repartirlas. Las buenas las escondo en el forro de la gorra. Una no lleva dirección. Solo pone: «Para Teo»."]});
+MAPA({id:"orange_town",nombre:"Orange Town",arco:"or",silueta:"jaula",tema:"circo",mejoras:6,
+  trae:"La jaula, Shushu y el domador Mohji",
+  dificil:"Richie salta hasta tres veces seguidas y ruge más. Vencerlo da 60 millones de berries",
+  ruta:"Usa los toldos para subir a los tejados.",
+  hoja:[122,5,"Teo es mi hermano. Pasó por este pueblo hace un mes, con medio mapa en el bolsillo. El otro medio lo tengo yo. Discutimos, y tiramos cada uno de un lado."]});
+MAPA({id:"orange_circus",nombre:"Orange Town, el circo",arco:"or",silueta:"carpa",tema:"circo",mejoras:8,
+  trae:"El cañón, la pista, Kabaji y Buggy el Payaso",
+  dificil:"Kabaji y Buggy encadenan números. Entre los dos dan 140 millones de berries",
+  ruta:"Los trozos de Buggy vuelan por separado. Mira el suelo.",
+  hoja:[1,18,"Pregunto en todas las tabernas. Teo buscaba un barco para cruzar la montaña, la que los ríos suben en vez de bajar. Nadie cruza eso en una barca de remos. Él lo intentaría."]});
+MAPA({id:"syrup_village",nombre:"Aldea de Syrup",arco:"sy",silueta:"aldea",tema:"isla",mejoras:10,
+  trae:"La aldea, el acantilado y una cuesta con aceite",
+  dificil:"Porrazos y tiros más rápidos, y dos jefes que atacan seguidos. Vencerlos da 160 millones de berries",
+  ruta:"No subas la cuesta corriendo: hay tiradores.",
+  hoja:[108,13,"Un niño de nariz larga jura que vienen los piratas. Luego, muy bajito, me ha preguntado si traigo carta de su padre. No la traía. He hecho como que miraba dos veces."]});
+MAPA({id:"syrup_forest",nombre:"Syrup, el bosque",arco:"sy",silueta:"bosque",tema:"bosque",mejoras:12,
+  trae:"El bosque al amanecer, el hipnotizador y su capitán",
+  dificil:"Más ataques seguidos y golpes que quitan 2. Entre los dos jefes dan 280 millones de berries",
+  ruta:"Cuando cuente, dale la espalda.",
+  hoja:[119,10,"Perdí la saca en este bosque una tarde entera. Me la devolvió una niña de la casa grande, con todas las cartas dentro y una flor encima."]});
+MAPA({id:"baratie_voyage",nombre:"Rumbo al Baratie",arco:"ba",silueta:"carabela",tema:"mar",mejoras:12,
+  trae:"Un viaje en barco con cañonazos, una visita inesperada y la Marina",
+  dificil:"Más rocas, espadazos más seguidos y un barco que dispara más deprisa. Entre los dos jefes dan 280 millones de berries",
+  ruta:"Lleva las limas a tiempo y guarda la última bala.",
+  hoja:[15.5,13,"Esto va en una botella. Me queda agua para dos días y setenta cartas por entregar. Si alguien la encuentra: primero las cartas."]});
+MAPA({id:"baratie_restaurant",nombre:"El Baratie",arco:"ba",silueta:"baratie",tema:"baratie",mejoras:12,
+  trae:"El comedor, la cocina en llamas, el tejado roto y un muro de hierro",
+  dificil:"Fogones más rápidos, hachazos seguidos y un jefe que no da respiro. Vencerlo da 240 millones de berries",
+  ruta:"No pises las rejillas de los fogones cuando brillan.",
+  hoja:[103,14,"Me recogió un cocinero con una pierna de palo. No quiso cobrarme. Un chico rubio me llenó el plato dos veces, sin preguntar, y se enfadó cuando le di las gracias."]});
+MAPA({id:"baratie_krieg",nombre:"El Baratie, segunda parte",largo:"El Baratie, Krieg",arco:"ba",silueta:"galeon",tema:"baratie",mejoras:12,
+  trae:"Los restos del galeón, el hombre demonio y Don Krieg",
+  dificil:"Bolas de hierro sin descanso, más púas y menos tiempo para la máscara. Entre los dos jefes dan 440 millones de berries",
+  ruta:"Krieg guarda siempre un arma más. No te fíes del final.",
+  hoja:[50,17,"Teo comió en este barco. Dejó dicho: «Si viene mi hermana, que no me siga». Así que le sigo."]});
+MAPA({id:"cocoyashi_village",nombre:"La aldea de Nami",arco:"ar",silueta:"mandarinas",tema:"isla",mejoras:13,
+  trae:"Las islas Conomi: un pueblo del revés, bufaderos y la vaca marina de Arlong",
+  dificil:"Los hombres-pez aguantan más y Momoo cruza el muelle más veces. Vencerla da 200 millones de berries",
+  ruta:"Los chorros de la costa te suben. Espera al agua.",
+  hoja:[72,15,"Los hombres pez cobran por desembarcar y rompen las cartas que salen. Una niña de pelo naranja me compró un sello. No escribió nada. Se guardó el sello."]});
+MAPA({id:"arlong_courtyard",nombre:"Arlong Park, el patio",arco:"ar",silueta:"patio",tema:"base",mejoras:14,
+  trae:"Una piscina que sube, toboganes, Hachi y Kuroobi",
+  dificil:"Tinta por todas partes, muros de agua seguidos y menos margen con la marea. Entre los dos jefes dan 400 millones de berries",
+  ruta:"Dentro del agua te mueves despacio: no pelees en la orilla.",
+  hoja:[124,17,"He vuelto de noche a por las cartas rotas. Las tiran en un cubo, detrás de este muro. He pegado cuarenta y una. Llegarán tarde, pero llegarán."]});
+MAPA({id:"arlong_tower",nombre:"Arlong Park, la torre",arco:"ar",silueta:"torre",tema:"base",mejoras:15,
+  trae:"Anclas, Chew, Arlong y una torre que se cae contigo dentro",
+  dificil:"Dardos que rebotan más veces, más cascotes y el derrumbe más cerca. Entre los dos jefes dan 680 millones de berries",
+  ruta:"Al final habrá que correr. No te pares a por monedas.",
+  hoja:[61,11,"En lo alto de la torre hay una luz encendida hasta muy tarde. Alguien dibuja ahí arriba. Le he dejado un barquito de papel en la ventana."]});
+MAPA({id:"loguetown_city",nombre:"Loguetown, la ciudad",arco:"lo",silueta:"ciudad",tema:"pueblo",mejoras:16,
+  trae:"La ciudad del principio y del fin: mercado, azoteas, tres espadas perdidas y Alvida",
+  dificil:"Más patrullas y un suelo que resbala más tiempo. Vencer a Alvida da 180 millones de berries",
+  ruta:"Las tres espadas están escondidas donde no miran las patrullas.",
+  hoja:[138,14,"Última oficina de correos antes de la Grand Line. El jefe dice que las cartas que pasan de aquí no se entregan: se les desea suerte. Me ha dado un sello con forma de ancla."]});
+MAPA({id:"loguetown_scaffold",nombre:"Loguetown, el patíbulo",arco:"lo",silueta:"patibulo",tema:"base",mejoras:17,
+  trae:"Tres oleadas en la plaza, una tormenta, Tashigi y la huida de Smoker",
+  dificil:"Un enemigo más por oleada, rayos más seguidos y Smoker pisándote los talones. Vencer a Tashigi da 140 millones de berries",
+  ruta:"Los rayos avisan en el suelo. Y del hombre del humo solo se huye.",
+  hoja:[122,9,"Teo se fue de aquí con tormenta. He copiado su última nota: «Dicen que hay un faro al otro lado. Si llego, lo verás encendido». Mañana cruzo yo."]});
+MAPA({id:"reverse_mountain",nombre:"Reverse Mountain y el Cabo Gemelo",arco:"rm",silueta:"montana",tema:"mar",mejoras:18,
+  trae:"Un río que sube, una bajada a contrarreloj y una montaña con ojos. Aquí no manda ningún jefe",
+  dificil:"La corriente empuja más, el barco baja antes y hay más balas que parar",
+  ruta:"La corriente te lleva: salta con ella. Y no todo lo que parece una montaña lo es.",
+  hoja:[240,15,"Me tragó la ballena, con saca y todo. El farero me sacó por una compuerta y se rio por primera vez en años, dice. Un chico con medio mapa pasó por aquí. Encendió el faro él mismo, por si yo venía."]});
+MAPA({id:"whisky_welcome",nombre:"Whisky Peak, la bienvenida",arco:"wp",silueta:"cactus",tema:"pueblo",mejoras:18,
+  trae:"Un pueblo que recibe a los piratas con una fiesta. Busca qué no encaja y rescata a los tuyos",
+  dificil:"Más guardias por preso, comida más rápida y Mr. 9 sin descanso. Vencer a Miss Monday da 150 millones de berries",
+  ruta:"Quien regala tanto, quiere algo. Mirad bien el pueblo antes de sentaros a la mesa.",
+  hoja:[104.5,18,"Aquí aplauden a todo el que llega. Me han hecho una fiesta por traer tres cartas. No he bebido nada. Esta noche he contado las cruces del monte: hay sitio para una más, y creo que es para mí."]});
+MAPA({id:"whisky_zoro_battle",nombre:"Whisky Peak, cien contra uno",arco:"wp",silueta:"luna",tema:"circo",mejoras:18,
+  trae:"El mapa de Zoro: cien cazadores, Mr. 8, una princesa que proteger y un malentendido con Luffy. Se juega siempre con Zoro",
+  dificil:"Los cien atacan más deprisa, Miss Wednesday aguanta menos y Luffy tarda más en calmarse. Vencer a Mr. 5 da 160 millones de berries",
+  ruta:"Es la noche de Zoro. Cien contra uno: crúzalos con el Oni Giri y no te quedes entre dos filas.",
+  hoja:[99,18,"Encontré la cruz. Lleva mi nombre, y es letra de Teo. Debajo no hay nadie: hay medio mapa y una nota. «Si creen que has muerto, dejarán de buscarte. Me metí con gente mala, hermana. Sigue el mapa entero, que yo voy delante». Ya no discutimos por el lado. Queda una carta por entregar, y sé a quién."]});
+// MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
+const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
+// Partidas de antes de la 1.72: los mapas iban por letra y por puesto. Estas dos listas no se tocan
+const LEGADO=[["","dawn_coast"],["s","shells_town"],["o","orange_town"],["b","orange_circus"],["y","syrup_village"],["k","syrup_forest"],["m","baratie_voyage"],["r","baratie_restaurant"],["g","baratie_krieg"],["c","cocoyashi_village"],["a","arlong_courtyard"],["l","arlong_tower"],["t","loguetown_city"],["w","loguetown_scaffold"],["h","reverse_mountain"],["p","whisky_welcome"],["q","whisky_zoro_battle"]];
+const RETOS_LEGADO="a1,s1,o1,c1,y1,k1,a2,s2,o2,c2,y2,k2,m1,m2,r1,r2,g1,g2,cc1,cc2,ap1,ap2,l1,l2,t1,t2,w1,w2,h1,h2,p1,p2,q1,q2".split(",");
+const CENAS_LEGADO=["dawn_coast","shells_town","orange_town","syrup_village","baratie_voyage","baratie_restaurant","cocoyashi_village","loguetown_city","reverse_mountain","whisky_welcome"];
+// Récords de un personaje: de letras a ids. Lo que venga de una versión posterior con mapas que aquí no están se conserva
+const RECORDS=["v","mt","vd","mtd"],pasaRecords=a=>{const r={...a};for(const[l,id]of LEGADO)for(const m of RECORDS)if(m+l in r){if(!(m+"_"+id in r))r[m+"_"+id]=r[m+l];delete r[m+l]}return r};
+const pasaIsla=o=>{const r={};for(const k in o){let m;if(m=/^medalla(\d+)_(\d)$/.exec(k)){if(LEGADO[m[1]])r["medalla_"+LEGADO[m[1]][1]+"_"+m[2]]=o[k]}else if((m=/^(hoja|solo)(\d+)$/.exec(k))&&LEGADO[m[2]])r[m[1]+"_"+LEGADO[m[2]][1]]=o[k];else if((m=/^cena(\d+)$/.exec(k))&&CENAS_LEGADO[m[1]])r["cena_"+CENAS_LEGADO[m[1]]]=o[k];else if(k!=="reto")r[k]=o[k]}return r};
+//</registro>
 const app=document.getElementById("app"),CLAVE="raulquiz1";
 // Estado de la partida (v2: todo va por el id de cada elemento).
 // visto y f (fallos pendientes) por id; s: aciertos y total por tipo de pregunta; m: por modalidad, n partidas, r récord y u últimas rondas; c: contadores
 // col: cartas conseguidas por id; gasto: berries gastados en cartas (la recompensa no baja); dia: reto diario, n el día que se juega, r sus resultados (0 fallo, 1 acierto, 2 anulada) y fin el último día terminado
 // fav: favoritos, m modos, p preguntas y c cartas, por id
+// reto: id del desafío elegido en el tablón
 // isla: berries, cofres y enemigos ya cobrados en Grand Line Adventure, para que cada uno se pague una sola vez
-// avt: Grand Line Adventure, xp ganada allí, nivel de cada mejora, v victorias, mt mejor tiempo en segundos (vd y mtd, en difícil) y p partida a medias: n última hoguera, ido lo que ya no está y c las cuentas del resumen
+// avt: Grand Line Adventure, xp ganada allí, nivel de cada mejora, v victorias, mt mejor tiempo en segundos (vd y mtd, en difícil), con el id del mapa detrás, y p partida a medias: m el mapa, n última hoguera, ido lo que ya no está y c las cuentas del resumen
 // quiz: Quiz clásico, n preguntas por partida, t reloj, s cuándo salió cada pregunta y v cuándo empezó la vuelta de cada tema y dificultad
 // pis: pistas pedidas en cada caso; rec: lo último que ha salido, para no repetirlo; ses: partida a medias; tuto: tutorial visto; dia.q: las cinco preguntas del reto
 // mapa: mejor porcentaje por parada; temp: temporada, m el mes, p puntos y n premios cobrados; sem: misión de la semana; fiesta: último cumpleaños celebrado; tit y temas: lo desbloqueado; bib: fichas investigadas de la biblioteca
-const SUFIJOS=["","s","o","b","y","k","m","r","g","c","a","l","t","w","h","p","q"],AV0=()=>{const a={xp:0,vida:0,fuerza:0,pistola:0,esq:0,aire:0,aguante:0};for(const k of SUFIJOS)for(const m of["v","mt","vd","mtd"])a[m+k]=0;return a};
-const nuevo=()=>({v:2,berries:0,visto:{},votos:{},mias:{},resueltas:{},travesia:{},leidas:{},record:0,casos:{},rep:{},logros:{},c:{},s:{},f:{},m:{},col:{},gasto:0,dia:{n:0,q:[],r:[],fin:0,racha:0,mejor:0,total:0},nombres:["",""],mapa:{},temp:{m:0,p:0,n:0},sem:{n:0,ok:0,l:[]},xp:0,fiesta:0,tit:{},titulo:"",temas:{},tema:"",bib:{},pis:{},rec:[],ses:null,tuto:0,sonido:1,musica:0,mudo:0,limite:699,fav:{m:[],p:[],c:[]},quiz:{n:10,t:0,s:{},v:{}},mandos:null,isla:{},avt:{...AV0(),pj:0,z:AV0(),n:AV0(),u:AV0(),s:AV0(),p:null},g:0,cop:0,nom:0,fps:0});
+const SUFIJOS=MAPAS.map(m=>m.clave),AV0=()=>{const a={xp:0,vida:0,fuerza:0,pistola:0,esq:0,aire:0,aguante:0};for(const k of SUFIJOS)for(const m of["v","mt","vd","mtd"])a[m+k]=0;return a};
+const nuevo=()=>({v:2,berries:0,visto:{},votos:{},mias:{},resueltas:{},travesia:{},leidas:{},record:0,casos:{},rep:{},logros:{},c:{},s:{},f:{},m:{},col:{},gasto:0,dia:{n:0,q:[],r:[],fin:0,racha:0,mejor:0,total:0},nombres:["",""],mapa:{},temp:{m:0,p:0,n:0},sem:{n:0,ok:0,l:[]},xp:0,fiesta:0,tit:{},titulo:"",temas:{},tema:"",bib:{},pis:{},rec:[],ses:null,tuto:0,sonido:1,musica:0,mudo:0,limite:699,fav:{m:[],p:[],c:[]},quiz:{n:10,t:0,s:{},v:{}},mandos:null,isla:{},avt:{...AV0(),pj:0,z:AV0(),n:AV0(),u:AV0(),s:AV0(),p:null},g:0,cop:0,nom:0,fps:0,reto:""});
 // Solo deja pasar lo que se espera: sirve para la partida guardada y para la que se importa.
 function sanea(o){const e=nuevo(),n=(x,max)=>typeof x==="number"&&isFinite(x)&&x>=0?Math.min(x,max||1e9):null,mapa=(x,f)=>{const r={};if(x&&typeof x==="object")for(const k of Object.keys(x)){const v=f(x[k]);if(v!=null&&k.length<700&&k!=="__proto__")r[k]=v}return r};
   if(!o||typeof o!=="object")return e;
   e.berries=Math.floor(n(o.berries,1e14)||0);e.record=n(o.record)||0;e.limite=n(o.limite)||699;
-  for(const k of ["visto","resueltas","travesia","leidas","casos","logros","c","f","col","mapa","tit","temas","bib","pis","isla"])e[k]=mapa(o[k],x=>n(x));
+  for(const k of ["visto","resueltas","travesia","leidas","casos","logros","c","f","col","mapa","tit","temas","bib","pis"])e[k]=mapa(o[k],x=>n(x));e.isla=pasaIsla(mapa(o.isla,x=>n(x)));{const q=typeof o.reto==="string"?o.reto:o.isla&&RETOS_LEGADO[o.isla.reto-1]||"";e.reto=/^[a-z0-9_]{1,40}$/.test(q)?q:""}
   e.votos=mapa(o.votos,x=>[0,1,2].includes(x)?x:null);
   e.mias=mapa(o.mias,x=>typeof x==="string"&&x?x.slice(0,1000):null);e.rep=mapa(o.rep,x=>typeof x==="string"?x.slice(0,200):null);
   e.s=mapa(o.s,x=>x&&n(x.t)?{b:Math.min(n(x.b)||0,x.t),t:n(x.t)}:null);
@@ -182,7 +289,7 @@ function sanea(o){const e=nuevo(),n=(x,max)=>typeof x==="number"&&isFinite(x)&&x
   if(Array.isArray(d.r))e.dia.r=d.r.filter(x=>[0,1,2].includes(x)).slice(0,5);if(Array.isArray(d.q)&&d.q.length===5&&d.q.every(x=>typeof x==="string"&&busca(x)))e.dia.q=d.q;
   {const q=o.quiz&&typeof o.quiz==="object"?o.quiz:{};e.quiz={n:Math.max(5,Math.min(30,Math.floor(n(q.n)||10))),t:Math.floor(n(q.t)||0),s:mapa(q.s,x=>n(x)),v:mapa(q.v,x=>n(x))}}
   for(const[k,si]of[["m",x=>Object.keys(FAVORITOS).includes(x)],["p",x=>busca(x)],["c",x=>e.col[x]]])if(o.fav&&Array.isArray(o.fav[k]))e.fav[k]=[...new Set(o.fav[k])].filter(x=>typeof x==="string"&&x.length<20&&si(x)).slice(0,1000);
-  {const a=o.avt&&typeof o.avt==="object"?o.avt:{},p=a.p,c=(x,m)=>Math.min(m,Math.floor(n(x)||0));const av=a=>{const r={xp:c(a.xp,1e9)};for(const k of["vida","fuerza","pistola","esq","aire","aguante"])r[k]=c(a[k],3);for(const k of SUFIJOS){r["v"+k]=c(a["v"+k],1e9);r["mt"+k]=c(a["mt"+k],1e6);r["vd"+k]=c(a["vd"+k],1e9);r["mtd"+k]=c(a["mtd"+k],1e6)}return r},z=a.z&&typeof a.z==="object"?a.z:{},w=a.n&&typeof a.n==="object"?a.n:{},u=a.u&&typeof a.u==="object"?a.u:{},sj=a.s&&typeof a.s==="object"?a.s:{};e.avt={...av(a),pj:c(a.pj,4),z:av(z),n:av(w),u:av(u),s:av(sj),p:null};if(p&&typeof p==="object"&&Array.isArray(p.ido))e.avt.p={dif:c(p.dif,1),i:c(p.i,16),pj:c(p.pj,4),n:c(p.n,6),doble:c(p.doble,1),t:n(p.t,1e6)||0,roto:c(p.roto,1),sec:c(p.sec,1),rey:c(p.rey,1),ex:c(p.ex,1023),ido:p.ido.filter(x=>typeof x==="string"&&x.length<30).slice(0,200),c:mapa(p.c,x=>n(x,1e14))}}
+  {const a=o.avt&&typeof o.avt==="object"?o.avt:{},p=a.p,c=(x,m)=>Math.min(m,Math.floor(n(x)||0));const av=a_=>{const a=pasaRecords(a_),r={xp:c(a.xp,1e9)};for(const k of["vida","fuerza","pistola","esq","aire","aguante"])r[k]=c(a[k],3);for(const k of SUFIJOS)for(const m of RECORDS)r[m+k]=0;for(const k in a){const q=/^(v|mt|vd|mtd)_[a-z0-9_]{1,40}$/.exec(k);if(q)r[k]=c(a[k],q[1][0]==="m"?1e6:1e9)}return r},z=a.z&&typeof a.z==="object"?a.z:{},w=a.n&&typeof a.n==="object"?a.n:{},u=a.u&&typeof a.u==="object"?a.u:{},sj=a.s&&typeof a.s==="object"?a.s:{};e.avt={...av(a),pj:c(a.pj,4),z:av(z),n:av(w),u:av(u),s:av(sj),p:null};const pm=p&&typeof p==="object"?typeof p.m==="string"?p.m:(LEGADO[p.i||0]||[])[1]:"";if(pm in IX&&Array.isArray(p.ido))e.avt.p={dif:c(p.dif,1),m:pm,i:IX[pm],pj:c(p.pj,4),n:c(p.n,6),doble:c(p.doble,1),t:n(p.t,1e6)||0,roto:c(p.roto,1),sec:c(p.sec,1),rey:c(p.rey,1),ex:c(p.ex,1023),ido:p.ido.filter(x=>typeof x==="string"&&x.length<30).slice(0,200),c:mapa(p.c,x=>n(x,1e14))}}
   e.g=n(o.g,1e12)||0;e.cop=n(o.cop,1e14)||0;for(const k of["nom","fps"])e[k]=o[k]?1:0;
   if(o.mandos&&typeof o.mandos==="object"){const r={},f=x=>typeof x==="number"&&isFinite(x);for(const k of["palanca","salta","ataca","esquiva","especial","ulti"]){const q=o.mandos[k];if(Array.isArray(q)&&q.length===3&&q.every(f))r[k]=[Math.max(-3000,Math.min(3000,q[0])),Math.max(0,Math.min(3000,q[1])),Math.max(.7,Math.min(1.6,q[2]))]}if(Object.keys(r).length)e.mandos=r}
   if(Array.isArray(o.rec))e.rec=o.rec.filter(x=>typeof x==="string"&&x.length<20).slice(-RECIENTES);e.tuto=o.tuto?1:0;e.ses=sanaSes(o.ses);if(Array.isArray(o.nombres))e.nombres=[0,1].map(i=>typeof o.nombres[i]==="string"?o.nombres[i].slice(0,14):"");
@@ -198,6 +305,7 @@ function migra(o){if(!o||o.v===2)return o;
 const SIN_LIMITE=9999,tipo=id=>id.replace(/\d.*$/,"");
 const RECIENTES=150;
 let E=nuevo();
+//<guardado>
 // Guardado: se escribe, se comprueba y, en Android, va también a un archivo propio. Si falla, se avisa
 const COPIA=CLAVE+"-copia",HORA=36e5,nativo=()=>{try{return window.Movil&&Movil.salva&&Movil.recupera?Movil:null}catch(e){return null}};
 const escribe=(k,t)=>{try{localStorage.setItem(k,t);return localStorage.getItem(k)===t}catch(e){return false}},saca=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -210,14 +318,16 @@ function sinGuardar(si){let d=document.querySelector(".nosalva");if(!si){if(d)d.
 // Al abrir: vale la más reciente de las dos; si están rotas o faltan, la copia anterior. Lo que no se pueda leer se aparta, nunca se pisa
 const entera=t=>{try{const o=JSON.parse(t);return o&&typeof o==="object"&&!Array.isArray(o)&&(o.v===2||Object.keys(o).length)?o:null}catch(e){return null}},copiaDe=()=>{const c=entera(saca(COPIA));return c&&typeof c.t==="string"&&entera(c.t)?c:null};
 function recobra(){const t=saca(CLAVE),m=nativo(),n=i=>{try{return m?m.recupera(i):""}catch(e){return""}},c=copiaDe(),v=t&&entera(t),l=[[v,0],[entera(n(0)),1]].filter(x=>x[0]).sort((a,b)=>(b[0].g||0)-(a[0].g||0));for(const x of[c&&entera(c.t),entera(n(1))])if(x)l.push([x,2]);
-  if(t&&!v)escribe(CLAVE+"-rota",t);if(v&&v.v!==2)escribe(CLAVE+"-v1",t);
+  if(t&&!v)escribe(CLAVE+"-rota",t);if(v&&v.v!==2)escribe(CLAVE+"-v1",t);if(v&&v.avt&&"v"in v.avt&&!saca(CLAVE+"-previa"))escribe(CLAVE+"-previa",t); // la partida tal como estaba antes de cambiar los mapas de letra a id
+  
   for(const[o,de]of l)try{const e=sanea(migra(o));E=e;if(de&&!v)avisa("Partida recuperada",de===1?"La última no se podía leer. Sigues donde estabas.":"La última no se podía leer. Vuelves a la copia anterior: nivel "+miNivel()+".");else if(o.xp==null&&E.xp)avisa("Ahora tienes nivel","Por lo que ya has jugado, empiezas en el nivel "+miNivel()+".");return true}catch(e){}
   if(t)avisa("No se ha podido leer tu partida","Está apartada, no borrada. Si tienes una copia, ponla en Mi pirata, Copia de seguridad.");return!t}
 // La copia anterior es la de hace un día o más, y no se cambia por una partida con mucho menos
 function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d<0||d>20*HORA&&(E.xp>=(o.xp||0)||d>14*24*HORA))escribe(COPIA,JSON.stringify({f:Date.now(),t:JSON.stringify(E)}))}
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
-const VERSION="1.71";
+//</guardado>
+const VERSION="1.72";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -391,6 +501,7 @@ function portada(){lugar=()=>portada();const va=()=>antes("todo",()=>ronda(null)
     h("div",{cl:"dos"},sigue_(),...(retoHecho()?[rapida,cartaDia()]:[cartaDia(),rapida])),
     avisoCopia(),misFavoritos(),
     h("p",{cl:"pie",textContent:"App de fans, sin relación con los creadores de One Piece."}),Movil.pie(h))}
+//<sagas>
 // Los mapas por sagas. Cada uno lleva su silueta (rectángulos en 40 x 28) y el arco al que pertenece, para el ajuste de spoilers
 const SIL={
 isla:[[0,22,40,6],[4,18,30,4],[10,14,16,4],[27,4,2,14],[22,3,12,2],[20,5,5,2],[31,5,5,2],[24,1,8,2]],
@@ -411,26 +522,26 @@ montana:[[0,25,40,3],[4,19,32,6],[8,13,24,6],[12,7,16,6],[16,1,3,6],[21,1,3,6],[
 cactus:[[0,24,40,4],[4,8,5,16],[0,12,4,3],[0,8,2,4],[9,14,4,3],[11,10,2,4],[17,16,9,8],[16,13,11,3],[30,5,6,19],[26,10,4,3],[26,6,2,4],[36,13,4,3],[38,9,2,4]],
 luna:[[0,24,40,4],[2,15,9,9],[1,12,11,3],[13,18,8,6],[12,15,10,3],[29,9,5,15],[25,13,4,3],[25,9,2,4],[34,15,4,3],[36,11,2,4],[14,0,8,2],[12,2,12,5],[14,7,8,2]]};
 const sil_=(k,cl)=>{const e=h("span",{cl:"sil "+(cl||"")});e.innerHTML='<svg viewBox="0 -4 40 32" shape-rendering="crispEdges" aria-hidden="true">'+(SIL[k]||SIL.isla).map(([x,y,w,a])=>`<rect x="${x}" y="${y}" width="${w}" height="${a}"/>`).join("")+"</svg>";return e};
-const FICHA=[["isla","rd"],["cuartel","rd"],["jaula","or"],["carpa","or"],["aldea","sy"],["bosque","sy"],["carabela","ba"],["baratie","ba"],["galeon","ba"],["mandarinas","ar"],["patio","ar"],["torre","ar"],["ciudad","lo"],["patibulo","lo"],["montana","rm"],["cactus","wp"],["luna","wp"]];
-const SAGAS=[["East Blue",[0,1,2,3,4,5,6,7,8]],["Conomi y Arlong Park",[9,10,11]],["Loguetown",[12,13]],["Reverse Mountain",[14]],["Whisky Peak",[15,16]]];
+const SAGAS_=SAGAS.map(([t,l])=>[t,l.filter(k=>k in IX).map(k=>IX[k])]).filter(s=>s[1].length);
 let abiertas=null;
-const seNombra=i=>!!E.nom&&E.limite>=TRAMOS[FICHA[i][1]][0];
+const seNombra=i=>!!E.nom&&E.limite>=TRAMOS[MAPAS[i].arco][0];
 function porSagas(a,H,p,otra){const D=modoDificil,V=i=>a[(D?"vd":"v")+NIVELES_[i][0]],abre=i=>D?H("v"+NIVELES_[i][0]):!i||H("v"+NIVELES_[i][0])||H("vd"+NIVELES_[i][0])||H("v"+NIVELES_[i-1][0])||H("vd"+NIVELES_[i-1][0]);
-  let sig=NIVELES_.findIndex((x,i)=>abre(i)&&!V(i)&&(D||!NIVELES_.slice(i+1).some(y=>H("v"+y[0]))));const aqui=p?p.i:sig<0?NIVELES_.length-1:sig;if(!abiertas)abiertas=new Set([SAGAS.findIndex(s=>s[1].includes(aqui))]);
+  let sig=NIVELES_.findIndex((x,i)=>abre(i)&&!V(i)&&(D||!NIVELES_.slice(i+1).some(y=>H("v"+y[0]))));const aqui=p?p.i:sig<0?NIVELES_.length-1:sig;if(!abiertas)abiertas=new Set([SAGAS_.findIndex(s=>s[1].includes(aqui))]);
   const faltan=NIVELES_.some((x,i)=>!abre(i));
-  return[...SAGAS.map(([t,l],n)=>{const ab=l.filter(abre),ce=l.filter(i=>!abre(i)),he=l.filter(V).length;
-    if(!ab.length)return h("div",{cl:"saga cerrada"},h("div",{cl:"sagat"},h("span",{cl:"tx"},h("b",{textContent:seNombra(l[0])?t:"Saga "+(n+1)}),h("span",{textContent:l.length===1?"Un mapa por descubrir":l.length+" mapas por descubrir"})),h("span",{cl:"fila_"},...l.map(i=>sil_(FICHA[i][0],"no")))));
+  return[...SAGAS_.map(([t,l],n)=>{const ab=l.filter(abre),ce=l.filter(i=>!abre(i)),he=l.filter(V).length;
+    if(!ab.length)return h("div",{cl:"saga cerrada"},h("div",{cl:"sagat"},h("span",{cl:"tx"},h("b",{textContent:seNombra(l[0])?t:"Saga "+(n+1)}),h("span",{textContent:l.length===1?"Un mapa por descubrir":l.length+" mapas por descubrir"})),h("span",{cl:"fila_"},...l.map(i=>sil_(MAPAS[i].silueta,"no")))));
     const si=abiertas.has(n),b=h("button",{cl:"sagat",on:()=>{if(si)abiertas.delete(n);else abiertas.add(n);const y=scrollY;isla();scrollTo(0,y)}},h("span",{cl:"tx"},h("b",{textContent:t}),h("span",{textContent:he+" de "+l.length+(D?" en difícil. ":" superados. ")+"Medallas: "+l.reduce((m,i)=>m+Aventura.medallas(i),0)+" de "+l.length*3})),h("span",{cl:"flecha",textContent:"›"}));b.setAttribute("aria-expanded",si);
-    return h("div",{cl:"saga"+(si?" abierta":"")},b,si?h("div",{cl:"lista"},...ab.map(i=>{const[k,nom,,nuevo,duro]=NIVELES_[i],v=V(i);return h("button",{cl:"tj mapa "+(i===sig&&!p?"p":D?"c-eni":"c-mun"),on:otra(D?1:0,i)},sil_(FICHA[i][0]),h("span",{cl:"tx"},h("b",{textContent:(i+1)+". "+nom}),h("span",{textContent:v?Aventura.reloj(a[(D?"mtd":"mt")+k])+" · "+Aventura.medallas(i)+" de 3 medallas":D?duro:nuevo})))}),
-      ce.length?h("div",{cl:"porver"},...ce.map(i=>h("div",{cl:"velado"},sil_(FICHA[i][0],"no"),h("b",{textContent:i+1}),seNombra(i)?h("span",{textContent:NIVELES_[i][1]}):null))):null):null)}),
+    return h("div",{cl:"saga"+(si?" abierta":"")},b,si?h("div",{cl:"lista"},...ab.map(i=>{const[k,nom,nuevo,duro]=NIVELES_[i],v=V(i);return h("button",{cl:"tj mapa "+(i===sig&&!p?"p":D?"c-eni":"c-mun"),on:otra(D?1:0,i)},sil_(MAPAS[i].silueta),h("span",{cl:"tx"},h("b",{textContent:(i+1)+". "+nom}),h("span",{textContent:v?Aventura.reloj(a[(D?"mtd":"mt")+k])+" · "+Aventura.medallas(i)+" de 3 medallas":D?duro:nuevo})))}),
+      ce.length?h("div",{cl:"porver"},...ce.map(i=>h("div",{cl:"velado"},sil_(MAPAS[i].silueta,"no"),h("b",{textContent:i+1}),seNombra(i)?h("span",{textContent:NIVELES_[i][1]}):null))):null):null)}),
     faltan&&!D?h("button",{cl:"mini",textContent:E.nom?"Ocultar los nombres de lo que falta":"Ver los nombres de lo que falta",on:()=>{E.nom=E.nom?0:1;guarda();const y=scrollY;isla();scrollTo(0,y)}}):null]}
 // Inicio: la aventura ocupa el sitio principal; el nivel ya está en la barra de abajo
 const CIELOS={rd:["#4a9fdc","#a9d8f2","#8fb98a"],or:["#e58f4a","#ffe0a8","#c9a878"],sy:["#5fb0d8","#d8f0e2","#6fa04a"],ba:["#e07f5a","#ffdca8","#2f7fc0"],ar:["#d96f4a","#ffd595","#8fae52"],lo:["#3d4c68","#9fb0c4","#6f7078"],rm:["#5f9fce","#dcefff","#5d6a5a"],wp:["#1c2850","#5a6a94","#4a5068"]};
-function cartaAventura(){const a=E.avt,p=a.p,z=[a,a.z,a.n,a.u,a.s],hay=(m,i)=>z.some(x=>x[m+NIVELES_[i][0]]),N=NIVELES_.length,ya=i=>hay("v",i)||hay("vd",i),T=NIVELES_.map((_,i)=>i),f=T.find(i=>!ya(i)),d=T.filter(i=>hay("vd",i)).length,n=T.filter(ya).length,q=p?p.i:f??N-1,[k,ar]=FICHA[q],[c0,c1,su]=CIELOS[ar],r=(c,l)=>l.map(([x,y,w,al])=>`<rect fill="${c}" x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("");
+function cartaAventura(){const a=E.avt,p=a.p,z=[a,a.z,a.n,a.u,a.s],hay=(m,i)=>z.some(x=>x[m+NIVELES_[i][0]]),N=NIVELES_.length,ya=i=>hay("v",i)||hay("vd",i),T=NIVELES_.map((_,i)=>i),f=T.find(i=>!ya(i)),d=T.filter(i=>hay("vd",i)).length,n=T.filter(ya).length,q=p?p.i:f??N-1,{silueta:k,arco:ar}=MAPAS[q],[c0,c1,su]=CIELOS[ar],r=(c,l)=>l.map(([x,y,w,al])=>`<rect fill="${c}" x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("");
   const x=p?["A medias con "+Aventura.nombre(p.pj)+": "+Aventura.isla(p.i),"Continuar"]:f===0?["Explora el mundo de One Piece, supera mapas, derrota jefes y descubre secretos","Empezar"]:f!==undefined?["Te espera: "+NIVELES_[f][1],"Jugar"]:d<N?["Has terminado la historia. En difícil llevas "+d+" de "+N,"Jugar"]:["Lo has superado todo, también en difícil","Jugar"];
   const b=h("button",{cl:"tj avent",on:()=>isla()}),dib=h("div",{cl:"escena"});dib.innerHTML=`<svg aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="xMidYMax slice" viewBox="0 0 160 84"><defs><linearGradient id="cie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><rect width="160" height="84" fill="url(#cie)"/>`+r("#ffffffb0",[[12,14,24,4],[17,11,14,3],[112,8,28,4],[119,5,12,3]])+r(su,[[0,66,160,18]])+`<g fill="#17324f" transform="translate(74 10) scale(2)">${SIL[k].map(([x,y,w,al])=>`<rect x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("")}</g>`+r("#ffd97a",[[92,40,3,4],[118,34,3,4],[128,48,3,4]].slice(0,ar==="wp"||ar==="lo"?3:0))+r("#e0cfa4",[[0,66,160,2]])+r("#7a4f33",[[0,68,160,16]])+r("#8f6040",[[8,73,3,2],[40,78,3,2],[71,72,3,2],[104,79,3,2],[141,74,3,2]])
     +`<g transform="translate(-14 -2) scale(1.6)">`+r("#e9b94a",[[31,24,8,3],[27,27,16,2]])+r("#c8321f",[[31,26,8,1],[31,34,8,5]])+r("#1b1426",[[31,29,2,3]])+r("#efb98e",[[33,29,6,5],[39,34,9,2],[29,34,2,4]])+r("#2f6fc0",[[31,39,8,3]])+r("#efb98e",[[31,42,2,1],[36,42,2,1]])+"</g></svg>";
   b.append(dib,h("span",{cl:"tx"},h("b",{textContent:"Grand Line Adventure"}),h("span",{textContent:x[0]}),n?h("span",{cl:"camino"},h("i",{style:"width:"+Math.round(n/N*100)+"%"})):null,n?h("small",{textContent:n+" de "+N+" mapas superados"}):null,h("span",{cl:"ya",textContent:x[1]+" →"})));return b}
+//</sagas>
 const sigue_=()=>seguible()?h("button",{cl:"tj sigue ancho",on:reanuda},ic("seguir"),h("span",{cl:"tx"},h("b",{textContent:"Continuar partida"}),h("span",{textContent:cuenta(E.ses)}))):null;
 
 // Favoritos: se marcan con la estrella y salen en Inicio. Sin ninguno, Inicio no enseña nada de esto.
@@ -465,22 +576,15 @@ function enigmas(){const c=CASOS.filter(vale),a=ADIVINANZAS.filter(vale),n=c.fil
 function aventuras(){const m=E.m.supervivencia;reune(aventuras,"Aventuras",modo("vidas",vidas),conEstrella("supervivencia",tj("ola","Supervivencia","Siete días en el Grand Line, sin preguntas"+(m?". Récord: "+mide("supervivencia",m.r):""),supervivencia)))}
 
 // Portada de Grand Line Adventure: seguir, empezar y elegir mejoras
-// Los niveles de la aventura: sufijo de sus récords, nombre, cómo se abre, qué trae y qué cambia en difícil
-let modoDificil=0;const NIVELES_=[["","Isla del Amanecer","","El bosque, la colina y el Señor de la Costa","El jefe encadena ataques y no hay carne en la pelea. Vencerlo da 40 millones de berries"],
-  ["s","Shells Town","Se abre al terminar la primera isla","El pueblo, la muralla y el capitán Morgan","Marines y cañones más rápidos y un Morgan que encadena ataques. Vencerlo da 60 millones de berries"],
-  ["o","Orange Town","Se abre al terminar Shells Town","La jaula, Shushu y el domador Mohji","Richie salta hasta tres veces seguidas y ruge más. Vencerlo da 60 millones de berries"],
-  ["b","Orange Town, el circo","Se abre al terminar la primera parte de Orange Town","El cañón, la pista, Kabaji y Buggy el Payaso","Kabaji y Buggy encadenan números. Entre los dos dan 140 millones de berries"],
-  ["y","Aldea de Syrup","Se abre al vencer a Buggy","La aldea, el acantilado y una cuesta con aceite","Porrazos y tiros más rápidos, y dos jefes que atacan seguidos. Vencerlos da 160 millones de berries"],
-  ["k","Syrup, el bosque","Se abre al terminar el mapa anterior","El bosque al amanecer, el hipnotizador y su capitán","Más ataques seguidos y golpes que quitan 2. Entre los dos jefes dan 280 millones de berries"],
-  ["m","Rumbo al Baratie","Se abre al terminar el bosque de Syrup","Un viaje en barco con cañonazos, una visita inesperada y la Marina","Más rocas, espadazos más seguidos y un barco que dispara más deprisa. Entre los dos jefes dan 280 millones de berries"],
-  ["r","El Baratie","Se abre al terminar la travesía","El comedor, la cocina en llamas, el tejado roto y un muro de hierro","Fogones más rápidos, hachazos seguidos y un jefe que no da respiro. Vencerlo da 240 millones de berries"]];
+// Los niveles de la aventura: clave de sus récords, nombre, qué trae y qué cambia en difícil
+let modoDificil=0;const NIVELES_=MAPAS.map(m=>[m.clave,m.nombre,m.trae,m.dificil]);
 function isla(){Aventura.bono();const H=Aventura.hecho,zo=Aventura.tiene();if(!zo)E.avt.pj=0;const a=Aventura.yo(),p=E.avt.p,Q=Aventura.nombre(E.avt.pj),q=Aventura.puntos(),s=Aventura.siguiente(),i=Aventura.PASOS.indexOf(s),d=i>0?Aventura.PASOS[i-1]:0,otra=(d,i=0)=>()=>{const f=()=>Aventura.abre(isla,false,d,i);p?dialogo("¿Empezar desde el principio?","Pierdes el punto en el que ibas. Conservas la experiencia, las mejoras y los berries.",[["Empezar otra",f,"p"],["No",null]]):f()},med=(n,t)=>h("div",null,h("b",{textContent:n}),h("span",{textContent:t}));
   sala(isla,0,portada,cab(null,"aventura"),h("h1",{cl:"texto",textContent:"Grand Line Adventure"}),h("p",{cl:"texto",textContent:"Elige un mapa y gira el móvil."}),p?h("div",{cl:"lista",style:"margin-bottom:14px"},tj("bandera","Continuar",(zo?"Con "+Aventura.nombre(p.pj)+". ":"")+Aventura.isla(p.i)+(p.dif?", modo difícil. ":". ")+Aventura.zona(p.n,p.i)+", llevas "+Aventura.reloj(p.t),()=>Aventura.abre(isla,true),"p")):null,
     (()=>{const b=h("button",{cl:"tj equipo",on:()=>tripulacion()},pinta_(ARTE.retrato(E.avt.pj),"retrato"),h("span",{cl:"tx"},h("b",{textContent:"Personajes y mejoras"}),h("span",{textContent:"Juegas con "+Q+(q>0?". "+(q===1?"Una mejora por elegir":q+" mejoras por elegir"):"")})));return b})(),
     Aventura.tieneU()?h("div",{cl:"lista",style:"margin-bottom:14px"},tj("bandera","Subir al Going Merry","Tu barco: la tripulación, el timón y un muñeco para practicar",()=>Aventura.abre(isla,false,0,Aventura.BARCO),p?"c-mun":"p")):null,
-    H("v")?h("div",{cl:"quien"},...["Normal","Difícil"].map((n,i)=>{const b=h("button",{cl:modoDificil===i?"p":"",on:()=>{modoDificil=i;isla()}},h("b",{textContent:n}),h("span",{textContent:i?"Ataques encadenados y golpes que quitan 2":"Para aprender cada isla"}));b.setAttribute("aria-pressed",modoDificil===i);return b})):null,
+    H("v"+SUFIJOS[0])?h("div",{cl:"quien"},...["Normal","Difícil"].map((n,i)=>{const b=h("button",{cl:modoDificil===i?"p":"",on:()=>{modoDificil=i;isla()}},h("b",{textContent:n}),h("span",{textContent:i?"Ataques encadenados y golpes que quitan 2":"Para aprender cada isla"}));b.setAttribute("aria-pressed",modoDificil===i);return b})):null,
     ...porSagas(a,H,p,otra),
-    a.v||a.vd||a.vs?(()=>{const t=NIVELES_.reduce((n,[k])=>n+a["v"+k]+a["vd"+k],0);return h("div",{cl:"medidas sep"},med(t,t===1?"victoria":"victorias"),med(NIVELES_.filter(([k])=>a["v"+k]+a["vd"+k]>0).length+" de "+NIVELES_.length,"niveles"),med(a.xp,"XP ganada"))})():null)}
+    NIVELES_.some(([k])=>a["v"+k]||a["vd"+k])?(()=>{const t=NIVELES_.reduce((n,[k])=>n+a["v"+k]+a["vd"+k],0);return h("div",{cl:"medidas sep"},med(t,t===1?"victoria":"victorias"),med(NIVELES_.filter(([k])=>a["v"+k]+a["vd"+k]>0).length+" de "+NIVELES_.length,"niveles"),med(a.xp,"XP ganada"))})():null)}
 // Personajes y mejoras: con quién se juega y en qué se gasta la experiencia
 const pinta_=(c,cl)=>{c.className=cl;c.setAttribute("aria-hidden","true");return c};
 const BANDA=[["Luffy","Puños de goma y esquiva",""],["Zoro","Corta, para los golpes y lanza el Oni Giri","Se une al terminar Shells Town"],["Nami","Vara larga y petardos robados a los piratas","Se une al vencer a Buggy"],["Usopp","Tirachinas de lejos y estrellas de pólvora","Se une más adelante"],["Sanji","Solo patadas: rápidas, en picado y girando","Se une más adelante"]];

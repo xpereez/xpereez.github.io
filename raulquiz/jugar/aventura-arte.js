@@ -501,7 +501,7 @@ function crea8(txt,hoja,uno){const en=(d,f)=>(x,o,p)=>{x.translate(0,d);f(x,o,p)
   uno("restos",90,40,x=>{for(let i=0;i<7;i++)linea(x,i%2?"#7d5431":"#5f3d25",4+i*11,38,14+i*11+i%3*5,8+i*7%16,4);r(x,"#8a5f3a",2,30,84,7);r(x,"#6b452a",2,36,84,2)});
   uno("botesan",130,96,x=>{for(let i=0;i<16;i++)r(x,i<3?"#fffaf0":i%5<1?"#4a78a8":"#5f93c8",8+i,70+i,112-i*2,1);r(x,"#7d5431",60,8,4,62);r(x,"#fffaf0",66,14,40,44);r(x,"#e6dcc4",66,52,40,6);r(x,"#fffaf0",24,24,32,34);r(x,"#d9573c",64,4,16,8);r(x,"#7d5431",92,60,5,10);r(x,"#a8794d",20,62,14,9)});
   for(const k of["bitacora","rec8"])uno(k,k==="rec8"?12:18,k==="rec8"?13:20,x=>{const g=k==="rec8"?.64:1,R=(c,a,b,w,q)=>r(x,c,a*g,b*g,Math.max(1,w*g),Math.max(1,q*g));R("#7d2c1e",2,2,13,16);R("#a8412a",3,2,11,15);R("#fff4da",13,3,2,14);R("#d9b25a",5,5,7,2);R("#d9b25a",6,9,5,4)})}
-// ---------- 9: las islas Conomi ----------
+// ---------- Las islas Conomi ----------
 // Hombres-pez: mismos gestos que los de hacha y los tiradores, con otra piel
 function gyojin(x,ox,p){const b=p.b||0,l=p.l||0,cx=ox+24+l,h=11+b,S="#6fa5b8",S2="#4b7d92",k=cx-l;
   miembro(x,"#4a3a62",[cx-3,h+19],[k-5+(p.p2||0),38],-1,6);miembro(x,"#5f4b7c",[cx+3,h+19],[k+5+(p.p1||0),38],1,6);r(x,S2,k-9+(p.p2||0),38,9,4);r(x,S2,k+1+(p.p1||0),38,9,4);
@@ -540,7 +540,7 @@ function crea9(txt,hoja,uno){hoja("gyojin",52,52,GATUNOS,(x,o,p)=>{x.translate(0
   uno("olita",26,18,x=>{for(let i=0;i<20;i++){const h=Math.round(15*Math.sin(i/20*Math.PI)**.7*(i/20*.5+.5));r(x,"#3f93c4",3+i,17-h,1,h);r(x,"#e6f7ff",3+i,17-h,1,3)}});uno("pedrusco",18,17,x=>{ovalo(x,"#7a7064",9,9,7,6);ovalo(x,"#9a8f80",7,7,4,3)});
   for(const k of["conomi","conomi2"])uno(k,480,130,x=>{for(let i=0;i<480;i++){const y=Math.round(70-20*Math.exp(-(((i-110)/70)**2))-14*Math.exp(-(((i-250)/60)**2))-8*Math.sin(i/480*Math.PI*2));r(x,"#7fb58a",i,y,1,130-y);r(x,"#9ccb98",i,y,1,3)}if(k==="conomi"){for(let i=0;i<5;i++){const w=66-i*10,y=66-i*13;r(x,"#cfd8dc",396-w/2+5,y-8,w-10,11);r(x,"#b3c0c8",396-w/2+5,y-8,5,11);for(let k=0;k<4;k++)r(x,"#8d6a78",396-w/2-k,y-12+k,w+k*2,1);r(x,"#7aa0b8",396-3,y-5,6,5)}r(x,"#8d6a78",394,-1,4,8);}for(let i=0;i<8;i++){const a=(i*67+20)%360;ovalo(x,"#5d9a72",a+9,72+i%3*9,10,6)}},0);
   for(const k of["molinillo","rec9"])uno(k,k==="rec9"?12:18,k==="rec9"?13:20,x=>{const g=k==="rec9"?.64:1;linea(x,"#8a5f3a",9*g,8*g,9*g,19*g,k==="rec9"?1:2);for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;linea(x,i%2?"#f2d15a":"#e06a4a",9*g,8*g,(9+Math.cos(a)*6)*g,(8+Math.sin(a)*6)*g,k==="rec9"?2:4)}ovalo(x,"#fff",9*g,8*g,1,1)})}
-// ---------- 10: el patio de Arlong Park. Hachi (120 x 88) y Kuroobi (104 x 86) ----------
+// ---------- El patio de Arlong Park. Hachi (120 x 88) y Kuroobi (104 x 86) ----------
 const espadh=(x,q,a,n=24)=>{const u=Math.cos(a),v=Math.sin(a);linea(x,"#7d5431",q[0]-u*3,q[1]-v*3,q[0]+u*3,q[1]+v*3,3);linea(x,"#d9b25a",q[0]+u*4-v*3,q[1]+v*4+u*3,q[0]+u*4+v*3,q[1]+v*4-u*3,2);linea(x,"#c3cad8",q[0]+u*5,q[1]+v*5,q[0]+u*n,q[1]+v*n,3);linea(x,"#fff",q[0]+u*6,q[1]+v*6-1,q[0]+u*(n-3),q[1]+v*(n-3)-1,1)};
 // Tres brazos por lado, cada uno con su espada. s: hacia dónde apuntan los de delante y los de atrás
 const tresb=(x,cx,h,l,a0,ab,c,junta)=>{for(let i=2;i>=0;i--){const a=a0+(i-1)*ab,q=[cx+l*7+Math.cos(a)*15,h+6+i*3+Math.sin(a)*13];miembro(x,c,[cx+l*7,h+5+i*3],q,l,5);espadh(x,q,junta===undefined?a:junta+(i-1)*.12,22);r(x,c,q[0]-2,q[1]-2,5,5)}};
@@ -570,7 +570,7 @@ function crea10(txt,hoja,uno){hoja("hachi",120,88,HACHIS,hachi);hoja("kuroobi",1
   uno("torrea",220,300,x=>{for(let i=0;i<5;i++){const w=200-i*30,y=244-i*56;r(x,"#e3e8ea",110-w/2+14,y,w-28,56);r(x,"#c3ccd2",110-w/2+14,y,14,56);for(let k=0;k<10;k++)r(x,k<2?"#a9838f":"#8d6a78",110-w/2+k*.6,y-4+k,w-k*1.2,1);for(let a=110-w/2+34;a<110+w/2-26;a+=26){r(x,"#5f8fae",a,y+20,12,18);r(x,"#8fc4dc",a,y+20,5,8)}}r(x,"#8d6a78",106,0,8,20)});
   uno("flota",44,14,x=>{ovalo(x,"#d9573c",22,7,20,5);for(let i=0;i<4;i++)r(x,"#fffaf0",6+i*10,3,4,8);ovalo(x,"#5fb0dc",22,6,10,2)});
   for(const k of["vasija","rec10"])uno(k,k==="rec10"?12:18,k==="rec10"?13:20,x=>{const g=k==="rec10"?.64:1;ovalo(x,"#a8653a",9*g,12*g,7*g,7*g);ovalo(x,"#c98a58",7*g,10*g,3*g,3*g);r(x,"#a8653a",5*g,2*g,8*g,5*g);r(x,"#7d4526",4*g,2*g,10*g,2*g);ovalo(x,"#e88f9a",9*g,3*g,2*g,1)})}
-// ---------- 11: la torre de Arlong. Chew (96 x 88) y Arlong (150 x 112) ----------
+// ---------- La torre de Arlong. Chew (96 x 88) y Arlong (150 x 112) ----------
 const chew=tipo({W:96,H:88,pierna:24,torso:20,br:13,brazo:5,hombro:7,paso:4,abre:6,gp:5,piel:"#8fc4a8",manga:"#8fc4a8",manga2:"#6a9c84",pant:"#5f4b7c",pant2:"#4a3a62",bota:"#2a2430",
   cuerpo:(x,cx,h)=>{r(x,"#8fc4a8",cx-7,h,15,22);r(x,"#cfe6d6",cx-1,h+2,7,18);r(x,"#e8c24a",cx-9,h,5,21);r(x,"#d9573c",cx+5,h,4,21);r(x,"#e8c24a",cx-9,h+18,18,3)},
   cabeza:(x,cx,h,p)=>{const S="#8fc4a8";h-=15;r(x,S,cx-5,h+3,13,13);for(let i=0;i<5;i++)linea(x,i%2?"#e8d27a":"#d9b84a",cx-4+i*2,h+4,cx-9+i*3,h-5+i%2*2,3);r(x,"#d9b84a",cx-7,h+3,4,9);r(x,"#6a9c84",cx-3,h+9,1,4);r(x,"#6a9c84",cx-1,h+9,1,4);ojos(x,cx,h+6,p,5);const g=p.so?4:0;ovalo(x,"#e07a84",cx+8+g,h+12,5+g*.4,3);ovalo(x,"#b8505c",cx+10+g,h+12,2,p.boca||p.so?2:1)},
@@ -599,7 +599,7 @@ function crea11(txt,hoja,uno){hoja("chew",96,88,CHEWS,chew);hoja("arlong",150,11
   uno("escritorio",70,42,x=>{r(x,"#7d5431",4,18,62,5);r(x,"#5f3d25",8,23,5,19);r(x,"#5f3d25",56,23,5,19);r(x,"#f3e2b8",18,13,32,5);linea(x,"#5f8fae",22,15,44,16,1);linea(x,"#23202c",52,17,58,3,1);r(x,"#fff",56,2,4,8);r(x,"#23202c",8,12,7,6);r(x,"#c23f2f",24,14,3,1)});
   uno("derrumbe",70,240,x=>{for(let i=0;i<60;i++){const a=(i*37)%58,b=(i*53)%228,k=6+i%5*2;ovalo(x,["#cfd8dc","#8d6a78","#b3c0c8","#7a7064"][i%4],6+a,6+b,k,k*.8)}});
   for(const k of["compas","rec11"])uno(k,k==="rec11"?12:18,k==="rec11"?13:20,x=>{const g=k==="rec11"?.64:1;linea(x,"#23202c",4*g,17*g,12*g,6*g,k==="rec11"?1:2);for(let i=0;i<8;i++)linea(x,i%2?"#fff":"#e3e8ea",(8+i)*g,(11-i*1.2)*g,(12+i*.6)*g,(12-i*1.2)*g,1);r(x,"#c23f2f",3*g,16*g,3*g,2*g)})}
-// ---------- 12: Loguetown, la ciudad. Alvida (120 x 100), vecinos y marines con fusil ----------
+// ---------- Loguetown, la ciudad. Alvida (120 x 100), vecinos y marines con fusil ----------
 function marinof(x,ox,p){const b=p.b||0,cx=ox+20,h=11+b,S="#e3b088",A="#fffaf0";miembro(x,"#38557f",[cx-2,h+18],[cx-5,36],0,5);miembro(x,"#4a6ea3",[cx+3,h+18],[cx+5,36],0,5);r(x,"#241d2e",cx-8,36,7,4);r(x,"#241d2e",cx+2,36,7,4);
   miembro(x,"#d9dce6",[cx-6,h+11],[cx+p.a2[0],h+11+p.a2[1]],-1,4);r(x,A,cx-7,h+9,14,10);r(x,"#4a6ea3",cx-7,h+9,14,3);r(x,"#4a6ea3",cx-1,h+12,3,3);r(x,"#241d2e",cx-7,h+18,14,2);r(x,S,cx-5,h,11,10);r(x,A,cx-6,h-4,13,4);r(x,"#4a6ea3",cx-6,h-1,14,2);ojo(x,cx,h+3,p.e);ojo(x,cx+4,h+3,p.e);r(x,"#7d1f1b",cx+1,h+8,3,1);
   const m=[cx+p.a1[0],h+11+p.a1[1]],[u,v]=p.f;linea(x,"#6b4a30",m[0]-u*9,m[1]-v*9,m[0]+u*3,m[1]+v*3,4);linea(x,"#59607a",m[0]+u*3,m[1]+v*3-1,m[0]+u*17,m[1]+v*17-1,2);miembro(x,A,[cx+6,h+11],m,1,4,q=>r(x,S,q[0]-2,q[1]-1,4,4));if(p.fu){ovalo(x,"#ffc94d",m[0]+20,m[1]-1,4,4);ovalo(x,"#fff3c0",m[0]+19,m[1]-1,2,2)}}
@@ -630,7 +630,7 @@ function crea12(txt,hoja,uno){const en=(k,w,h,d,f)=>uno(k,w,h,x=>{x.translate(0,
   uno("barrilr",22,22,x=>{ovalo(x,"#7d5431",11,11,9,9);ovalo(x,"#a8794d",11,11,7,7);ovalo(x,"#5f3d25",11,11,2,2);linea(x,"#5f3d25",5,11,17,11,1);linea(x,"#5f3d25",11,5,11,17,1)});
   uno("patibulo",140,190,x=>{for(const a of[14,118]){r(x,"#6b4a30",a,60,8,129);r(x,"#8a5f3a",a,60,3,129)}for(let i=0;i<4;i++){linea(x,"#6b4a30",20,184-i*32,120,156-i*32,4);linea(x,"#5a3d28",120,184-i*32,20,156-i*32,4)}r(x,"#8a5f3a",4,52,132,10);r(x,"#a8794d",4,52,132,3);for(const a of[30,102]){r(x,"#6b4a30",a,6,6,48);r(x,"#8a5f3a",a,6,2,48)}r(x,"#6b4a30",26,4,86,6)});
   uno("logue",480,130,x=>{const C=["#e3d3b0","#cdb99a","#d8cfc0","#c9b0a0","#e0d8c8"];let a=0,i=0;while(a<480){const w=[38,30,46,34,42,28][i%6],al=[70,52,84,60,48,76][(i*5)%6],q=Math.min(w,480-a),y=96-al+16;r(x,C[i%5],a,y,q,130-y);r(x,"rgba(70,60,80,.16)",a,y,4,130-y);for(let k=0;k<10;k++)r(x,k<2?"#d98a70":"#b9654c",a-1+k*.9,y-10+k-(i%2?0:0),Math.max(2,q+2-k*0),1);for(let b=y+8;b<118;b+=18)for(let e=a+6;e<a+q-8;e+=13){r(x,"#6f8794",e,b,6,9);r(x,"#a9c0cb",e,b,2,4)}a+=w;i++}},0)}
-// ---------- 13: Loguetown, el patíbulo. Tashigi (108 x 84), Smoker corriendo y la tormenta ----------
+// ---------- Loguetown, el patíbulo. Tashigi (108 x 84), Smoker corriendo y la tormenta ----------
 const kat13=(x,q,a)=>{const u=Math.cos(a),v=Math.sin(a);linea(x,"#5f8a5a",q[0]-u*8,q[1]-v*8,q[0]+u*2,q[1]+v*2,3);linea(x,"#d9b25a",q[0]+u*3-v*3,q[1]+v*3+u*3,q[0]+u*3+v*3,q[1]+v*3-u*3,2);linea(x,"#c3cad8",q[0]+u*4,q[1]+v*4,q[0]+u*32,q[1]+v*32,3);linea(x,"#fff",q[0]+u*5,q[1]+v*5-1,q[0]+u*30,q[1]+v*30-1,1)};
 const tashij=tipo({W:108,H:84,pierna:22,torso:17,br:13,brazo:4,hombro:6,paso:3,abre:5,gp:5,piel:"#f3c8a4",manga:"#4a6ea3",manga2:"#38557f",pant:"#33303f",pant2:"#23202c",bota:"#5a3f2a",
   cuerpo:(x,cx,h,p,cad)=>{r(x,"#4a6ea3",cx-7,h,15,20);r(x,"#38557f",cx-7,h,4,20);r(x,"#fffaf0",cx,h,4,7);r(x,"#d9b25a",cx-7,cad-3,15,3);linea(x,"#5f8a5a",cx+2,cad,cx-15,cad+7,3)},
@@ -649,7 +649,7 @@ function crea13(txt,hoja,uno){const en=(k,w,h,d,f)=>uno(k,w,h,x=>{x.translate(0,
   en("dragon",46,56,6,x=>{const cx=22;for(let i=0;i<40;i++)r(x,i%7<2?"#2f5a45":"#3f7a5a",cx-9-i*.2,8+i,19+i*.4,1);r(x,"#23202c",cx-6,46,6,3);r(x,"#23202c",cx+3,46,6,3);ovalo(x,"#3f7a5a",cx,8,10,10);r(x,"#d9a27a",cx-1,4,9,10);r(x,TINTA,cx+1,7,2,2);r(x,TINTA,cx+5,7,2,2);r(x,"#a8412a",cx-1,8,2,6);r(x,"#7d1f1b",cx+2,12,5,1)});
   en("barrilv",26,30,0,x=>{ovalo(x,"#a8794d",13,5,10,4);for(let i=0;i<22;i++)r(x,i===4||i===16?"#59607a":i%2?"#8a5f3a":"#7d5431",3-Math.sin(i/22*3.14)*1.6,5+i,20+Math.sin(i/22*3.14)*3.2,1)});
   for(const k of["astillap","rec13"])uno(k,k==="rec13"?12:20,k==="rec13"?13:16,x=>{const g=k==="rec13"?.6:1;linea(x,"#6b4a30",2*g,13*g,16*g,4*g,k==="rec13"?3:5);linea(x,"#a8794d",3*g,11*g,15*g,3*g,1);linea(x,"#ffe98a",12*g,10*g,17*g,2*g,1)})}
-// ---------- 14: Reverse Mountain, Laboon y el Cabo Gemelo ----------
+// ---------- Reverse Mountain, Laboon y el Cabo Gemelo ----------
 function crea14(txt,hoja,uno){
   uno("flujo",32,8,x=>{r(x,"rgba(120,196,236,.85)",0,2,32,6);r(x,"#d9f2ff",0,1,32,2);for(const[a,b,w]of[[2,4,9],[17,5,8],[10,6,6],[25,3,5]])r(x,"#fff",a,b,w,1)});
   uno("espuma",26,8,x=>{ovalo(x,"#ffffffcc",13,5,12,3);ovalo(x,"#fff",9,4,5,2);ovalo(x,"#fff",18,4,4,2)});
@@ -682,7 +682,7 @@ function crea14(txt,hoja,uno){
   uno("marca2",70,60,x=>{ovalo(x,"#ffc94d",35,24,28,5);ovalo(x,"#ffc94d",35,16,16,12);r(x,"#c0463a",19,17,32,5)});
   uno("cubopintura",20,18,x=>{r(x,"#8a91a6",3,5,14,12);r(x,"#59607a",3,14,14,3);r(x,"#fff",3,4,14,3);r(x,"#fff",6,7,2,5);r(x,"#fff",13,7,2,3);linea(x,"#59607a",3,5,10,0,1);linea(x,"#59607a",17,5,10,0,1)});
   for(const k of["canarota","rec14"])uno(k,k==="rec14"?12:22,k==="rec14"?13:18,x=>{const g=k==="rec14"?.6:1;linea(x,"#5a3b24",2*g,15*g,14*g,5*g,k==="rec14"?3:5);linea(x,"#a8794d",3*g,13*g,13*g,4*g,1);linea(x,"#ffe0a8",14*g,2*g,18*g,7*g,2);r(x,"#d9b25a",6*g,9*g,3*g,3*g)})}
-// ---------- 15: Whisky Peak de día y de noche. Cazarrecompensas, Igaram y Miss Monday (112 x 100) ----------
+// ---------- Whisky Peak de día y de noche. Cazarrecompensas, Igaram y Miss Monday (112 x 100) ----------
 function cazador(x,ox,p){const b=p.b||0,l=p.l||0,cx=ox+24+l,h=11+b,S="#d9a27a",k=cx-l,A="#8f6f3e";miembro(x,"#4a3a2e",[cx-3,h+20],[k-5+(p.p2||0),40],-1,5);miembro(x,"#5f4b3a",[cx+3,h+20],[k+5+(p.p1||0),40],1,5);r(x,"#23202c",k-8+(p.p2||0),39,7,4);r(x,"#23202c",k+2+(p.p1||0),39,7,4);
   miembro(x,"#c98a62",[cx-6,h+12],[cx+p.a2[0],h+11+p.a2[1]],-1,5);r(x,"#efe6d0",cx-9,h+9,18,12);r(x,A,cx-9,h+9,6,12);r(x,A,cx+4,h+9,5,12);r(x,"#c0463a",cx-9,h+20,18,3);r(x,S,cx-5,h-2,12,11);r(x,"#5a3a2a",cx-3,h+6,10,4);r(x,"#8f6f3e",cx-11,h-3,24,3);r(x,"#8f6f3e",cx-6,h-9,14,7);r(x,"#5a4326",cx-6,h-4,14,2);if(p.e==="x"){r(x,TINTA,cx,h+2,2,1);r(x,TINTA,cx+4,h+2,2,1)}else{r(x,TINTA,cx+1,h+1,1,3);r(x,TINTA,cx+5,h+1,1,3)}
   const m=[cx+p.a1[0],h+11+p.a1[1]],[u,v]=p.f;linea(x,"#6b4a30",m[0]-u*3,m[1]-v*3,m[0]+u*10,m[1]+v*10,3);linea(x,"#59607a",m[0]+u*10,m[1]+v*10,m[0]+u*18,m[1]+v*18,7);linea(x,"#c3cad8",m[0]+u*11-v*2,m[1]+v*11+u*2,m[0]+u*17-v*2,m[1]+v*17+u*2,2);miembro(x,S,[cx+7,h+12],m,1,5,q=>r(x,S,q[0]-2,q[1]-2,5,5))}
@@ -713,7 +713,7 @@ function crea15(txt,hoja,uno){hoja("cazador",52,52,GATUNOS,(x,o,p)=>{x.translate
   uno("luzf",130,130,x=>{const g=x.createRadialGradient(65,65,4,65,65,64);g.addColorStop(0,'rgba(255,214,130,.75)');g.addColorStop(.35,'rgba(255,180,90,.3)');g.addColorStop(1,'rgba(255,160,70,0)');x.fillStyle=g;x.fillRect(0,0,130,130)},0);
   uno("plato",16,8,x=>{ovalo(x,"#fff",8,5,7,2);ovalo(x,"#d8784a",8,3,4,3)});
   for(const k of["jarrab","rec15"])uno(k,k==="rec15"?12:20,k==="rec15"?13:21,x=>{const g=k==="rec15"?.6:1;r(x,"#7d5431",3*g,6*g,12*g,14*g);r(x,"#a8794d",5*g,6*g,3*g,14*g);r(x,"#59607a",3*g,9*g,12*g,2*g);r(x,"#59607a",3*g,16*g,12*g,2*g);r(x,"#fff",2*g,2*g,14*g,5*g);r(x,"#7d5431",15*g,9*g,4*g,2*g);r(x,"#7d5431",17*g,9*g,2*g,8*g);r(x,"#7d5431",15*g,15*g,4*g,2*g)})}
-// ---------- 16: Whisky Peak, cien contra uno. Mr. 8, Mr. 5, Miss Valentine, Vivi y Luffy con la tripa llena ----------
+// ---------- Whisky Peak, cien contra uno. Mr. 8, Mr. 5, Miss Valentine, Vivi y Luffy con la tripa llena ----------
 const mr8j=tipo({W:104,H:92,pierna:24,torso:26,br:16,brazo:6,hombro:9,paso:5,abre:7,gp:6,piel:"#e0b08a",manga:"#3f6f4a",manga2:"#2f5638",pant:"#efe6d0",pant2:"#cfc3a4",bota:"#23232f",
   cuerpo:(x,cx,h,p,cad)=>{r(x,"#3f6f4a",cx-10,h,20,27);r(x,"#2f5638",cx-10,h,6,27);r(x,"#fff",cx-2,h,6,17);r(x,"#c0463a",cx,h+1,3,11);r(x,"#ffd25a",cx+7,h+5,2,2);r(x,"#ffd25a",cx+7,h+11,2,2);r(x,"#23232f",cx-10,cad-3,20,3)},
   cabeza:(x,cx,h,p)=>{const S="#e0b08a",P="#d8a03c";h-=16;for(const d of[-1,1])for(let i=0;i<4;i++){ovalo(x,P,cx+1+d*13,h+6+i*6,5,4);ovalo(x,"#f0c46a",cx+d*12,h+5+i*6,3,2);if(p.riz)r(x,"#23232f",cx+(d>0?15:-15),h+5+i*6,4,2)}ovalo(x,P,cx+1,h+1,12,7);r(x,S,cx-6,h+2,15,14);ojos(x,cx-1,h+7,p,6);r(x,S,cx+8,h+9,3,3);r(x,"#c0565a",cx+1,h+13,7,p.boca?3:1)},

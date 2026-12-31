@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.72",
+  "archivo": "raulquiz-73.apk",
+  "novedades": "Cambio por dentro para poder añadir islas sin romper nada. Tu partida pasa sola y se guarda aparte una copia de cómo estaba. En la travesía, la pelea final es contra un barco de la Marina sin nombre, y el teniente Fullbody se presenta en el Baratie. El tablón ya no enseña desafíos de mapas que no has abierto, la estantería del Merry enseña los recuerdos de todos los mapas y al terminar los primeros mapas también puedes subir al Merry."
+ },
+ {
   "version": "1.71",
   "archivo": "raulquiz-72.apk",
   "novedades": "Guardado seguro: en Android la partida va también a un archivo propio, avisa si no se puede guardar y hay una copia anterior. Inicio nuevo con Grand Line Adventure delante, mapas agrupados por sagas con número y silueta, y contador de FPS escondido en Ajustes."
