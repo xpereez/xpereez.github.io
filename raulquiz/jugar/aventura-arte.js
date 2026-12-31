@@ -773,5 +773,16 @@ reflejos:x=>{for(const[a,b,k,k2]of[[1,2,"#5f9fd0","#4a83b4"],[4,7,"#8fc6ea","#6f
   contra:x=>{espada(x,4,18,17,4);espada(x,17,18,4,4);r(x,"#ffd25a",10,1,2,4);r(x,"#ffd25a",6,8,2,1);r(x,"#ffd25a",14,8,2,1)},
   picado:x=>{espada(x,11,2,11,17);for(const[a,b]of[[4,17],[17,17],[2,20],[19,20]])r(x,"#ffd25a",a,b,2,2)}};
 const suelto=(w,hh,f)=>{const x=caja(w,hh);f(x);contorno(x);return x.canvas};
-const retrato=i=>[()=>suelto(48,40,x=>luffy(x,0,POSES[0])),()=>suelto(48,40,x=>zoro(x,0,POSESZ[0])),()=>suelto(48,40,x=>namij(x,0,POSESN[0])),()=>suelto(48,40,x=>usoppj(x,0,POSESU[0])),()=>suelto(48,40,x=>sanjij(x,0,POSESS[0]))][i](),icono=k=>suelto(22,22,MEJORADAS[k]);
-return{crea,casa,sala,retrato,icono,CUADROS,BALDOSAS}})();
+// Los trajes: cada uno cambia solo los colores de la ropa. El 0 es el de siempre y el 4, el de maestría
+const ROPA=[["#c92f22","#8f1d18","#23508f","#2f6bb8","#f0c63f"],["#f3f0e4","#cfcab8","#3f7a4a","#2f5e3a","#5a9a62","#1f2a2c","#33433f"],["#4a78c8","#e07a2c","#b85d1c","#f2d15a"],["#8a5a34","#6f4628","#7d8a3f","#99a855","#c9cf7a","#f3efe2"],["#23232f","#3a3a52","#5a8fc8"]];
+const TRAJES=[[["#2f86c9","#1d5690","#8f7a4c","#c4ab74","#f3efe2"],["#f4efe2","#cbc3b0","#1c1c28","#343449","#c92f22"],["#2a2238","#171221","#8f6a22","#d9a93a","#fbe49a"],["#8a45b5","#5a2a7d","#a9a08c","#e9e2d0","#ffd25a"]],
+  [["#a9c8f2","#7d9cc8","#c96a3c","#9a4a26","#e59a6c","#2c2a3a","#45425a"],["#f4efe2","#cbc3b0","#a8322c","#7a1f1c","#d95a4a","#e2dac6","#f4efe2"],["#2a2238","#171221","#d9a93a","#a87c24","#fbe49a","#171221","#2f2840"],["#3f3a4c","#28243a","#8a45b5","#5a2a7d","#b57ad9","#1c1a28","#332f45"]],
+  [["#d9486a","#3f8f86","#2a665f","#f3efe2"],["#23232f","#a8322c","#7a1f1c","#ffd25a"],["#d9a93a","#2a2238","#171221","#fbe49a"],["#8a45b5","#6b3a94","#4a2569","#ffd25a"]],
+  [["#4a78a8","#345a82","#c96a3c","#e08a5a","#f6c49a","#f3efe2"],["#3f7a4a","#2f5e3a","#e2dac6","#f4efe2","#c92f22","#ffd25a"],["#2a2238","#171221","#d9a93a","#f2d15a","#fbe89a","#d9a93a"],["#8a45b5","#5a2a7d","#ffd25a","#ffe08a","#c92f22","#e9e2d0"]],
+  [["#33507a","#4a6c9c","#f3efe2"],["#d8d0bc","#f4efe2","#a8322c"],["#2a2238","#4a3d62","#d9a93a"],["#5a2a7d","#7d45a5","#f3efe2"]]];
+const rgb=c=>parseInt(c.slice(1),16),pinta=(cv,i,k)=>{if(!k)return cv;const x=cv.getContext("2d",{willReadFrequently:true}),d=x.getImageData(0,0,cv.width,cv.height),D=d.data,m=new Map(ROPA[i].map((c,n)=>[rgb(c),rgb(TRAJES[i][k-1][n])]));for(let n=0;n<D.length;n+=4){if(!D[n+3])continue;const c=m.get(D[n]<<16|D[n+1]<<8|D[n+2]);if(c!==undefined){D[n]=c>>16;D[n+1]=c>>8&255;D[n+2]=c&255}}x.putImageData(d,0,0);return cv};
+// Lleva a las hojas del juego el traje que se ha puesto cada uno. Se guarda la hoja original para poder volver
+const puesto=i=>{const k=E.isla["puesto"+i]||0;return k&&E.isla["traje"+i+"_"+k]&&k<5?k:0},DE=new WeakMap();
+const viste=txt=>[["luffy",0],["luffyg",0],["zoro",1],["namij",2],["usoppj",3],["sanjij",4]].forEach(([n,i])=>{if(!txt.exists(n))return;const t=txt.get(n),cv=t.getSourceImage(),k=puesto(i);let q=DE.get(cv);if(!q){if(!k)return;const c=caja(cv.width,cv.height).canvas;c.getContext("2d").drawImage(cv,0,0);DE.set(cv,q={c,k:0})}if(q.k===k)return;q.k=k;const x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);x.drawImage(q.c,0,0);pinta(cv,i,k);if(t.refresh)t.refresh()});
+const retrato=(i,k=puesto(i))=>pinta(retrato0(i),i,k),retrato0=i=>[()=>suelto(48,40,x=>luffy(x,0,POSES[0])),()=>suelto(48,40,x=>zoro(x,0,POSESZ[0])),()=>suelto(48,40,x=>namij(x,0,POSESN[0])),()=>suelto(48,40,x=>usoppj(x,0,POSESU[0])),()=>suelto(48,40,x=>sanjij(x,0,POSESS[0]))][i](),icono=k=>suelto(22,22,MEJORADAS[k]);
+return{crea,viste,puesto,TRAJES,casa,sala,retrato,icono,CUADROS,BALDOSAS}})();
