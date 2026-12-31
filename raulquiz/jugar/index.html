@@ -335,7 +335,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.75";
+const VERSION="1.76";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -387,6 +387,11 @@ const fuente=x=>{const c=COMPROBADO[x.id],t=TRAMOS[x.arco],donde=x.arco==="ex"?"
 // Logros: [clave, nombre, qué hay que hacer, comprobación, 1 si es secreto, 1 si está retirado]. Los retirados eran de la Travesía y de Leyenda (hasta la 1.13) y de las temporadas (hasta la 1.14): solo se ven si ya se tenían.
 const cu=(k,n)=>{E.c[k]=Math.max(0,(E.c[k]||0)+(n||1))},racha=(k,ok)=>{E.c[k]=ok?(E.c[k]||0)+1:0;E.c[k+"M"]=Math.max(E.c[k+"M"]||0,E.c[k])};
 const cuantos=o=>Object.keys(o).length;
+// De largo recorrido (1.76): el sexto dato es lo que se lleva y lo que falta, para enseñarlo. Los de la aventura cuentan los mapas de la historia que haya, así que crecen con ella
+const HIST=()=>MAPAS.filter(m=>!m.aparte),quienes=()=>[E.avt,E.avt.z,E.avt.n,E.avt.u,E.avt.s].filter(Boolean),algun=(k,id)=>quienes().some(a=>a[k+"_"+id]>0),
+ LARGO={mm:()=>[total().b,2000],s5:()=>[E.c.segM||0,50],r9:()=>[E.record||0,60],al:()=>[ALBUM.reduce((n,a)=>n+a.l.filter(x=>E.col[x.id]).length,0),ALBUM.reduce((n,a)=>n+a.l.length,0)],
+  h0:()=>[MAPAS.filter(m=>m.hoja&&E.isla["hoja_"+m.id]).length,MAPAS.filter(m=>m.hoja).length],m3:()=>[HIST().filter(m=>[0,1,2].every(k=>E.isla["medalla_"+m.id+"_"+k])).length,HIST().length],vd:()=>[HIST().filter(m=>algun("vd",m.id)).length,HIST().length],c5:()=>[quienes().filter(a=>HIST().filter(m=>a["v_"+m.id]+a["vd_"+m.id]>0).length>=5).length,5],me:()=>[typeof Aventura!=="undefined"&&Aventura.estilo?[0,1,2,3,4].filter(i=>Aventura.estilo(i).every(q=>q.ok)).length:0,3]};
+const lleva=k=>LARGO[k]()[0]>=LARGO[k]()[1];
 const LOGROS=[
 ["pr","Primer cartel","Gana tus primeros berries",()=>E.berries>0],
 ["fr","Catador de frutas","Acierta 20 preguntas de frutas seguidas",()=>E.c.frM>=20],
@@ -432,7 +437,17 @@ const LOGROS=[
 ["ju","Por los pelos","Superaste un nivel de la Travesía con 7 aciertos justos",()=>E.c.justo>=1,1,1],
 ["ti","Cabezota","Acierta una pregunta que habías fallado tres veces",()=>E.c.testa>=1,1],
 ["ho","Naufragio exprés","Hunde la aventura de Supervivencia antes del tercer día",()=>E.c.expres>=1,1],
-["oh","Estudioso de Ohara","Escribe tu propia teoría en cinco misterios",()=>cuantos(E.mias)>=5,1]];
+["oh","Estudioso de Ohara","Escribe tu propia teoría en cinco misterios",()=>cuantos(E.mias)>=5,1],
+["mm","Dos mil aciertos","Acierta 2.000 respuestas en total",()=>lleva("mm")],
+["s5","Mar sin una ola","Acierta 50 respuestas seguidas, en el modo que sea",()=>lleva("s5")],
+["r9","Sesenta y en pie","Llega a 60 aciertos en Resistencia",()=>lleva("r9")],
+["al","Ni un hueco en el álbum","Consigue todas las cartas de todas las colecciones",()=>lleva("al")],
+["h0","Cartero de los mares","Aventura: encuentra todas las hojas sueltas",()=>lleva("h0")],
+["m3","Nada que demostrar","Aventura: consigue las tres medallas en todos los mapas de la historia",()=>lleva("m3")],
+["vd","A contracorriente","Aventura: termina en difícil todos los mapas de la historia, con quien quieras",()=>lleva("vd")],
+["c5","Una tripulación entera","Aventura: termina cinco mapas con cada uno de los cinco personajes",()=>lleva("c5")],
+["me","Cada uno a su manera","Aventura: consigue el traje de maestría de tres personajes",()=>lleva("me")],
+["pz","La promesa","Aventura: aguanta el duelo hasta el final",()=>algun("v","baratie_duel")||algun("vd","baratie_duel"),1]];
 const logrables=()=>LOGROS.filter(l=>!l[5]||E.logros[l[0]]);
 const total=()=>Object.values(E.s).reduce((a,x)=>({b:a.b+x.b,t:a.t+x.t}),{b:0,t:0});
 function premios(avisa){for(const l of LOGROS)if(!E.logros[l[0]]&&l[3]()){E.logros[l[0]]=1;if(avisa)anuncia(l)}}
@@ -450,7 +465,7 @@ function siguienteAnuncio(){quitaAviso();if(callado||!cola.length)return;const l
   anuncio=h("div",{cl:"aviso-logro"+(l.nivel?" nivel":""),on:siguienteAnuncio},l.nivel?h("div",{cl:"medalla",textContent:l.nivel}):ic(l[0]?"medalla":"estrella"),tx);anuncio.setAttribute("role","status");document.body.append(anuncio);
   anuncio.reloj=setTimeout(siguienteAnuncio,l.nivel?3400:cola.length?2400:3400)}
 function logros(){pinta(inicio,cab(cuantos(E.logros)+" de "+logrables().length),h("h1",{cl:"texto",textContent:"Logros"}),h("div",{cl:"lista"},
-  ...logrables().map(l=>{const si=E.logros[l[0]],oculto=l[4]&&!si;return h("div",{cl:"tj logro"+(si?" carta":" cerrado")},ic("medalla"),h("span",{cl:"tx"},h("b",{textContent:oculto?"Logro secreto":l[1]+(si?" (conseguido)":"")}),h("span",{textContent:oculto?"Sabrás cuál es cuando lo consigas.":l[2]})))})))}
+  ...logrables().map(l=>{const si=E.logros[l[0]],oculto=l[4]&&!si;return h("div",{cl:"tj logro"+(si?" carta":" cerrado")},ic("medalla"),h("span",{cl:"tx"},h("b",{textContent:oculto?"Logro secreto":l[1]+(si?" (conseguido)":"")}),h("span",{textContent:oculto?"Sabrás cuál es cuando lo consigas.":l[2]+(!si&&LARGO[l[0]]?". Llevas "+Math.min(...LARGO[l[0]]()).toLocaleString("es")+" de "+LARGO[l[0]]()[1].toLocaleString("es"):"")})))})))}
 
 const todas=()=>[].concat(...[...Object.keys(CATS),...Object.keys(MODOS)].map(permitidas));
 // Una ronda que va de lo fácil a lo difícil: reparte las 10 entre los niveles.
