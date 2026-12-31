@@ -308,6 +308,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   crea11(txt,hoja,uno);
   crea12(txt,hoja,uno);
   crea13(txt,hoja,uno);
+  creab(txt,hoja,uno);
 //</creas>
   // Fondos que se repiten: cielo, nubes, isla con molinos y dos filas de selva
   uno("cielo",4,216,x=>{const c=["#3f8fd0","#58a4dc","#74b8e6","#93cbee","#b4dcf2","#d3ebf2","#ecf3e4"];c.forEach((k,i)=>r(x,k,0,i*22,4,30));r(x,"#4a9cc9",0,150,4,66);for(let i=0;i<5;i++)r(x,"#7fc2df",0,152+i*11,3,1)},0);
@@ -645,6 +646,12 @@ function crea13(txt,hoja,uno){const en=(k,w,h,d,f)=>uno(k,w,h,x=>{x.translate(0,
   en("dragon",46,56,6,x=>{const cx=22;for(let i=0;i<40;i++)r(x,i%7<2?"#2f5a45":"#3f7a5a",cx-9-i*.2,8+i,19+i*.4,1);r(x,"#23202c",cx-6,46,6,3);r(x,"#23202c",cx+3,46,6,3);ovalo(x,"#3f7a5a",cx,8,10,10);r(x,"#d9a27a",cx-1,4,9,10);r(x,TINTA,cx+1,7,2,2);r(x,TINTA,cx+5,7,2,2);r(x,"#a8412a",cx-1,8,2,6);r(x,"#7d1f1b",cx+2,12,5,1)});
   en("barrilv",26,30,0,x=>{ovalo(x,"#a8794d",13,5,10,4);for(let i=0;i<22;i++)r(x,i===4||i===16?"#59607a":i%2?"#8a5f3a":"#7d5431",3-Math.sin(i/22*3.14)*1.6,5+i,20+Math.sin(i/22*3.14)*3.2,1)});
   for(const k of["astillap","rec13"])uno(k,k==="rec13"?12:20,k==="rec13"?13:16,x=>{const g=k==="rec13"?.6:1;linea(x,"#6b4a30",2*g,13*g,16*g,4*g,k==="rec13"?3:5);linea(x,"#a8794d",3*g,11*g,15*g,3*g,1);linea(x,"#ffe98a",12*g,10*g,17*g,2*g,1)})}
+function creab(txt,hoja,uno){
+  // El barquito de papel de Mila, dibujado con tiza
+  uno("barquito",20,14,x=>{const c="#fff9e6",o="#5b4a3a88";linea(x,o,1,9,19,9,3);linea(x,o,10,1,4,8,3);linea(x,o,10,1,16,8,3);x.fillStyle=c;x.beginPath();x.moveTo(10,1);x.lineTo(16,8);x.lineTo(4,8);x.fill();x.beginPath();x.moveTo(1,8);x.lineTo(19,8);x.lineTo(15,13);x.lineTo(5,13);x.fill();linea(x,"#c9bfa0",10,2,10,8,1);linea(x,"#c9bfa0",5,10,15,10,1)});
+  uno("olla",30,30,x=>{r(x,"#5a3b24",3,20,24,3);r(x,"#7d5431",5,23,3,7);r(x,"#7d5431",22,23,3,7);r(x,"#2e323c",6,9,18,11);r(x,"#4a505e",7,10,4,9);r(x,"#23262e",3,11,4,3);r(x,"#23262e",23,11,4,3);r(x,"#e9c27a",7,8,16,2);r(x,"#d8784a",10,7,4,2);r(x,"#8fbf5a",16,7,3,2);r(x,"#ffffff55",10,2,2,4);r(x,"#ffffff44",15,0,2,5);r(x,"#ffffff33",19,3,2,3)});
+  uno("farolillo",12,18,x=>{r(x,"#3a2a1c",5,0,2,3);r(x,"#7a4a22",2,3,8,2);r(x,"#ffcf5a",1,5,10,9);r(x,"#fff3b8",4,7,4,5);r(x,"#d98a2a",1,5,1,9);r(x,"#d98a2a",10,5,1,9);r(x,"#7a4a22",2,14,8,2);r(x,"#b5342e",5,16,2,2)});
+  uno("globito",16,13,x=>{r(x,"#1d2a3a",1,0,14,10);r(x,"#1d2a3a",0,1,16,8);r(x,"#fff",1,1,14,8);r(x,"#1d2a3a",4,10,4,2);r(x,"#fff",5,9,2,2);for(const k of[3,7,11])r(x,"#1d2a3a",k,4,2,2)})}
 //</piezas>
 // Para los menús: cada personaje de cuerpo entero y el icono de cada mejora, en 22 x 22
 const espada=(x,a,b,c,d)=>{const n=Math.hypot(c-a,d-b),u=(c-a)/n,v=(d-b)/n;linea(x,"#eef4f8",a+u*6,b+v*6,c,d,3);linea(x,"#9fb0c0",a+u*6+1,b+v*6+1,c,d,1);linea(x,"#7d2430",a,b,a+u*4,b+v*4,3);linea(x,"#d9b25a",a+u*5-v*3,b+v*5+u*3,a+u*5+v*3,b+v*5-u*3,2)};
