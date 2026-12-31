@@ -167,7 +167,8 @@ const SAGAS=[
   ["Loguetown",["loguetown_city","loguetown_scaffold"]],
   ["Reverse Mountain",["reverse_mountain"]],
   ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
-  ["Little Garden",["little_garden_jungle","little_garden_wax"]]];
+  ["Little Garden",["little_garden_jungle","little_garden_wax"]],
+  ["Drum",["drum_snow"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -270,6 +271,12 @@ MAPA({id:"little_garden_wax",nombre:"Little Garden, la cera",arco:"lg",tema:"cir
   dificil:"Menos tiempo para salvarlos, más cera y copias que engañan. Vencer a Mr. 3 da 180 millones de berries",
   ruta:"La cera aguanta golpes, pero no una llama. Buscad candelabros.",
   hoja:[111,16,"Teo ha querido hacer una vela con forma de barco para el señor grande. Le ha salido una patata con palo. El señor grande la ha puesto en la entrada de su cueva y ha dicho que es el barco más bonito que le han regalado. Tiene la mano tan grande que casi la pisa al darnos las gracias. Mila."]});
+MAPA({id:"drum_snow",nombre:"Drum, la nieve",arco:"dr",tema:"nieve",mejoras:19,cielo:["#8fa8c8","#eef4fa","#ffffff"],
+  silueta:[[0,26,40,2],[17,-2,7,28],[19,-7,3,5],[16,-3,9,2],[5,8,5,18],[4,7,7,2],[30,11,5,15],[29,10,7,2],[11,20,6,6],[24,21,6,5]],
+  trae:"Una isla helada, ventiscas, conejos del tamaño de un oso y una avalancha. Las bolas de nieve crecen al rodar",
+  dificil:"El viento empuja más, el hielo aguanta menos y el Lapan esconde dos bolas. Vencerlo da 180 millones de berries",
+  ruta:"El rumbo a Alabasta puede esperar. Nami tiene fiebre y hace falta un médico.",
+  hoja:[71,18,"Aquí nieva hacia todos los lados. Teo dice que ha visto un reno con sombrero. Le he dicho que los renos no llevan sombrero. Ha contestado que este sí, y que le ha dado las buenas noches y se ha ido corriendo. Le he puesto otra manta. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -348,7 +355,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.78";
+const VERSION="1.79";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
