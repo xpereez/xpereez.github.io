@@ -310,6 +310,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   crea13(txt,hoja,uno);
   crea14(txt,hoja,uno);
   crea15(txt,hoja,uno);
+  crea16(txt,hoja,uno);
   creab(txt,hoja,uno);
 //</creas>
   // Fondos que se repiten: cielo, nubes, isla con molinos y dos filas de selva
@@ -712,6 +713,42 @@ function crea15(txt,hoja,uno){hoja("cazador",52,52,GATUNOS,(x,o,p)=>{x.translate
   uno("luzf",130,130,x=>{const g=x.createRadialGradient(65,65,4,65,65,64);g.addColorStop(0,'rgba(255,214,130,.75)');g.addColorStop(.35,'rgba(255,180,90,.3)');g.addColorStop(1,'rgba(255,160,70,0)');x.fillStyle=g;x.fillRect(0,0,130,130)},0);
   uno("plato",16,8,x=>{ovalo(x,"#fff",8,5,7,2);ovalo(x,"#d8784a",8,3,4,3)});
   for(const k of["jarrab","rec15"])uno(k,k==="rec15"?12:20,k==="rec15"?13:21,x=>{const g=k==="rec15"?.6:1;r(x,"#7d5431",3*g,6*g,12*g,14*g);r(x,"#a8794d",5*g,6*g,3*g,14*g);r(x,"#59607a",3*g,9*g,12*g,2*g);r(x,"#59607a",3*g,16*g,12*g,2*g);r(x,"#fff",2*g,2*g,14*g,5*g);r(x,"#7d5431",15*g,9*g,4*g,2*g);r(x,"#7d5431",17*g,9*g,2*g,8*g);r(x,"#7d5431",15*g,15*g,4*g,2*g)})}
+// ---------- 16: Whisky Peak, cien contra uno. Mr. 8, Mr. 5, Miss Valentine, Vivi y Luffy con la tripa llena ----------
+const mr8j=tipo({W:104,H:92,pierna:24,torso:26,br:16,brazo:6,hombro:9,paso:5,abre:7,gp:6,piel:"#e0b08a",manga:"#3f6f4a",manga2:"#2f5638",pant:"#efe6d0",pant2:"#cfc3a4",bota:"#23232f",
+  cuerpo:(x,cx,h,p,cad)=>{r(x,"#3f6f4a",cx-10,h,20,27);r(x,"#2f5638",cx-10,h,6,27);r(x,"#fff",cx-2,h,6,17);r(x,"#c0463a",cx,h+1,3,11);r(x,"#ffd25a",cx+7,h+5,2,2);r(x,"#ffd25a",cx+7,h+11,2,2);r(x,"#23232f",cx-10,cad-3,20,3)},
+  cabeza:(x,cx,h,p)=>{const S="#e0b08a",P="#d8a03c";h-=16;for(const d of[-1,1])for(let i=0;i<4;i++){ovalo(x,P,cx+1+d*13,h+6+i*6,5,4);ovalo(x,"#f0c46a",cx+d*12,h+5+i*6,3,2);if(p.riz)r(x,"#23232f",cx+(d>0?15:-15),h+5+i*6,4,2)}ovalo(x,P,cx+1,h+1,12,7);r(x,S,cx-6,h+2,15,14);ojos(x,cx-1,h+7,p,6);r(x,S,cx+8,h+9,3,3);r(x,"#c0565a",cx+1,h+13,7,p.boca?3:1)},
+  arma2:0,delante:(x,cx,h,p,cad,m)=>{const[a,b]=m,G="#ffcf4a",g="#c98f22";linea(x,G,a-2,b-8,a+2,b+4,4);linea(x,g,a-3,b-8,a+1,b+5,1);linea(x,G,a+2,b+4,a+11,b+3,5);ovalo(x,G,a+15,b,6,6);ovalo(x,"#5a3b14",a+17,b,3,4);r(x,"#fff3b8",a+10,b+1,3,1);linea(x,g,a-2,b-8,a-7,b-10,2);if(p.fu){ovalo(x,"#ff9a4d",a+25,b,6,5);ovalo(x,"#fff3c0",a+24,b,3,3)}}});
+const MR8S=GESTOS.concat([{b:3,l:-3,a1:[.6,.1],a2:[.4,.6],p1:7,p2:-6},{b:1,l:-5,a1:[.7,0],a2:[.5,.5],p1:8,p2:-7,fu:1,boca:1},{b:4,l:4,a1:[.3,.7],a2:[-.3,.7],p1:7,p2:-7,riz:1},{b:3,l:0,a1:[.3,.7],a2:[-.3,.7],p1:7,p2:-7,riz:1,boca:1}]);
+const mr5j=tipo({W:104,H:92,pierna:26,torso:25,br:17,brazo:6,hombro:9,paso:4,abre:7,gp:6,piel:"#8a5a3c",manga:"#8a6a4a",manga2:"#6a4e34",pant:"#4a3a2e",pant2:"#382b22",bota:"#1a1720",
+  detras:(x,cx,h)=>{r(x,"#6a4e34",cx-12,h+4,24,38);r(x,"#54402c",cx-12,h+4,6,38)},
+  cuerpo:(x,cx,h,p,cad)=>{r(x,"#8a6a4a",cx-10,h,20,26);r(x,"#6a4e34",cx-10,h,6,26);r(x,"#fff",cx-2,h,7,14);r(x,"#d8784a",cx-1,h+1,5,5);r(x,"#ffd25a",cx+6,h+10,2,2);r(x,"#ffd25a",cx+6,h+17,2,2);r(x,"#e9c27a",cx-8,h+10,3,1);r(x,"#e9c27a",cx-8,h+10,1,3);r(x,"#e9c27a",cx-8,h+12,3,1);r(x,"#e9c27a",cx-6,h+13,1,2);r(x,"#e9c27a",cx-8,h+15,3,1)},
+  cabeza:(x,cx,h,p)=>{const S="#8a5a3c",N="#1a1720";h-=14;for(let i=0;i<6;i++)r(x,i%2?N:"#332c38",cx-8+i*3,h-7+(i%3),3,9);r(x,N,cx-8,h-1,17,5);r(x,S,cx-5,h+2,13,13);r(x,N,cx-1,h+5,5,4);r(x,N,cx+5,h+5,5,4);r(x,N,cx-6,h+5,16,1);r(x,"#7a7a92",cx,h+6,1,1);r(x,"#7a7a92",cx+6,h+6,1,1);if(p.e==="x"){linea(x,"#fff",cx-1,h+5,cx+3,h+8,1)}r(x,"#5c3a26",cx+1,h+11,6,p.boca?3:1)},
+  delante:(x,cx,h,p,cad,m,n)=>{if(p.chi)for(const q of p.chi>1?[m,n]:[m]){ovalo(x,"#ff9a4d",q[0]+2,q[1],6,6);ovalo(x,"#fff3c0",q[0]+2,q[1],3,3)}}});
+const MR5S=GESTOS.map((p,i)=>i===2?{...p,chi:1}:i===3?{...p,chi:1}:p).concat([{b:1,l:-2,a1:[.35,-.65],a2:[-.6,.7],p1:4,p2:-4},{b:2,l:5,a1:[1.2,-.4],a2:[-.7,.5],p1:9,p2:-8,boca:1},{b:4,l:7,a1:[1.1,.2],a2:[.9,.6],p1:14,p2:-10,s2:-4,g:.12,chi:2},{b:4,l:7,a1:[1.1,.2],a2:[.9,.6],p1:-6,p2:11,s1:-4,g:.12,chi:2}]);
+// Vivi corriendo, asustada y en guardia
+function vivi(x,ox,p){const S="#f6d0b0",P="#5aa6d6",b=p.b||0,cx=ox+20,h=10+b;linea(x,P,cx-6,h+2,cx-12-(p.c||0),h+18,6);linea(x,"#8fd0f0",cx-7,h+2,cx-13-(p.c||0),h+15,2);miembro(x,S,[cx-1,h+22],[cx-3+(p.p2||0),41-(p.s2||0)],-1,4,q=>r(x,"#7d5431",q[0]-3,q[1]-1,7,5));miembro(x,S,[cx+3,h+22],[cx+4+(p.p1||0),41-(p.s1||0)],1,4,q=>r(x,"#7d5431",q[0]-3,q[1]-1,7,5));
+  miembro(x,S,[cx-4,h+13],[cx+p.a2[0],h+13+p.a2[1]],-1,3);r(x,"#fff",cx-6,h+19,14,6);r(x,"#d9d2c0",cx-6,h+23,14,2);r(x,"#2f7f6f",cx-5,h+11,11,8);r(x,S,cx-5,h+18,11,2);r(x,S,cx-4,h,11,10);r(x,P,cx-6,h-4,14,6);r(x,P,cx-6,h,4,8);r(x,TINTA,cx+1,h+4,1,3);r(x,TINTA,cx+5,h+4,1,3);r(x,"#c0565a",cx+2,h+8,4,p.o?2:1);miembro(x,S,[cx+5,h+13],[cx+p.a1[0],h+13+p.a1[1]],1,3)}
+const VIVIS=[{a1:[6,9],a2:[-5,9]},{a1:[9,2],a2:[-9,4],p1:8,p2:-7,s2:4,c:4},{b:1,a1:[-3,7],a2:[7,5],p1:-5,p2:7,s1:4,c:5},{b:4,a1:[4,-6],a2:[-2,-5],p1:2,p2:-3,o:1}];
+function crea16(txt,hoja,uno){hoja("mr8j",104,92,MR8S,mr8j);hoja("mr5j",104,92,MR5S,mr5j);hoja("vivi",40,48,VIVIS,vivi);
+  // Luffy después de cenar por veinte
+  hoja("luffyg",56,44,POSES,(x,o,p)=>{x.translate(4,4);const b=p.b||0,l=p.l||0,cx=o+22+l,h=13+b;luffy(x,o,p);if(!p.inv){ovalo(x,"#c92f22",cx+1,h+16,10,8);ovalo(x,"#8f1d18",cx-4,h+17,5,6);ovalo(x,PIEL,cx+3,h+17,7,7);r(x,PIEL2,cx+4,h+18,1,2);r(x,"#f0c63f",cx-6,h+22,13,2)}x.setTransform(1,0,0,1,0,0)});
+  hoja("valen",60,72,[0,1,2],(x,o,q)=>{const S="#f6d0b0",A="#ffe06a",a2="#e0b83a",cx=o+28,h=q===1?24:26;
+    if(q!==2){ovalo(x,"#fff3c0",cx+6,h-12,20,8);x.clearRect(cx-16,h-11,44,9);for(const d of[-14,-5,4,13])r(x,"#ff9a4d",cx+6+d,h-18,3,7);linea(x,"#7d5431",cx+6,h-14,cx+6,h+18,2)}
+    r(x,"#ffcf4a",cx-6,h-4,14,7);r(x,"#ffcf4a",cx-7,h,4,9);r(x,A,cx-10,h-5,20,3);r(x,A,cx-5,h-9,11,5);r(x,"#ff9a4d",cx-5,h-6,11,1);r(x,S,cx-4,h,10,9);r(x,TINTA,cx,h+4,1,3);r(x,TINTA,cx+4,h+4,1,3);r(x,"#c0565a",cx+1,h+7,4,q===1?2:1);
+    r(x,A,cx-6,h+10,13,9);for(let i=0;i<11;i++)r(x,i>8?"#fff":A,cx-6-i*.4,h+19+i,13+i*.8,1);for(const[a,b]of[[-3,13],[3,16],[-4,23],[4,24],[0,27]]){r(x,a2,cx+a,h+b,2,2)}r(x,S,cx-8,h+11,3,8);miembro(x,S,[cx+6,h+12],q===2?[cx+12,h+19]:[cx+7,h+6],1,3);
+    if(q===1){r(x,S,cx-3,h+30,3,8);r(x,S,cx+3,h+30,3,8);r(x,"#d8784a",cx-4,h+37,5,4);r(x,"#d8784a",cx+2,h+37,5,4);r(x,"#7d3a22",cx-3,h+41,2,4);r(x,"#7d3a22",cx+3,h+41,2,4)}else{r(x,S,cx-2,h+30,3,8);r(x,S,cx+3,h+30,3,8);r(x,"#d8784a",cx-3,h+37,5,3);r(x,"#d8784a",cx+2,h+37,5,3)}});
+  uno("mocob",14,14,x=>{ovalo(x,"#5a4a3a",7,8,5,5);ovalo(x,"#8a7a5a",6,7,3,3);r(x,"#ff9a4d",8,1,2,3);r(x,"#ffe98a",9,0,2,2)});
+  uno("barric",40,44,x=>{for(const[a,b]of[[2,24],[21,24],[11,5]]){r(x,"#7d5431",a,b,18,18);r(x,"#a8794d",a,b,18,3);r(x,"#5a3b24",a,b+8,18,2);r(x,"#5a3b24",a,b+15,18,2);linea(x,"#5a3b24",a+2,b+4,a+15,b+15,2)}});
+  uno("tejabaja",0+46,14,x=>{for(let i=0;i<5;i++)r(x,i%2?"#b5523a":"#c9674a",i*9+1,2,8,10);r(x,"#8f3f2c",0,11,46,3)});
+  uno("luna",70,70,x=>{const g=x.createRadialGradient(35,35,14,35,35,35);g.addColorStop(0,"rgba(255,247,214,.5)");g.addColorStop(1,"rgba(255,247,214,0)");x.fillStyle=g;x.fillRect(0,0,70,70);ovalo(x,"#fff3cf",35,35,17,17);ovalo(x,"#e9d9a8",29,30,4,3);ovalo(x,"#e9d9a8",41,40,5,4);ovalo(x,"#e9d9a8",38,26,2,2)},0);
+  uno("punol",18,15,x=>{ovalo(x,PIEL,10,7,7,6);r(x,PIEL2,4,11,11,2);for(const y of[4,7,10])r(x,PIEL2,13,y,4,1)});
+  uno("pisotol",22,30,x=>{r(x,PIEL,7,0,8,20);r(x,PIEL2,7,0,3,20);r(x,PIEL,3,18,17,6);r(x,"#8a5a34",2,24,19,4);r(x,"#23232f",9,17,4,2)});
+  uno("bum",64,64,x=>{for(let i=0;i<12;i++){const a=i*Math.PI/6,l=i%2?22:30;linea(x,i%2?"#ff9a4d":"#d8502a",32+Math.cos(a)*8,32+Math.sin(a)*8,32+Math.cos(a)*l,32+Math.sin(a)*l,8)}ovalo(x,"#ff9a4d",32,32,20,20);ovalo(x,"#ffd25a",32,32,14,14);ovalo(x,"#fffbe0",32,32,8,8)},0);
+  uno("cruzada",30,8,x=>{ovalo(x,"#ff5a3c",15,4,14,3);ovalo(x,"#ffd0b0",15,4,8,1)},0);
+  uno("mujer",36,54,x=>{const S="#e9b690",N="#1f1d2b";r(x,"#efe6f4",8,2,20,5);r(x,"#6a4f8f",8,6,20,2);r(x,"#efe6f4",2,8,32,3);r(x,N,10,10,16,11);r(x,S,14,12,10,9);r(x,TINTA,16,15,1,3);r(x,TINTA,21,15,1,3);r(x,"#a8434a",17,19,4,1);r(x,"#6a4f8f",11,22,15,16);r(x,"#8f6fb8",11,22,5,16);r(x,S,16,22,6,5);r(x,"#efe6f4",9,36,19,3);r(x,S,13,39,4,9);r(x,S,20,39,4,9);r(x,"#efe6f4",12,44,5,8);r(x,"#efe6f4",20,44,5,8);r(x,S,7,23,4,14);r(x,S,26,23,4,14)});
+  // El pañuelo con el escudo de un reino lejano
+  for(const k of["panuelo","rec16"])uno(k,k==="rec16"?13:22,k==="rec16"?12:20,x=>{const g=k==="rec16"?.6:1,q=(c,a,b,w,z)=>r(x,c,a*g,b*g,Math.max(1,w*g),Math.max(1,z*g));q("#fff",2,3,18,14);q("#d9d2c0",2,14,18,3);q("#5aa6d6",3,4,16,1);q("#5aa6d6",3,15,16,1);q("#ffcf4a",7,8,8,2);q("#ffcf4a",9,6,4,7);q("#c98f22",10,8,2,3);q("#c98f22",6,9,1,3);q("#c98f22",15,9,1,3)})
+  uno("tirosax",12,12,x=>{ovalo(x,"#ff9a4d",6,6,5,5);ovalo(x,"#fff3c0",6,6,3,3)});uno("tirorizo",14,7,x=>{ovalo(x,"#ff5a3c",7,3,6,3);ovalo(x,"#ffd25a",8,3,3,1)})}
 function creab(txt,hoja,uno){
   // El barquito de papel de Mila, dibujado con tiza
   uno("barquito",20,14,x=>{const c="#fff9e6",o="#5b4a3a88";linea(x,o,1,9,19,9,3);linea(x,o,10,1,4,8,3);linea(x,o,10,1,16,8,3);x.fillStyle=c;x.beginPath();x.moveTo(10,1);x.lineTo(16,8);x.lineTo(4,8);x.fill();x.beginPath();x.moveTo(1,8);x.lineTo(19,8);x.lineTo(15,13);x.lineTo(5,13);x.fill();linea(x,"#c9bfa0",10,2,10,8,1);linea(x,"#c9bfa0",5,10,15,10,1)});
