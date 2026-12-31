@@ -190,7 +190,7 @@ const SIN_LIMITE=9999,tipo=id=>id.replace(/\d.*$/,"");
 const RECIENTES=150;
 let E=nuevo();
 const guarda=()=>{premios(true);try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch(e){}};
-const VERSION="1.66";
+const VERSION="1.67";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -363,7 +363,7 @@ function portada(){lugar=()=>portada();const va=()=>antes("todo",()=>ronda(null)
     cartel(),cartaAventura(),
     h("div",{cl:"dos"},sigue_(),...(retoHecho()?[rapida,cartaDia()]:[cartaDia(),rapida])),
     misFavoritos(),
-    h("p",{cl:"pie",textContent:"App de fans, sin relación con los creadores de One Piece."}))}
+    h("p",{cl:"pie",textContent:"App de fans, sin relación con los creadores de One Piece."}),Movil.pie(h))}
 // Grand Line Adventure en Inicio: un dibujo propio y por dónde vas
 const ESCENA_=(()=>{const q=(c,...l)=>l.map(([x,y,w,h])=>`<rect fill="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("");return q("#4a9fdc",[0,0,160,60])+q("#6db6e6",[0,14,160,46])+q("#a9d8f2",[0,28,160,32])+q("#fff",[14,8,22,4],[18,5,12,4],[104,12,26,4],[110,9,12,4])+q("#8fb98a",[0,38,160,22],[20,34,40,6],[90,35,50,5])
   +q("#d98f78",[66,22,28,3],[62,25,36,3],[58,28,44,3])+q("#f0e2cc",[62,31,36,14],[73,18,14,4])+q("#d98f78",[66,31,5,14],[76,31,5,14],[86,31,5,14])+q("#7d5431",[79,11,1,8])+q("#c8321f",[80,11,7,4])

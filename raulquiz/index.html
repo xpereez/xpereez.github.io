@@ -37,6 +37,7 @@ main{flex:1;overflow-y:auto;padding:16px}
 #novedades{color:var(--suave);font-size:.9rem;overflow-wrap:anywhere;max-height:4.4em;overflow-y:auto}
 #bajar{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--marca);color:var(--sobre);font-weight:600;text-decoration:none}
 #iphone{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:8px!important;font-size:.95rem}#iphone a{color:inherit;font-weight:600;padding:12px 0}#pasa{margin-left:auto}
+#guiaiph{margin-top:6px!important;font-size:.9rem;color:var(--suave)}
 #anteriores{margin-top:8px;font-size:.9rem}
 #anteriores summary{padding:8px 0;color:var(--suave)}
 #anteriores a{display:block;padding:10px 0;color:inherit}
@@ -56,7 +57,8 @@ button:disabled{opacity:.55}
       <div><p><strong id="version">App para Android</strong></p><p id="novedades">Cuando haya una versión lista, podrás descargarla aquí.</p></div>
       <a id="bajar" hidden>Descargar</a>
     </div>
-    <p id="iphone">Para iPhone: <a href="jugar/" target="_blank" rel="noopener noreferrer">abrir el juego</a> <button type="button" id="pasa">Pasar el enlace</button></p>
+    <p id="iphone"><span id="queiph">En iPhone:</span> <a id="abre" href="jugar/" target="_blank" rel="noopener noreferrer">abrir el juego</a> <button type="button" id="pasa">Pasar el enlace</button></p>
+    <p id="guiaiph" hidden>En iPhone no se descarga nada. La primera vez, toca Jugar, luego Compartir y Añadir a pantalla de inicio. Después ábrelo siempre desde ese icono: cada versión nueva se pone sola y tu partida se conserva.</p>
     <details id="anteriores" hidden><summary>Versiones anteriores</summary><div id="viejas"></div></details>
   </div>
 </section>
@@ -118,6 +120,9 @@ function pinta(ms){
     li.append(nodo("pie",m.de==="amigo"?ESTADOS[m.estado]+" · "+h:"Claude · "+h));return li}));
   if(abajo)z.scrollTop=z.scrollHeight;
 }
+// Un iPhone o un iPad no puede instalar un .apk: allí el botón principal abre el juego
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(ios){const b=$("bajar");b.href="jugar/";b.target="_blank";b.rel="noopener noreferrer";b.textContent="Jugar";b.hidden=false;$("version").textContent="raulQuiz para iPhone";$("guiaiph").hidden=false;$("queiph").textContent="Para otro iPhone:";$("abre").hidden=true}
 const apk=v=>/^raulquiz-[\w.-]+\.apk$/.test(v.archivo);
 let firmaApp="";
 async function cargaApp(){
@@ -126,8 +131,9 @@ async function cargaApp(){
     const vs=(await r.json()).filter(apk),f=JSON.stringify(vs);
     if(!vs.length||f===firmaApp)return;firmaApp=f;
     const [v,...viejas]=vs;
-    $("version").textContent="Versión "+v.version;$("novedades").textContent=v.novedades||"";
-    $("bajar").href=v.archivo;$("bajar").download=v.archivo;$("bajar").hidden=false;
+    $("version").textContent="Versión "+v.version+(ios?" para iPhone":"");$("novedades").textContent=v.novedades||"";
+    if(ios){$("bajar").setAttribute("aria-label","Jugar a la versión "+v.version+" en iPhone");return}
+    $("abre").textContent="abrir la "+v.version;$("bajar").href=v.archivo;$("bajar").download=v.archivo;$("bajar").hidden=false;
     $("bajar").setAttribute("aria-label","Descargar la versión "+v.version);
     $("anteriores").hidden=!viejas.length;
     $("viejas").replaceChildren(...viejas.map(x=>{const a=document.createElement("a");a.href=a.download=x.archivo;a.textContent="Descargar la versión "+x.version;return a}));
