@@ -304,6 +304,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
 //<creas>
   crea8(txt,hoja,uno);
   crea9(txt,hoja,uno);
+  crea10(txt,hoja,uno);
 //</creas>
   // Fondos que se repiten: cielo, nubes, isla con molinos y dos filas de selva
   uno("cielo",4,216,x=>{const c=["#3f8fd0","#58a4dc","#74b8e6","#93cbee","#b4dcf2","#d3ebf2","#ecf3e4"];c.forEach((k,i)=>r(x,k,0,i*22,4,30));r(x,"#4a9cc9",0,150,4,66);for(let i=0;i<5;i++)r(x,"#7fc2df",0,152+i*11,3,1)},0);
@@ -530,8 +531,38 @@ function crea9(txt,hoja,uno){hoja("gyojin",52,52,GATUNOS,(x,o,p)=>{x.translate(0
   uno("agujero",36,8,x=>{ovalo(x,"#3a4a5a",18,4,16,3);ovalo(x,"#5fb0dc",18,4,11,2)});
   uno("bolagua",18,18,x=>{ovalo(x,"#3f93c4",9,9,7,7);ovalo(x,"#8fd0ec",8,7,4,4);r(x,"#e6f7ff",6,4,3,2)});uno("burbuja",12,12,x=>{ovalo(x,"#a8dcf4",6,6,4,4);ovalo(x,"#5fb0dc",7,7,2,2);r(x,"#fff",4,3,2,2)});
   uno("olita",26,18,x=>{for(let i=0;i<20;i++){const h=Math.round(15*Math.sin(i/20*Math.PI)**.7*(i/20*.5+.5));r(x,"#3f93c4",3+i,17-h,1,h);r(x,"#e6f7ff",3+i,17-h,1,3)}});uno("pedrusco",18,17,x=>{ovalo(x,"#7a7064",9,9,7,6);ovalo(x,"#9a8f80",7,7,4,3)});
-  uno("conomi",480,130,x=>{for(let i=0;i<480;i++){const y=Math.round(70-20*Math.exp(-(((i-110)/70)**2))-14*Math.exp(-(((i-250)/60)**2))-8*Math.sin(i/480*Math.PI*2));r(x,"#7fb58a",i,y,1,130-y);r(x,"#9ccb98",i,y,1,3)}for(let i=0;i<5;i++){const w=66-i*10,y=66-i*13;r(x,"#cfd8dc",396-w/2+5,y-8,w-10,11);r(x,"#b3c0c8",396-w/2+5,y-8,5,11);for(let k=0;k<4;k++)r(x,"#8d6a78",396-w/2-k,y-12+k,w+k*2,1);r(x,"#7aa0b8",396-3,y-5,6,5)}r(x,"#8d6a78",394,-1,4,8);for(let i=0;i<8;i++){const a=(i*67+20)%360;ovalo(x,"#5d9a72",a+9,72+i%3*9,10,6)}},0);
+  for(const k of["conomi","conomi2"])uno(k,480,130,x=>{for(let i=0;i<480;i++){const y=Math.round(70-20*Math.exp(-(((i-110)/70)**2))-14*Math.exp(-(((i-250)/60)**2))-8*Math.sin(i/480*Math.PI*2));r(x,"#7fb58a",i,y,1,130-y);r(x,"#9ccb98",i,y,1,3)}if(k==="conomi"){for(let i=0;i<5;i++){const w=66-i*10,y=66-i*13;r(x,"#cfd8dc",396-w/2+5,y-8,w-10,11);r(x,"#b3c0c8",396-w/2+5,y-8,5,11);for(let k=0;k<4;k++)r(x,"#8d6a78",396-w/2-k,y-12+k,w+k*2,1);r(x,"#7aa0b8",396-3,y-5,6,5)}r(x,"#8d6a78",394,-1,4,8);}for(let i=0;i<8;i++){const a=(i*67+20)%360;ovalo(x,"#5d9a72",a+9,72+i%3*9,10,6)}},0);
   for(const k of["molinillo","rec9"])uno(k,k==="rec9"?12:18,k==="rec9"?13:20,x=>{const g=k==="rec9"?.64:1;linea(x,"#8a5f3a",9*g,8*g,9*g,19*g,k==="rec9"?1:2);for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;linea(x,i%2?"#f2d15a":"#e06a4a",9*g,8*g,(9+Math.cos(a)*6)*g,(8+Math.sin(a)*6)*g,k==="rec9"?2:4)}ovalo(x,"#fff",9*g,8*g,1,1)})}
+// ---------- 10: el patio de Arlong Park. Hachi (120 x 88) y Kuroobi (104 x 86) ----------
+const espadh=(x,q,a,n=24)=>{const u=Math.cos(a),v=Math.sin(a);linea(x,"#7d5431",q[0]-u*3,q[1]-v*3,q[0]+u*3,q[1]+v*3,3);linea(x,"#d9b25a",q[0]+u*4-v*3,q[1]+v*4+u*3,q[0]+u*4+v*3,q[1]+v*4-u*3,2);linea(x,"#c3cad8",q[0]+u*5,q[1]+v*5,q[0]+u*n,q[1]+v*n,3);linea(x,"#fff",q[0]+u*6,q[1]+v*6-1,q[0]+u*(n-3),q[1]+v*(n-3)-1,1)};
+// Tres brazos por lado, cada uno con su espada. s: hacia dónde apuntan los de delante y los de atrás
+const tresb=(x,cx,h,l,a0,ab,c,junta)=>{for(let i=2;i>=0;i--){const a=a0+(i-1)*ab,q=[cx+l*7+Math.cos(a)*15,h+6+i*3+Math.sin(a)*13];miembro(x,c,[cx+l*7,h+5+i*3],q,l,5);espadh(x,q,junta===undefined?a:junta+(i-1)*.12,22);r(x,c,q[0]-2,q[1]-2,5,5)}};
+const hachi=tipo({W:120,H:88,pierna:18,torso:20,br:10,brazo:0,hombro:7,paso:4,abre:7,gp:6,piel:"#e88f9a",manga:"#e88f9a",manga2:"#c06a78",pant:"#4a6ea3",pant2:"#38557f",bota:"#7d5431",
+  detras:(x,cx,h,p)=>tresb(x,cx,h,-1,p.s2===undefined||p.z2===undefined?Math.PI-.3:p.z2,p.ab||.5,"#c06a78",p.j2),
+  cuerpo:(x,cx,h)=>{r(x,"#e88f9a",cx-9,h,19,21);r(x,"#f4b8bc",cx-3,h+4,11,14);r(x,"#c06a78",cx-9,h,4,21);r(x,"#e8c24a",cx-9,h+18,19,3);for(let i=0;i<3;i++)r(x,"#c06a78",cx-1,h+8+i*4,7,1)},
+  cabeza:(x,cx,h,p)=>{const S="#e88f9a";h-=16;for(let i=0;i<7;i++){const a=-Math.PI+.25+i*.42;linea(x,i%2?"#d9dce6":"#b8bccb",cx+1,h+6,cx+1+Math.cos(a)*14,h+6+Math.sin(a)*13,5)}r(x,S,cx-6,h+3,15,14);r(x,"#c06a78",cx-6,h+14,12,3);ovalo(x,"#7d3a5a",cx+2,h+5,2,2);r(x,S,cx+2,h+5,1,1);ojos(x,cx,h+8,p,6);ovalo(x,"#f4a8a8",cx+8,h+14,4,3);ovalo(x,"#7d1f1b",cx+10,h+14,p.boca?3:1,p.boca?3:1)},
+  delante:(x,cx,h,p)=>tresb(x,cx,h,1,p.z1===undefined?.1:p.z1,p.ab||.5,"#e88f9a",p.j1)});
+const HACHIS=GESTOS.map((p,i)=>({...p,...({0:{z1:-.3,z2:Math.PI+.3},1:{z1:-.2,z2:Math.PI+.2},2:{z1:-2.2,z2:-2.6,ab:.35},3:{z1:.05,z2:Math.PI-.5,ab:.28},4:{z1:-1.4,z2:-1.75,ab:.35},5:{z1:.7,z2:2.4,ab:.3},6:{z1:.9,z2:2.2},7:{z1:-.9,z2:-2.2},8:{z1:1,z2:2.1,ab:.6},9:{z1:.5,z2:2.7,ab:.4},10:{z1:-.7,z2:-2.4,ab:.7},11:{z1:-.6,z2:Math.PI+.5}}[i]||{})})).concat([
+  {b:4,a1:[.5,.3],a2:[-.5,.3],p1:7,p2:-7,z1:.15,z2:Math.PI-.15,ab:.12,j1:-.05,j2:-.1,boca:1},{b:1,l:1,a1:[.5,.3],a2:[-.5,.3],p1:9,p2:-9,z1:0,z2:Math.PI,ab:.8,boca:1},
+  {b:3,a1:[.5,.3],a2:[-.5,.3],p1:6,p2:-6,z1:-.4,z2:Math.PI-.4,ab:1,g:.12,boca:1},{b:3,a1:[.5,.3],a2:[-.5,.3],p1:-6,p2:6,z1:.6,z2:Math.PI+.6,ab:1,g:-.12,boca:1}]);
+const aleta=(x,q,d)=>{for(let i=0;i<7;i++)linea(x,i%3?"#48606f":"#7d98ab",q[0],q[1]+i*.6,q[0]-d*(7-i*.7),q[1]+3+i*1.2,1)};
+const kuroobi=tipo({W:104,H:92,pierna:24,torso:22,br:15,brazo:6,hombro:8,paso:4,abre:6,gp:6,piel:"#7d98ab",manga:"#7d98ab",manga2:"#5a7488",pant:"#efe9dc",pant2:"#cfc6b4",bota:"#5a7488",
+  detras:(x,cx,h,p)=>{const m=cx-8;for(let i=0;i<9;i++)ovalo(x,i%3?"#23202c":"#3a3648",m-i*1.1,h-6+i*3.3+(p.b||0)*.2,3,3);r(x,"#d9573c",m-12,h+22,4,3)},
+  cuerpo:(x,cx,h,p,cad)=>{r(x,"#efe9dc",cx-9,h,19,24);r(x,"#cfc6b4",cx-9,h,5,24);linea(x,"#7d98ab",cx,h,cx+3,h+11,5);r(x,"#23202c",cx-9,cad-4,19,4);r(x,"#23202c",cx+2,cad,3,8)},
+  cabeza:(x,cx,h,p)=>{const S="#7d98ab";h-=14;r(x,S,cx-5,h+2,13,13);r(x,"#23202c",cx-7,h-2,15,6);r(x,"#23202c",cx-8,h,5,11);r(x,"#5a7488",cx-5,h+13,12,2);r(x,"#23202c",cx,h+6,4,1);r(x,"#23202c",cx+5,h+6,3,1);ojos(x,cx,h+7,p,5);r(x,"#23202c",cx+3,h+13,3,4);r(x,"#7d1f1b",cx+2,h+12,5,p.boca?2:1)},
+  delante:(x,cx,h,p,cad,m,n)=>{if(m[0]>cx+14)aleta(x,[(m[0]+cx+9)/2,(m[1]+h+4)/2],1);if(n[0]<cx-10)aleta(x,[(n[0]+cx-8)/2,(n[1]+h+4)/2],-1);if(p.au){for(let i=0;i<9;i++){const a=i*.7;r(x,"#8fd0ec",cx+Math.cos(a)*22,h+12+Math.sin(a)*27,3,3)}}if(p.ag){ovalo(x,"#5fb0dc",m[0]+4,m[1],7,7);ovalo(x,"#e6f7ff",m[0]+5,m[1]-1,4,4)}}});
+const KUROOBIS=GESTOS.map((p,i)=>({...p,...({3:{ag:1},5:{ag:1}}[i]||{})})).concat([{b:5,a1:[.75,-.2],a2:[.35,.35],p1:8,p2:-8,au:1},{b:3,l:3,a1:[-.6,.6],a2:[-.9,.2],p1:26,p2:-2,s1:-26,boca:1},{b:2,l:6,a1:[1.3,.1],a2:[1.1,.2],p1:9,p2:-9,ag:1,boca:1}]);
+function crea10(txt,hoja,uno){hoja("hachi",120,88,HACHIS,hachi);hoja("kuroobi",104,92,KUROOBIS,kuroobi);
+  uno("tinta",20,20,x=>{ovalo(x,"#241d2e",10,10,7,7);ovalo(x,"#4a3f5e",8,8,3,2)});
+  uno("borron",120,100,x=>{for(const[a,b,k]of[[60,48,30],[30,38,15],[88,34,17],[44,74,14],[82,70,15],[18,62,7],[104,58,8],[60,14,8],[24,16,5],[98,86,5]])ovalo(x,"#1b1426",a,b,k,k*.9);for(const[a,b]of[[50,74],[68,78],[84,82]])r(x,"#1b1426",a,b,5,18)},0);
+  uno("muro",34,86,x=>{for(let i=0;i<84;i++){const w=11+Math.sin(i*.22)*3-(i<12?(12-i)*.7:0);r(x,"#3f93c4",17-w,2+i,w*2,1);r(x,"#8fd0ec",17-w+3,2+i,w*.7,1);if(i%9<2)r(x,"#e6f7ff",17-w+6,2+i,w,1)}for(let i=0;i<5;i++)ovalo(x,"#e6f7ff",8+i*4,8+i%2*4,3,3)});
+  uno("sombrilla",60,58,x=>{r(x,"#e9e4d6",28,12,4,45);for(let i=0;i<14;i++){const w=Math.round(29*Math.sqrt((i+1)/14));for(let k=-w;k<w;k++)r(x,(k+60)%20<10?"#5f93c8":"#fffaf0",30+k,3+i,1,1)}r(x,"#a8794d",12,38,36,4)});
+  uno("tumbona",44,20,x=>{linea(x,"#fffaf0",4,12,30,12,4);linea(x,"#fffaf0",30,12,40,3,4);r(x,"#8a93ad",8,14,2,6);r(x,"#8a93ad",28,14,2,6);r(x,"#5f93c8",12,10,12,2)});
+  uno("tobogan",120,150,x=>{r(x,"#8a93ad",92,14,4,136);r(x,"#8a93ad",110,14,4,136);for(let i=0;i<13;i++)r(x,"#59607a",94,20+i*10,18,2);for(let i=0;i<92;i++){const y=14+Math.round(120*((i/92)**1.6));r(x,"#e8c24a",92-i,y,2,9);r(x,"#5fb0dc",92-i,y+1,2,4)}r(x,"#d9573c",88,8,30,7)});
+  uno("porton",90,120,x=>{for(const a of[2,72]){r(x,"#cfd8dc",a,16,16,104);r(x,"#b3c0c8",a,16,5,104);r(x,"#8d6a78",a-2,10,20,7)}r(x,"#8d6a78",0,2,90,9);r(x,"#a9838f",0,2,90,2);for(let i=0;i<4;i++)linea(x,"#7d5431",18+i*4,120-i*3,22+i*5,72+i*13,4);for(let i=0;i<3;i++)linea(x,"#6b4a30",70-i*4,120,66-i*6,84+i*11,4)});
+  uno("torrea",220,300,x=>{for(let i=0;i<5;i++){const w=200-i*30,y=244-i*56;r(x,"#e3e8ea",110-w/2+14,y,w-28,56);r(x,"#c3ccd2",110-w/2+14,y,14,56);for(let k=0;k<10;k++)r(x,k<2?"#a9838f":"#8d6a78",110-w/2+k*.6,y-4+k,w-k*1.2,1);for(let a=110-w/2+34;a<110+w/2-26;a+=26){r(x,"#5f8fae",a,y+20,12,18);r(x,"#8fc4dc",a,y+20,5,8)}}r(x,"#8d6a78",106,0,8,20)});
+  uno("flota",44,14,x=>{ovalo(x,"#d9573c",22,7,20,5);for(let i=0;i<4;i++)r(x,"#fffaf0",6+i*10,3,4,8);ovalo(x,"#5fb0dc",22,6,10,2)});
+  for(const k of["vasija","rec10"])uno(k,k==="rec10"?12:18,k==="rec10"?13:20,x=>{const g=k==="rec10"?.64:1;ovalo(x,"#a8653a",9*g,12*g,7*g,7*g);ovalo(x,"#c98a58",7*g,10*g,3*g,3*g);r(x,"#a8653a",5*g,2*g,8*g,5*g);r(x,"#7d4526",4*g,2*g,10*g,2*g);ovalo(x,"#e88f9a",9*g,3*g,2*g,1)})}
 //</piezas>
 // Para los menús: cada personaje de cuerpo entero y el icono de cada mejora, en 22 x 22
 const espada=(x,a,b,c,d)=>{const n=Math.hypot(c-a,d-b),u=(c-a)/n,v=(d-b)/n;linea(x,"#eef4f8",a+u*6,b+v*6,c,d,3);linea(x,"#9fb0c0",a+u*6+1,b+v*6+1,c,d,1);linea(x,"#7d2430",a,b,a+u*4,b+v*4,3);linea(x,"#d9b25a",a+u*5-v*3,b+v*5+u*3,a+u*5+v*3,b+v*5-u*3,2)};
