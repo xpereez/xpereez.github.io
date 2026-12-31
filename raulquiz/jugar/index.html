@@ -242,7 +242,7 @@ MAPA({id:"loguetown_city",nombre:"Loguetown, la ciudad",arco:"lo",silueta:"ciuda
 MAPA({id:"loguetown_scaffold",nombre:"Loguetown, el patíbulo",arco:"lo",silueta:"patibulo",tema:"base",mejoras:17,
   trae:"Tres oleadas en la plaza, una tormenta, Tashigi y la huida de Smoker",
   dificil:"Un enemigo más por oleada, rayos más seguidos y Smoker pisándote los talones. Vencer a Tashigi da 140 millones de berries",
-  ruta:"Los rayos avisan en el suelo. Y del hombre del humo solo se huye.",
+  ruta:"Los rayos avisan en el suelo. Y del hombre del humo solo se huye: puños, culebras que salen del suelo y puños que vuelven.",
   hoja:[122,9,"Teo se fue de aquí con tormenta. He copiado su última nota: «Dicen que hay un faro al otro lado. Si llego, lo verás encendido». Mañana cruzo yo."]});
 MAPA({id:"reverse_mountain",nombre:"Reverse Mountain y el Cabo Gemelo",arco:"rm",silueta:"montana",tema:"mar",mejoras:18,
   trae:"Un río que sube, una bajada a contrarreloj y una montaña con ojos. Aquí no manda ningún jefe",
@@ -367,7 +367,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.81";
+const VERSION="1.82";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
