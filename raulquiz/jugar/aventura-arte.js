@@ -312,6 +312,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   crea14(txt,hoja,uno);
   crea15(txt,hoja,uno);
   crea16(txt,hoja,uno);
+  creaLG1(txt,hoja,uno);
   creab(txt,hoja,uno);
 //</creas>
   // Fondos que se repiten: cielo, nubes, isla con molinos y dos filas de selva
@@ -770,6 +771,75 @@ function crea16(txt,hoja,uno){hoja("mr8j",104,92,MR8S,mr8j);hoja("mr5j",104,92,M
   // El pañuelo con el escudo de un reino lejano
   for(const k of["panuelo","rec16"])uno(k,k==="rec16"?13:22,k==="rec16"?12:20,x=>{const g=k==="rec16"?.6:1,q=(c,a,b,w,z)=>r(x,c,a*g,b*g,Math.max(1,w*g),Math.max(1,z*g));q("#fff",2,3,18,14);q("#d9d2c0",2,14,18,3);q("#5aa6d6",3,4,16,1);q("#5aa6d6",3,15,16,1);q("#ffcf4a",7,8,8,2);q("#ffcf4a",9,6,4,7);q("#c98f22",10,8,2,3);q("#c98f22",6,9,1,3);q("#c98f22",15,9,1,3)})
   uno("tirosax",12,12,x=>{ovalo(x,"#ff9a4d",6,6,5,5);ovalo(x,"#fff3c0",6,6,3,3)});uno("tirorizo",14,7,x=>{ovalo(x,"#ff5a3c",7,3,6,3);ovalo(x,"#ffd25a",8,3,3,1)})}
+// ---------- Little Garden, la selva. Dinosaurios, dos gigantes, un volcán y plantas enormes ----------
+// Un dinosaurio de tres cuernos, en los cuadros del jabalí (44 x 30)
+function trice(x,ox,p){const b=p.b||0,cx=ox+18,cy=15+b,O="#6f8f5a",O2="#4d6b40",O3="#93b078";
+  for(const[k,c]of[[0,O2],[1,O]])for(const s of[-9,5]){const d=(p.pa||[0,0,0,0])[(s<0?0:2)+k];r(x,c,cx+s+k*3+d,cy+5,5,9-Math.abs(d)/3-b);r(x,TINTA,cx+s+k*3+d,27,5,2)}
+  linea(x,O2,cx-12,cy+1,cx-18,cy+6,4);ovalo(x,O,cx-2,cy,14,8);ovalo(x,O3,cx-3,cy-3,10,3);for(let i=0;i<4;i++)r(x,O2,cx-11+i*5,cy-6+i%2*3,3,2);
+  const hy=cy+(p.c||0);ovalo(x,"#b5653f",cx+9,hy-3,5,9);ovalo(x,"#d98a5a",cx+9,hy-3,3,6);for(const k of[-10,-5,0])r(x,"#f3e6c0",cx+3,hy+k,2,2);ovalo(x,O,cx+14,hy+2,6,5);r(x,O3,cx+15,hy+1,6,4);r(x,"#e9d9a8",cx+19,hy+4,4,3);
+  linea(x,"#fff7df",cx+13,hy-3,cx+20,hy-9,2);linea(x,"#fff7df",cx+11,hy-4,cx+16,hy-11,2);r(x,"#fff7df",cx+20,hy-1,3,3);
+  if(p.e==="x")r(x,TINTA,cx+13,hy+1,4,1);else{r(x,p.e==="r"?"#ffd25a":"#fff",cx+13,hy,3,3);r(x,p.e==="r"?"#c92f22":TINTA,cx+15,hy,1,3)}}
+// Un cazador rápido de dos patas, en los cuadros del enemigo de garra (52 x 52)
+function raptor(x,ox,p){const b=p.b||0,l=(p.l||0)>>1,cx=ox+21+l,h=24+b,O="#c08a4a",O2="#8a5a2c",O3="#e2b878",k=cx-l;
+  linea(x,O2,cx-8,h+4,cx-15,h-1+b*.3,5);linea(x,O2,cx-15,h-1+b*.3,cx-21,h-6,3);miembro(x,O2,[cx-3,h+7],[k-4+(p.p2||0),46],-3,5);
+  ovalo(x,O,cx,h+3,11,7);ovalo(x,O3,cx+2,h+6,7,3);for(let i=0;i<5;i++)linea(x,"#5a3417",cx-9+i*4,h-4+Math.abs(i-2),cx-10+i*4,h+2,2);
+  miembro(x,O,[cx+2,h+7],[k+5+(p.p1||0),46],4,6);r(x,O2,k-8+(p.p2||0),46,9,4);r(x,O,k+2+(p.p1||0),46,10,4);r(x,"#fff7df",k+11+(p.p1||0),47,2,3);
+  const g=p.f[1]>0?1:0,hx=cx+12+(g?3:0),hy=h-11+(g?9:0)+(p.e==="x"?6:0);linea(x,O,cx+7,h,hx-3,hy+3,7);ovalo(x,O,hx,hy,6,5);r(x,O,hx+2,hy-2,11,5);r(x,O3,hx+2,hy+2,10,2);
+  const j=p.f[0]<0||g?5:1;r(x,O2,hx+1,hy+3+j,10,3);if(j>1){r(x,"#7d1f1b",hx+3,hy+3,8,j);for(let i=0;i<4;i++){r(x,"#fff",hx+4+i*2,hy+3,1,2);r(x,"#fff",hx+4+i*2,hy+2+j,1,1)}}else for(let i=0;i<4;i++)r(x,"#fff",hx+5+i*2,hy+3,1,1);
+  for(let i=0;i<3;i++)linea(x,"#c0463a",hx-4-i*2,hy-3+i*2,hx-9-i*2,hy-6+i*3,2);if(p.e==="x")r(x,TINTA,hx,hy-1,4,1);else{r(x,"#ffe9a0",hx,hy-3,4,4);r(x,TINTA,hx+2,hy-3,1,4)}
+  miembro(x,O2,[cx+7,h+4],[cx+13,h+8-(p.a1[1]<0?6:0)],1,3,q=>{r(x,"#fff7df",q[0],q[1],3,1);r(x,"#fff7df",q[0],q[1]+2,3,1)})}
+// Una planta que escupe pepitas (48 x 42)
+function escupe(x,ox,p){const b=p.b||0,V="#3f8f4a",V2="#2b6a38",R="#d0486a",tr=p.f[0]===1?1:0,x0=ox+17,y=14+b+(p.e==="x"?9:0),hx=x0+(tr?7:3);
+  for(const[a,d]of[[-12,-4],[12,-3],[-8,1],[9,1]]){linea(x,V2,x0,38,x0+a,36+d,4);r(x,V,x0+a-2,35+d,5,2)}linea(x,V2,x0,38,x0-4,27,5);linea(x,V,x0-4,27,hx-3,y+4,4);
+  ovalo(x,R,hx+3,y,9,8);ovalo(x,"#e8809a",hx+1,y-3,6,3);for(const[a,c]of[[-3,3],[3,-5],[5,4]])r(x,"#fff3c8",hx+a,y+c,2,2);
+  if(tr){ovalo(x,"#5a1430",hx+11,y,3,5);r(x,"#fff",hx+9,y-6,2,3);r(x,"#fff",hx+9,y+4,2,3)}else{linea(x,"#5a1430",hx+4,y+2,hx+11,y,2);for(let i=0;i<3;i++)r(x,"#fff",hx+5+i*2,y+(i%2?2:0),1,2)}if(p.fu){ovalo(x,"#ffe08a",hx+17,y,3,3)}
+  if(p.e==="x"){r(x,TINTA,hx-1,y-3,3,1)}}
+// Un reptil volador (56 x 34)
+const PTEROS=[{a:-10},{a:0},{a:9},{a:-3,c:1},{a:12,e:"x"}];
+function ptero(x,ox,p){const cx=ox+28,y=17,O="#8a6fa8",O2="#5f4a7a";for(const d of[-1,1]){const q=[cx+d*(p.c?14:24),y+(p.c?-9:p.a)];x.fillStyle=d<0?O2:O;x.beginPath();x.moveTo(cx-6,y);x.lineTo(q[0],q[1]);x.lineTo(cx+d*12,y+6);x.lineTo(cx+5,y+5);x.fill();linea(x,O2,cx,y-1,q[0],q[1],2)}ovalo(x,O,cx,y+2,8,4);linea(x,O,cx+6,y+1,cx+11,y-2,4);r(x,"#e2b04a",cx+13,y-3,9,3);r(x,O2,cx+4,y-7,7,3);r(x,O,cx+9,y-5,5,5);if(p.e)r(x,TINTA,cx+11,y-4,2,1);else r(x,"#fff",cx+11,y-4,2,2);linea(x,O2,cx-7,y+4,cx-13,y+7,2)}
+// El tirano: 0-1 anda, 2 alza la cabeza, 3 muerde, 4 coge impulso con la cola, 5 coletazo, 6 ruge, 7 y 11 corre, 8 mareado, 9 vencido, 10 ruge más, 12 come (190 x 120)
+const TIRANOS=[{},{b:2,q1:-4,q2:5},{hx:-14,hy:-9,j:7,b:-2,q2:4},{hx:15,hy:44,j:3,b:8,l:7,q1:6,q2:-9},{hx:-9,hy:4,t:-20,q1:4,q2:-3,b:3},{hx:-4,hy:9,t:36,tl:12,q1:-5,q2:6,b:6},{hx:3,hy:-12,j:13,b:1,t:6},{hx:9,hy:13,j:4,l:5,t:-12,q1:15,q2:-15},{hx:7,hy:40,j:5,b:11,t:10,e:"x",q1:5,q2:-5},{hx:5,hy:56,b:35,t:4,e:"x",q1:14,q2:-13},{hx:7,hy:-7,j:15,b:3,t:-6,q1:4,q2:-4},{hx:9,hy:9,j:6,l:5,t:-6,q1:-12,q2:13,b:-3},{hx:13,hy:51,j:4,b:10,q1:5,q2:-6}];
+function tirano(x,ox,p){const G="#5d6f3a",G2="#42502a",G3="#8a9c56",P="#d8c98a",b=p.b||0,cx=ox+88+(p.l||0),cy=58+b,t=p.t||0,F=116;
+  // La cola, en trozos cada vez más finos
+  for(let i=11;i>=0;i--){const a=i/11,q=[cx-16-(66+(p.tl||0))*a,cy-2+t*a*a-7*a+(p.e&&b>20?14*a:0)];ovalo(x,i%3===1?G2:G,q[0],q[1],8,Math.max(2,Math.round(12-10*a)))}
+  const pata=(c,c2,z,d)=>{const hx=cx-6+d,hy=cy+10,fx=cx-6+d*2+z,kx=(hx+fx)/2+13,ky=(hy+F-14)/2+1;ovalo(x,c,hx,hy,13,14);linea(x,c,hx+3,hy+6,kx,ky,13);linea(x,c,kx,ky,fx-3,F-12,8);linea(x,c,fx-3,F-12,fx+3,F-4,7);r(x,c,fx-3,F-6,20,6);for(const k of[8,12,16])r(x,"#fff7df",fx+k,F-3,3,3);r(x,c2,hx-7,hy-4,4,10)};
+  pata(G2,"#36421f",p.q2||0,-5);ovalo(x,G,cx+2,cy,31,20);ovalo(x,P,cx+9,cy+9,22,9);ovalo(x,G3,cx-2,cy-11,22,6);for(let i=0;i<7;i++)linea(x,G2,cx-22+i*8,cy-18+Math.abs(i-3)*1.6,cx-25+i*8,cy-3,4);
+  const hx=cx+47+(p.hx||0),hy=cy-32+(p.hy||0);linea(x,G,cx+22,cy-6,hx-11,hy+7,26);linea(x,P,cx+27,cy+5,hx-6,hy+15,9);linea(x,G2,cx+14,cy-17,hx-13,hy-5,4);
+  const j=p.j||0;r(x,G2,hx-4,hy+9+j,31,7);r(x,P,hx,hy+14+j,25,3);if(j){r(x,"#7d1f1b",hx+1,hy+8,24,j+2);r(x,"#e07a8a",hx+4,hy+7+j,16,3);for(let i=0;i<6;i++){r(x,"#fff",hx+3+i*4,hy+7,2,4);r(x,"#fff",hx+4+i*4,hy+6+j,2,3)}}
+  ovalo(x,G,hx,hy,14,12);r(x,G,hx,hy-9,27,17);r(x,G3,hx+1,hy-9,24,4);r(x,G2,hx+25,hy-6,4,12);r(x,TINTA,hx+24,hy-5,2,2);if(!j)for(let i=0;i<6;i++)r(x,"#fff",hx+4+i*4,hy+7,2,3);linea(x,G2,hx+2,hy-10,hx+12,hy-8,4);
+  if(p.e==="x"){linea(x,TINTA,hx+3,hy-5,hx+8,hy,2);linea(x,TINTA,hx+8,hy-5,hx+3,hy,2)}else{r(x,"#ffcf3a",hx+3,hy-5,7,5);r(x,TINTA,hx+6,hy-5,2,5)}linea(x,"#c98a6a",hx-7,hy-7,hx-1,hy+5,2);
+  miembro(x,G2,[cx+25,cy+6],[cx+34,cy+12],1,4,q=>{r(x,"#fff7df",q[0]+1,q[1],3,1);r(x,"#fff7df",q[0]+1,q[1]+2,3,1)});pata(G,G2,p.q1||0,5)}
+// Los dos gigantes. C trae sus colores y su arma. Cuadros: 0 en guardia, 1 respira, 2 alza el arma, 3 choca, 4 sentado (190 x 216)
+const GIGAS=[{a:[34,16],w:[8,-46]},{b:2,a:[34,18],w:[8,-46]},{b:-3,a:[24,-38],w:[-14,-42],l:-5},{b:6,a:[50,4],w:[38,-26],l:9,boca:1},{s:1,a:[36,30],w:[16,-40]}];
+const gigante=C=>(x,ox,p)=>{x.translate(0,36);const S=C.piel,S2=C.piel2,b=(p.b||0)+(p.s?48:0),cx=ox+112+(p.l||0),h=62+b,F=214;
+  if(p.s){ovalo(x,C.pant2,cx-26,F-20,34,15);ovalo(x,C.pant,cx+24,F-18,36,15);r(x,C.bota,cx+46,F-34,18,33);r(x,C.bota,cx-62,F-26,18,25)}else for(const[d,c]of[[-1,C.pant2],[1,C.pant]]){linea(x,c,cx+d*15,h+84,cx-(p.l||0)+d*24,F-28,26);r(x,C.bota,cx-(p.l||0)+d*24-15,F-34,31,33);r(x,C.piel3,cx-(p.l||0)+d*24-16,F-37,33,8)}
+  // Capa de piel, brazo de atrás con escudo, cuerpo
+  ovalo(x,C.capa,cx-6,h+34,44,38);linea(x,S2,cx-30,h+18,cx-42,h+50,19);ovalo(x,"#5a3b24",cx-46,h+56,21,25);ovalo(x,C.escudo,cx-46,h+56,17,21);ovalo(x,"#d9b25a",cx-46,h+56,6,7);
+  ovalo(x,S,cx,h+30,34,29);r(x,C.ropa,cx-32,h+38,64,44);r(x,C.ropa2,cx-32,h+38,14,44);r(x,"#5a3b24",cx-33,h+68,66,10);r(x,"#d9b25a",cx-9,h+66,18,14);linea(x,"#5a3b24",cx-26,h+10,cx+24,h+42,7);
+  // Cabeza, casco con cuernos, barba
+  r(x,S,cx-13,h-26,32,34);ovalo(x,S2,cx+20,h-10,6,6);for(const[y,w]of C.barba)ovalo(x,C.pelo,cx+5,h+y,w,8);r(x,C.pelo2,cx-3,h-2,20,4);r(x,p.boca?"#7d1f1b":S2,cx+3,h+2,11,p.boca?6:2);
+  for(const a of[1,12]){r(x,"#fff",cx+a,h-18,6,5);r(x,TINTA,cx+a+3,h-18,3,5);r(x,C.pelo2,cx+a-1,h-22,8,3)}ovalo(x,"#8a93ad",cx+2,h-30,22,14);r(x,"#59607a",cx-20,h-28,45,7);r(x,"#d9b25a",cx-1,h-43,7,20);
+  for(const d of[-1,1]){linea(x,"#efe6d0",cx+2+d*21,h-32,cx+2+d*33,h-40,9);linea(x,"#efe6d0",cx+2+d*33,h-40,cx+2+d*35,h-56,6);linea(x,"#cfc3a4",cx+2+d*35,h-50,cx+2+d*34,h-60,3)}
+  // El arma y el brazo que la lleva
+  const m=[cx+p.a[0],h+30+p.a[1]],w=[m[0]+p.w[0],m[1]+p.w[1]];C.arma(x,m,w);linea(x,S,cx+30,h+16,cx+40,h+30,20);linea(x,S,cx+40,h+30,m[0],m[1],16);ovalo(x,S,m[0],m[1],10,10);r(x,C.piel3,m[0]-10,m[1]-14,18,6);x.setTransform(1,0,0,1,0,0)};
+const DORRY_=gigante({piel:"#e0a884",piel2:"#bd8362",piel3:"#d8cdb4",pant:"#4a5f86",pant2:"#36486a",bota:"#5f4632",capa:"#7d8fb0",escudo:"#4f7fb8",ropa:"#3f6aa0",ropa2:"#2f5080",pelo:"#e6d9a8",pelo2:"#c9b77e",barba:[[4,17],[13,15],[22,12],[31,9],[39,6]],arma:(x,m,w)=>{linea(x,"#5a3b24",m[0]-(w[0]-m[0])*.3,m[1]-(w[1]-m[1])*.3,m[0],m[1],7);linea(x,"#8a93ad",m[0],m[1],m[0]+(w[0]-m[0])*1.7,m[1]+(w[1]-m[1])*1.7,14);linea(x,"#dfe6ee",m[0]+3,m[1],m[0]+(w[0]-m[0])*1.7+3,m[1]+(w[1]-m[1])*1.7,5);linea(x,"#d9b25a",m[0]-11,m[1]-6,m[0]+11,m[1]-3,6)}});
+const BROGY_=gigante({piel:"#d99a70",piel2:"#b37450",piel3:"#d8b48a",pant:"#7a4a3a",pant2:"#5f372b",bota:"#4a3626",capa:"#a8503c",escudo:"#b5402f",ropa:"#a03a2c",ropa2:"#7d2a20",pelo:"#c9482c",pelo2:"#9c3220",barba:[[4,20],[12,22],[20,18],[27,12],[33,7]],arma:(x,m,w)=>{const u=[w[0]-m[0],w[1]-m[1]],q=[m[0]+u[0]*1.25,m[1]+u[1]*1.25],n=Math.hypot(...u)||1,v=[-u[1]/n,u[0]/n];linea(x,"#6a4326",m[0]-u[0]*.5,m[1]-u[1]*.5,q[0],q[1],7);for(const d of[-1,1])for(let i=0;i<20;i++){const k=11+i*.75;linea(x,i>15?"#dfe6ee":"#8a93ad",q[0]+v[0]*d*i-u[0]/n*k*.55,q[1]+v[1]*d*i-u[1]/n*k*.55,q[0]+v[0]*d*i+u[0]/n*k*.55,q[1]+v[1]*d*i+u[1]/n*k*.55,2)}}});
+function creaLG1(txt,hoja,uno){hoja("trice",44,30,JABALI,trice);hoja("raptor",52,52,GATUNOS,raptor);hoja("escupe",48,42,TIRADORES,escupe);hoja("ptero",56,34,PTEROS,ptero);hoja("tirano",190,120,TIRANOS,tirano);hoja("dorry",240,252,GIGAS,DORRY_);hoja("brogy",240,252,GIGAS,BROGY_);
+  uno("volcan",480,170,x=>{for(let i=0;i<480;i+=2){const d=Math.abs(i-250),y=d<20?34+(d<12?5:0):Math.min(168,34+(d-20)*.82+Math.sin(i*.2)*2);r(x,"#5a4a58",i,y,2,170-y);if(d>=20&&d<120)r(x,i<250?"#75606e":"#4a3c4a",i,y,2,16)}for(const[a,b,c]of[[242,38,86],[252,38,120],[262,40,74]]){linea(x,"#ff8a3a",a,b,a+(a-250)*1.6,c,5);linea(x,"#ffd25a",a,b,a+(a-250)*1.5,c-10,2)}for(let i=0;i<480;i+=2){const y=132+Math.sin(i*.05)*9+Math.sin(i*.17)*4;r(x,"#2f6a58",i,y,2,170-y);r(x,"#478a6a",i,y,2,3)}for(const[a,b]of[[236,18],[254,10],[268,22],[250,26]])ovalo(x,"#8a7a86",a,b,14,9)},0);
+  uno("copas",480,130,x=>{for(let i=0;i<11;i++){const a=i*44+((i*37)%17),b=44+((i*29)%22);for(const d of[-480,0,480]){linea(x,"#1f4a3a",a+d,130,a+d+4,b,7);for(const[u,v]of[[-26,6],[-20,-8],[-6,-14],[12,-13],[25,-4],[29,9]]){linea(x,"#2c6a4a",a+d+4,b,a+d+4+u,b+v,7);linea(x,"#3f8a5a",a+d+4,b-2,a+d+4+u*.8,b+v*.8-2,3)}}}r(x,"#1f4a3a",0,104,480,30)},0);
+  uno("helecho",64,46,x=>{for(const[a,b,c]of[[2,14,0],[12,3,1],[30,0,1],[48,4,1],[62,15,0]]){linea(x,"#2f7a44",32,45,(32+a)/2,b+7,4);linea(x,"#2f7a44",(32+a)/2,b+7,a,b+c*4,3);for(let i=1;i<7;i++){const u=32+(a-32)*i/7,v=45+(b-45)*i/7+(7-i)*-.6;linea(x,"#58a85a",u,v,u-4,v+5,2);linea(x,"#58a85a",u,v,u+4,v+5,2)}}});
+  uno("arbolon",120,190,x=>{linea(x,"#4a3323",60,189,58,40,26);linea(x,"#6b4a30",55,189,53,40,9);for(const d of[-1,1])linea(x,"#4a3323",60,186,60+d*28,190,11);for(const[a,b,c,e]of[[60,30,56,26],[28,44,28,16],[92,42,28,17],[60,14,34,13]]){ovalo(x,"#23583c",a,b,c,e);ovalo(x,"#347a4c",a-5,b-6,Math.round(c*.7),Math.round(e*.55))}for(const[a,l]of[[22,52],[40,34],[84,44],[100,60]]){linea(x,"#58a85a",a,54,a+2,54+l,2);r(x,"#8fd06a",a,54+l*.6,4,3)}});
+  uno("cabezad",64,30,x=>{ovalo(x,"#5a88a0",24,17,22,9);ovalo(x,"#7fb0c4",20,13,16,3);ovalo(x,"#5a88a0",48,18,13,7);r(x,"#7fb0c4",44,20,17,3);linea(x,"#2f5566",46,23,60,22,1);r(x,"#fff",42,13,5,5);r(x,TINTA,45,13,2,5);r(x,"#2f5566",58,14,2,2);r(x,"#7fb0c4",4,8,38,2)});
+  uno("lomo",170,74,x=>{ovalo(x,"#3f6a80",85,52,78,42);ovalo(x,"#5a88a0",80,42,66,26);ovalo(x,"#7fb0c4",74,30,44,8);for(const[a,b]of[[40,44],[66,34],[98,36],[124,48],[84,54]])ovalo(x,"#3f6a80",a,b,6,4)});
+  uno("nido",46,24,x=>{for(let i=0;i<14;i++)linea(x,i%2?"#8a6238":"#6b4a28",2+i*2,12+i%3*3,16+i*2,20-i%4*2,3);for(const a of[14,23,32]){ovalo(x,"#efe6d0",a,8,5,7);r(x,"#b59ad0",a-1,5,2,2)}});
+  uno("troncon",40,150,x=>{r(x,"#4a3323",6,0,28,150);r(x,"#6b4a30",9,0,9,150);for(let i=0;i<9;i++)r(x,"#38261a",20+i%3*3,8+i*16,3,9);r(x,"#4a3323",2,140,36,10)});
+  uno("huesos",90,34,x=>{for(let i=0;i<6;i++){linea(x,"#cfc3a4",14+i*10,32,20+i*10,10,4);linea(x,"#efe6d0",14+i*10,31,20+i*10,9,2)}linea(x,"#efe6d0",12,11,76,8,4);ovalo(x,"#efe6d0",80,18,9,9);r(x,TINTA,81,14,4,4);r(x,"#cfc3a4",74,26,14,3)});
+  uno("pedron",36,56,x=>{ovalo(x,"#5f5560",18,36,17,20);ovalo(x,"#7f7480",16,24,13,20);ovalo(x,"#a89aa6",13,16,7,9);linea(x,"#4a414c",20,12,25,34,2);linea(x,"#4a414c",12,30,8,46,2)});
+  uno("pedrus",24,24,x=>{ovalo(x,"#5f4a4a",12,12,11,11);ovalo(x,"#8a6a5a",10,9,7,6);linea(x,"#ff8a3a",5,15,15,18,2);r(x,"#ffd25a",9,16,3,1)});
+  uno("piegig",74,230,x=>{r(x,"#4a5f86",16,0,40,176);r(x,"#36486a",16,0,11,176);r(x,"#d8cdb4",10,170,52,14);r(x,"#5f4632",11,182,50,46);r(x,"#5f4632",11,206,62,22);r(x,"#7d5f46",14,184,13,38);r(x,"#3a2a1c",11,224,62,5)},0);
+  uno("jarragig",44,56,x=>{r(x,"#7d5431",4,8,30,46);r(x,"#a8794d",8,8,7,46);r(x,"#59607a",4,14,30,4);r(x,"#59607a",4,42,30,4);r(x,"#fff",2,2,34,9);r(x,"#7d5431",34,18,8,4);r(x,"#7d5431",38,18,4,24);r(x,"#7d5431",34,38,8,4)});
+  // El escondite: cien años de rayas en una piedra
+  for(const k of["rayas","rec_little_garden_jungle"])uno(k,k==="rayas"?20:12,k==="rayas"?21:13,x=>{const g=k==="rayas"?1:.6;r(x,"#6f6878",2*g,2*g,16*g,18*g);r(x,"#a39aae",3*g,3*g,13*g,4*g);for(let i=0;i<4;i++)r(x,"#efe6d0",(4+i*3)*g,8*g,1,8*g);linea(x,"#efe6d0",3*g,15*g,15*g,9*g,1)})}
 function creab(txt,hoja,uno){
   // El barquito de papel de Mila, dibujado con tiza
   uno("barquito",20,14,x=>{const c="#fff9e6",o="#5b4a3a88";linea(x,o,1,9,19,9,3);linea(x,o,10,1,4,8,3);linea(x,o,10,1,16,8,3);x.fillStyle=c;x.beginPath();x.moveTo(10,1);x.lineTo(16,8);x.lineTo(4,8);x.fill();x.beginPath();x.moveTo(1,8);x.lineTo(19,8);x.lineTo(15,13);x.lineTo(5,13);x.fill();linea(x,"#c9bfa0",10,2,10,8,1);linea(x,"#c9bfa0",5,10,15,10,1)});

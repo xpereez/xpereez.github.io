@@ -166,7 +166,8 @@ const SAGAS=[
   ["Conomi y Arlong Park",["cocoyashi_village","arlong_courtyard","arlong_tower"]],
   ["Loguetown",["loguetown_city","loguetown_scaffold"]],
   ["Reverse Mountain",["reverse_mountain"]],
-  ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]]];
+  ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
+  ["Little Garden",["little_garden_jungle"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -257,6 +258,12 @@ MAPA({id:"whisky_zoro_battle",nombre:"Whisky Peak, cien contra uno",arco:"wp",si
   dificil:"Los cien atacan más deprisa, Miss Wednesday aguanta menos y Luffy tarda más en calmarse. Vencer a Mr. 5 da 160 millones de berries",
   ruta:"Es la noche de Zoro. Cien contra uno: crúzalos con el Oni Giri y no te quedes entre dos filas.",
   hoja:[99,18,"Encontré la cruz. Lleva mi nombre, y es letra de Teo. Debajo no hay nadie: hay medio mapa y una nota. «Si creen que has muerto, dejarán de buscarte. Me metí con gente mala, hermana. Sigue el mapa entero, que yo voy delante». Ya no discutimos por el lado. Queda una carta por entregar, y sé a quién."]});
+MAPA({id:"little_garden_jungle",nombre:"Little Garden, la selva",arco:"lg",tema:"bosque",mejoras:18,cielo:["#d9824a","#ffe0a0","#3f7a4a"],
+  silueta:[[0,25,40,3],[8,14,18,8],[10,12,14,2],[10,22,4,4],[20,22,4,4],[24,5,4,12],[25,1,9,5],[33,3,3,3],[4,16,5,3],[1,18,4,2],[0,20,2,1]],
+  trae:"Una isla donde el tiempo se paró: dinosaurios, un volcán y dos gigantes que llevan cien años peleando",
+  dificil:"Dinosaurios más rápidos, pisotones con menos aviso y el tirano no perdona. Vencerlo da 170 millones de berries",
+  ruta:"Aquí todo es enorme menos nosotros. Cuando ruja el volcán, mirad las sombras del suelo.",
+  hoja:[133.5,18,"Soy Teo, el hermano de Mila. Ella escribe mejor, pero hoy le duele la mano de remar (rema ella; yo mando). Hemos parado en una isla con lagartos como casas. Un señor grande como un monte nos dio carne y preguntó si traíamos cartas para él. No traíamos. Mila le ha escrito una."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -335,7 +342,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.76";
+const VERSION="1.77";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -545,7 +552,7 @@ montana:[[0,25,40,3],[4,19,32,6],[8,13,24,6],[12,7,16,6],[16,1,3,6],[21,1,3,6],[
 cactus:[[0,24,40,4],[4,8,5,16],[0,12,4,3],[0,8,2,4],[9,14,4,3],[11,10,2,4],[17,16,9,8],[16,13,11,3],[30,5,6,19],[26,10,4,3],[26,6,2,4],[36,13,4,3],[38,9,2,4]],
 cruz:[[0,25,40,3],[17,-3,6,28],[8,6,24,5],[18,-1,1,24],[2,20,10,5],[28,20,10,5]],
 luna:[[0,24,40,4],[2,15,9,9],[1,12,11,3],[13,18,8,6],[12,15,10,3],[29,9,5,15],[25,13,4,3],[25,9,2,4],[34,15,4,3],[36,11,2,4],[14,0,8,2],[12,2,12,5],[14,7,8,2]]};
-const sil_=(k,cl)=>{const e=h("span",{cl:"sil "+(cl||"")});e.innerHTML='<svg viewBox="0 -4 40 32" shape-rendering="crispEdges" aria-hidden="true">'+(SIL[k]||SIL.isla).map(([x,y,w,a])=>`<rect x="${x}" y="${y}" width="${w}" height="${a}"/>`).join("")+"</svg>";return e};
+const sil_=(k,cl)=>{const e=h("span",{cl:"sil "+(cl||"")});e.innerHTML='<svg viewBox="0 -4 40 32" shape-rendering="crispEdges" aria-hidden="true">'+(Array.isArray(k)?k:SIL[k]||SIL.isla).map(([x,y,w,a])=>`<rect x="${x}" y="${y}" width="${w}" height="${a}"/>`).join("")+"</svg>";return e};
 const SAGAS_=SAGAS.map(([t,l])=>[t,l.filter(k=>k in IX).map(k=>IX[k])]).filter(s=>s[1].length);
 let abiertas=null;
 const seNombra=i=>!!E.nom&&E.limite>=TRAMOS[MAPAS[i].arco][0];
@@ -560,9 +567,9 @@ function porSagas(a,H,p,otra){const D=modoDificil,V=i=>a[(D?"vd":"v")+NIVELES_[i
     faltan&&!D?h("button",{cl:"mini",textContent:E.nom?"Ocultar los nombres de lo que falta":"Ver los nombres de lo que falta",on:()=>{E.nom=E.nom?0:1;guarda();const y=scrollY;isla();scrollTo(0,y)}}):null]}
 // Inicio: la aventura ocupa el sitio principal; el nivel ya está en la barra de abajo
 const CIELOS={rd:["#4a9fdc","#a9d8f2","#8fb98a"],or:["#e58f4a","#ffe0a8","#c9a878"],sy:["#5fb0d8","#d8f0e2","#6fa04a"],ba:["#e07f5a","#ffdca8","#2f7fc0"],ar:["#d96f4a","#ffd595","#8fae52"],lo:["#3d4c68","#9fb0c4","#6f7078"],rm:["#5f9fce","#dcefff","#5d6a5a"],wp:["#1c2850","#5a6a94","#4a5068"]};
-function cartaAventura(){const a=E.avt,p=a.p,z=[a,a.z,a.n,a.u,a.s],hay=(m,i)=>z.some(x=>x[m+NIVELES_[i][0]]),N=NIVELES_.length,ya=i=>hay("v",i)||hay("vd",i),T=NIVELES_.map((_,i)=>i),f=T.find(i=>!ya(i)),d=T.filter(i=>hay("vd",i)).length,n=T.filter(ya).length,q=p?p.i:f??N-1,{silueta:k,arco:ar}=MAPAS[q],[c0,c1,su]=CIELOS[ar],r=(c,l)=>l.map(([x,y,w,al])=>`<rect fill="${c}" x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("");
+function cartaAventura(){const a=E.avt,p=a.p,z=[a,a.z,a.n,a.u,a.s],hay=(m,i)=>z.some(x=>x[m+NIVELES_[i][0]]),N=NIVELES_.length,ya=i=>hay("v",i)||hay("vd",i),T=NIVELES_.map((_,i)=>i),f=T.find(i=>!ya(i)),d=T.filter(i=>hay("vd",i)).length,n=T.filter(ya).length,q=p?p.i:f??N-1,{silueta:k,arco:ar}=MAPAS[q],[c0,c1,su]=MAPAS[q].cielo||CIELOS[ar]||CIELOS.rd,r=(c,l)=>l.map(([x,y,w,al])=>`<rect fill="${c}" x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("");
   const x=p?["A medias con "+Aventura.nombre(p.pj)+": "+Aventura.isla(p.i),"Continuar"]:f===0?["Explora el mundo de One Piece, supera mapas, derrota jefes y descubre secretos","Empezar"]:f!==undefined?["Te espera: "+NIVELES_[f][1],"Jugar"]:d<N?["Has terminado la historia. En difícil llevas "+d+" de "+N,"Jugar"]:["Lo has superado todo, también en difícil","Jugar"];
-  const b=h("button",{cl:"tj avent",on:()=>isla()}),dib=h("div",{cl:"escena"});dib.innerHTML=`<svg aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="xMidYMax slice" viewBox="0 0 160 84"><defs><linearGradient id="cie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><rect width="160" height="84" fill="url(#cie)"/>`+r("#ffffffb0",[[12,14,24,4],[17,11,14,3],[112,8,28,4],[119,5,12,3]])+r(su,[[0,66,160,18]])+`<g fill="#17324f" transform="translate(74 10) scale(2)">${SIL[k].map(([x,y,w,al])=>`<rect x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("")}</g>`+r("#ffd97a",[[92,40,3,4],[118,34,3,4],[128,48,3,4]].slice(0,ar==="wp"||ar==="lo"?3:0))+r("#e0cfa4",[[0,66,160,2]])+r("#7a4f33",[[0,68,160,16]])+r("#8f6040",[[8,73,3,2],[40,78,3,2],[71,72,3,2],[104,79,3,2],[141,74,3,2]])
+  const b=h("button",{cl:"tj avent",on:()=>isla()}),dib=h("div",{cl:"escena"});dib.innerHTML=`<svg aria-hidden="true" shape-rendering="crispEdges" preserveAspectRatio="xMidYMax slice" viewBox="0 0 160 84"><defs><linearGradient id="cie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><rect width="160" height="84" fill="url(#cie)"/>`+r("#ffffffb0",[[12,14,24,4],[17,11,14,3],[112,8,28,4],[119,5,12,3]])+r(su,[[0,66,160,18]])+`<g fill="#17324f" transform="translate(74 10) scale(2)">${(Array.isArray(k)?k:SIL[k]||SIL.isla).map(([x,y,w,al])=>`<rect x="${x}" y="${y}" width="${w}" height="${al}"/>`).join("")}</g>`+r("#ffd97a",[[92,40,3,4],[118,34,3,4],[128,48,3,4]].slice(0,ar==="wp"||ar==="lo"?3:0))+r("#e0cfa4",[[0,66,160,2]])+r("#7a4f33",[[0,68,160,16]])+r("#8f6040",[[8,73,3,2],[40,78,3,2],[71,72,3,2],[104,79,3,2],[141,74,3,2]])
     +`<g transform="translate(-14 -2) scale(1.6)">`+r("#e9b94a",[[31,24,8,3],[27,27,16,2]])+r("#c8321f",[[31,26,8,1],[31,34,8,5]])+r("#1b1426",[[31,29,2,3]])+r("#efb98e",[[33,29,6,5],[39,34,9,2],[29,34,2,4]])+r("#2f6fc0",[[31,39,8,3]])+r("#efb98e",[[31,42,2,1],[36,42,2,1]])+"</g></svg>";
   b.append(dib,h("span",{cl:"tx"},h("b",{textContent:"Grand Line Adventure"}),h("span",{textContent:x[0]}),n?h("span",{cl:"camino"},h("i",{style:"width:"+Math.round(n/N*100)+"%"})):null,n?h("small",{textContent:n+" de "+N+" mapas superados"}):null,h("span",{cl:"ya",textContent:x[1]+" →"})));return b}
 //</sagas>
