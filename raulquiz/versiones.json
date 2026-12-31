@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.71",
+  "archivo": "raulquiz-72.apk",
+  "novedades": "Guardado seguro: en Android la partida va también a un archivo propio, avisa si no se puede guardar y hay una copia anterior. Inicio nuevo con Grand Line Adventure delante, mapas agrupados por sagas con número y silueta, y contador de FPS escondido en Ajustes."
+ },
+ {
   "version": "1.70",
   "archivo": "raulquiz-71.apk",
   "novedades": "Repaso completo: Arlong aprieta más, Don Krieg es algo más justo en difícil, el ataque doble ya no puede salir antes de tiempo y la lista de mapas no adelanta los jefes que aún no te tocan."
