@@ -169,7 +169,8 @@ const SAGAS=[
   ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
   ["Little Garden",["little_garden_jungle","little_garden_wax"]],
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
-  ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]]];
+  ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
+  ["Jaya",["jaya_mocktown"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -326,6 +327,12 @@ MAPA({id:"alabasta_palace",nombre:"La tumba",largo:"Alabasta, la tumba de los re
   dificil:"Crocodile seca las fuentes más rato, encadena más y deja menos tiempo para pegarle",
   ruta:"Es arena. La arena mojada no se escapa. Mira dónde hay agua antes de mirar dónde está él.",
   hoja:[49,18,"Nos han dejado pasar al jardín del palacio porque nadie vigilaba la puerta. Había una fuente seca y otra que echaba agua. Teo ha llenado la cantimplora en la que echaba. Yo he dicho que eso lo sabe cualquiera. Teo ha dicho que hoy, aquí, no. Mila."]});
+MAPA({id:"jaya_mocktown",nombre:"Mock Town",largo:"Jaya, Mock Town",arco:"ja",tema:"pueblo",mejoras:25,cielo:["#5fb0d8","#ffe2b8","#b9855a"],
+  silueta:[[0,26,40,2],[2,13,9,13],[1,10,11,3],[3,7,7,3],[13,8,11,18],[12,5,13,3],[15,2,7,3],[26,15,8,11],[25,12,10,3],[36,2,1,24],[32,4,4,4]],
+  trae:"La ciudad de los piratas de paso: trifulcas que cruzan la calle, manzanas que a veces explotan y una taberna donde la gracia es no pegar",
+  dificil:"En la taberna hay menos respiro entre botella y botella, y las manzanas malas avisan la mitad",
+  ruta:"En la calle, lo que quieras. En la taberna, ni un golpe: salta, apártate y aguanta.",
+  hoja:[243.500,18,"En este pueblo nadie te pregunta el nombre, y a mí me viene bien. Teo ha visto caer un barco del cielo. Se lo ha contado a un señor en la taberna y el señor se ha reído tanto que se ha caído de la silla. Teo no se ha enfadado. Ha dicho: «Él no lo ha visto». Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -404,7 +411,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.96";
+const VERSION="1.97";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
