@@ -168,7 +168,8 @@ const SAGAS=[
   ["Reverse Mountain",["reverse_mountain"]],
   ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
   ["Little Garden",["little_garden_jungle","little_garden_wax"]],
-  ["Drum",["drum_snow","drum_peak","drum_castle"]]];
+  ["Drum",["drum_snow","drum_peak","drum_castle"]],
+  ["Alabasta",["alabasta_nanohana"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -289,6 +290,12 @@ MAPA({id:"drum_castle",nombre:"Drum, el castillo",arco:"dr",tema:"nieve",mejoras
   dificil:"Más balas contra la bandera y Wapol no deja casi huecos. Vencerlo da 220 millones de berries",
   ruta:"Alguien te ha metido en una cama. Huele a medicina y a ciruelas.",
   hoja:[11,18,"Nos vamos mañana. Esta noche ha nevado de color rosa. Teo ha sacado la lengua y dice que sabe a nieve normal. Luego se ha quedado callado mucho rato, mirando. Yo no lloro. Es que hace frío. Mila."]});
+MAPA({id:"alabasta_nanohana",nombre:"Nanohana",largo:"Alabasta, Nanohana",arco:"al",tema:"desierto",mejoras:20,cielo:["#4f9fd0","#f4dca8","#dfb56e"],
+  silueta:[[0,26,40,2],[3,14,10,12],[5,10,6,4],[7,7,2,3],[16,17,9,9],[27,11,9,15],[29,7,5,4],[31,3,1,4],[13,20,3,6],[37,19,3,7]],
+  trae:"El puerto de los perfumes: nubes que hacen toser a los enemigos, cuerdas entre azoteas y una huida por encima del humo",
+  dificil:"El humo sube antes y dura más, y hay menos sitio donde esperar",
+  ruta:"Cuando el humo avise, sube a lo alto, cuélgate de una cuerda o métete entre las llamas.",
+  hoja:[118.500,15,"Aquí todo huele a flores. Teo ha estornudado once veces y ha dicho que el desierto le da alergia. Hemos repartido tres cartas. La cuarta es para alguien de Yuba. El cartero de aquí ha mirado el sobre y ha dicho: «Uf». Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -367,7 +374,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.89";
+const VERSION="1.90";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
