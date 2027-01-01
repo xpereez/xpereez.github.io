@@ -1,5 +1,10 @@
 [
  {
+  "version": "2.01",
+  "archivo": "raulquiz-102.apk",
+  "novedades": "Fase 2 del plan. Nuevo diario de la aventura: en Mi pirata, Estadísticas, ves por mapa cuánto juegas, dónde caes y qué te quita vida, con un botón para copiarlo. Se queda en tu móvil. Chew, el francotirador de agua de Arlong Park, ya no huye a la otra punta: salta y cae a tu espalda, a tu alcance. Y el resumen que copias ya dice cuándo juegas con Chopper."
+ },
+ {
   "version": "2.00",
   "archivo": "raulquiz-101.apk",
   "novedades": "Fase 1 del plan: tu partida está más protegida. Con el móvil casi lleno podía dejar de guardarse en el archivo de Android, y ya no. Ahora hay también una copia de hace una semana, un aviso si el móvil no deja guardar, y al salir de la app se espera a que la partida quede escrita. La copia de seguridad en texto es unas ocho veces más corta (las antiguas siguen valiendo; para abrir una nueva en otro móvil, que tenga la 2.00). La estantería del Merry ya no amontona los recuerdos, y se ve el del duelo con Mihawk, que faltaba."

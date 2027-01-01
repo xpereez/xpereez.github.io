@@ -419,7 +419,36 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>archivoMal()?h("p",{cl:"recuerda"},h("span",{textContent:"El móvil no deja guardar la copia de tu partida. Mira si queda espacio."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()})):tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="2.00";
+//<diario>
+// El diario: lo que pasa en la aventura, sumado por mapa, personaje y dificultad. Se queda en este móvil: no viaja con la partida ni con su copia
+const CLAVED=CLAVE+"-diario",DIARIO=(()=>{let d=null,a=null;
+  const suma_=(o,k,n)=>{if(n>0)o[k]=Math.round(((o[k]||0)+n)*10)/10},
+  lee_=()=>{if(d)return d;d=entera('{"v":2}');try{const o=JSON.parse(saca(CLAVED));if(o&&o.m&&typeof o.m==="object")d=o}catch(e){}if(!d.m)d={f:Date.now(),de:VERSION,m:{}};return d},
+  ficha=()=>{const m=lee_().m;return m[a.k]||(m[a.k]={n:0,fin:0,t:0,der:0,cof:0,sec:0,d:{},z:{},j:{}})};
+  return{lee:lee_,
+    // Una partida empieza a contar desde donde está: la que se retoma no suma dos veces
+    abre(k,x,sigue){a={k,x,n:0,sigue}},
+    // Una vez por segundo y al morir: x trae los totales de la escena y aquí solo se suma lo nuevo
+    paso(x,cayo){if(!a)return;try{const f=ficha(),y=a.x;if(!a.n){a.n=1;if(!a.sigue||!f.n)f.n++}suma_(f,"t",x.t-y.t);const z=f.z[x.z]||(f.z[x.z]=[0,0]);z[0]=Math.round(z[0]+Math.max(0,x.t-y.t));
+      for(const c in x.d)suma_(f.d,c,x.d[c]-(y.d[c]||0));suma_(f,"cof",x.cof-y.cof);suma_(f,"sec",x.sec-y.sec);
+      if(x.jefe){const j=f.j[x.jefe]||(f.j[x.jefe]=[0,0,0]);if(x.i>y.i||x.jefe!==y.jefe)j[0]++;j[1]=Math.round(j[1]+Math.max(0,x.t-y.t));if(cayo)j[2]++}
+      if(cayo){f.der++;z[1]++}a.x=x;if(cayo)escribe(CLAVED,JSON.stringify(d))}catch(e){a=null}},
+    cierra(fin){if(!a||!a.n){a=null;return}if(fin)ficha().fin++;a=null;escribe(CLAVED,JSON.stringify(d))},
+    guarda(){if(a&&a.n)escribe(CLAVED,JSON.stringify(d))},
+    borra(){d=a=null;try{localStorage.removeItem(CLAVED)}catch(e){}}}})();
+const QUIENES=["Luffy","Zoro","Nami","Usopp","Sanji","Chopper"],minutos=s=>Math.floor(s/60)+":"+String(Math.round(s)%60).padStart(2,"0"),masde=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
+// Junta todas las formas de jugar un mapa
+function mapaDiario(id){const r={n:0,fin:0,t:0,der:0,cof:0,sec:0,d:{},z:{},j:{},q:[]},m=DIARIO.lee().m;for(const k in m){const[i,p,f]=k.split("|"),x=m[k];if(i!==id)continue;for(const c of["n","fin","t","der","cof","sec"])r[c]+=x[c]||0;for(const c in x.d)r.d[c]=(r.d[c]||0)+x.d[c];for(const g of["z","j"])for(const c in x[g])r[g][c]=x[g][c].map((v,w)=>v+((r[g][c]||[])[w]||0));r.q.push([QUIENES[p]+(+f?" en difícil":""),x])}return r}
+const textoDiario=()=>{const D=DIARIO.lee();return["Diario de la aventura (raulQuiz "+VERSION+"), desde el "+fecha_(D.f)+", versión "+D.de,...MAPAS.filter(m=>mapaDiario(m.id).n).map(m=>{const r=mapaDiario(m.id);return[m.nombre+": "+"partidas "+r.n+", terminadas "+r.fin+", "+minutos(r.t)+" jugando, derrotas "+r.der+", "+"cofres "+r.cof+", secretos "+r.sec,
+  "  Con: "+r.q.map(([n,x])=>n+" "+x.fin+" de "+x.n+" ("+minutos(x.t)+", derrotas "+x.der+")").join("; "),
+  "  Vida perdida: "+(masde(r.d,8).map(([c,n])=>c+" "+n).join(", ")||"nada"),
+  "  Tramos: "+Object.entries(r.z).map(([c,[t,n]])=>c+" "+minutos(t)+(n?" (derrotas "+n+")":"")).join(", "),
+  Object.keys(r.j).length?"  Jefes: "+Object.entries(r.j).map(([c,[i,t,n]])=>c+" intentos "+i+", "+minutos(t)+", derrotas "+n).join("; "):""].filter(Boolean).join("\n")})].join("\n")};
+function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1].n),av=h("p",{cl:"sep"});av.setAttribute("role","status");if(!l.length)return[];
+  return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
+    h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
+//</diario>
+const VERSION="2.01";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -879,7 +908,7 @@ function sanaSes(s){try{if(s&&Array.isArray(s.k))s={...s,k:hereda(s.k)};
   const r={k:s.k.slice(0,3),q:s.q,r:s.r,p:(Array.isArray(s.p)?s.p:[]).filter(t=>typeof t==="string"&&t.length<200).slice(0,5),g:typeof s.g==="number"&&s.g>=0?s.g:0,x};comoSeLlama(r);cuenta(r);return r}catch(e){return null}}
 
 function borrar(){pinta(inicio,cab(),h("h1",{cl:"texto",textContent:"¿Borrar tu nivel, tus berries, tu colección, tus estadísticas, tus premios, tus votos y tus teorías?"}),
-  h("div",{cl:"lista"},h("button",{cl:"p",textContent:"Borrar todo",on:()=>{escribe(CLAVE+"-antes",JSON.stringify(E));E={...nuevo(),rep:E.rep,limite:E.limite,tuto:1,g:E.g};ponTema();viva=false;guarda();portada()}}),h("button",{textContent:"No borrar",on:inicio})))}
+  h("div",{cl:"lista"},h("button",{cl:"p",textContent:"Borrar todo",on:()=>{escribe(CLAVE+"-antes",JSON.stringify(E));DIARIO.borra();E={...nuevo(),rep:E.rep,limite:E.limite,tuto:1,g:E.g};ponTema();viva=false;guarda();portada()}}),h("button",{textContent:"No borrar",on:inicio})))}
 
 // Título y respuestas de una pregunta. En el infiltrado salen solo los cuatro nombres: la pista se pide o llega con el primer fallo, y entonces el acierto vale la mitad.
 const titular=q=>tipo(q.id)==="in"?q[0].split("\n")[0]:q[0];
@@ -1276,7 +1305,7 @@ function compone(){if(pieza){while(sigNota<audio.currentTime+1.2)sigNota+=pieza(
   for(let i=0;i<6;i++)if(i%3===0||Math.random()<(calla?.12:.42))nota(audio,salida,l[Math.floor(Math.random()*4)]*(i%3?1:.5),sigNota+i*PULSO,1.1,i%3?.03:.022,"triangle",{filtro:1600});
   sigNota+=PULSO*6;compas++}}
 // Al salir de la app se calla todo
-window.pausa=si=>{if(si)vuelca(1);if(!audio)return;if(si)audio.suspend();else if(tocando)audio.resume()};
+window.pausa=si=>{if(si){vuelca(1);DIARIO.guarda()}if(!audio)return;if(si)audio.suspend();else if(tocando)audio.resume()};
 document.addEventListener("visibilitychange",()=>{pausa(document.hidden)});
 
 // Personalización
@@ -1307,7 +1336,7 @@ function perfil(){const t=total(),dato=(v,x)=>h("div",null,h("b",{textContent:v}
     saber.length?h("div",{cl:"tabla"},...saber.map(([k,x])=>h("div",null,h("div",{cl:"fila"},h("span",{textContent:k}),h("b",{textContent:pc(x)+"\u00a0% de\u00a0"+num(x.t)})),h("div",{cl:"barra "+COLOR_SABER[k],style:"margin:0 0 10px"},h("i",{style:"width:"+pc(x)+"%"}))))):h("p",{textContent:"Contesta unas cuantas preguntas y aparecerá aquí."}),
     h("h2",{cl:"grupo",textContent:"Tus récords"}),
     modos.length?h("div",{cl:"tabla"},...modos.filter(x=>x[0]!=="duelo").map(([k,x])=>fila(nom(k),mide(k,x.r))),E.dia.mejor?fila("Días seguidos de reto diario",E.dia.mejor):null):h("p",{textContent:"Cuando termines una partida verás aquí tu récord."}),
-    viejos.length?h("details",{style:"margin-top:16px"},h("summary",{textContent:"Récords de modos retirados"}),h("div",{cl:"tabla"},...viejos.map(([k,m])=>fila(RETIRADOS[k],mide(k,m.r))))):null)}
+    viejos.length?h("details",{style:"margin-top:16px"},h("summary",{textContent:"Récords de modos retirados"}),h("div",{cl:"tabla"},...viejos.map(([k,m])=>fila(RETIRADOS[k],mide(k,m.r))))):null,...partesDiario())}
 
 // Hasta dónde ha leído
 function limite(){const av=h("p",{cl:"sep"}),pon=n=>{E.limite=n;revisaSesion();guarda();inicio()};av.setAttribute("role","status");
