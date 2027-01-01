@@ -171,7 +171,7 @@ const SAGAS=[
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
   ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
   ["Jaya",["jaya_mocktown","jaya_forest"]],
-  ["Skypiea",["skypiea_stream"]]];
+  ["Skypiea",["skypiea_stream","skypiea_angel"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -346,6 +346,12 @@ MAPA({id:"skypiea_stream",nombre:"La corriente del cielo",largo:"Skypiea, la cor
   dificil:"La columna se balancea más y cae más madera. El enmascarado vuelve sobre sus pasos y dispara dos veces",
   ruta:"Con el barco, busca la franja clara: ahí empuja el doble. Al enmascarado no se le gana: se le aguanta.",
   hoja:[196,18,"Hoy el mar se ha puesto de pie. Teo quería subir también, pero nuestra barca no tiene alas de gallina. Le he dicho que hagamos unas. Lleva toda la tarde persiguiendo gaviotas para pedirles plumas. Se las pide por favor. Mila."]});
+MAPA({id:"skypiea_angel",nombre:"La isla de los ángeles",largo:"Skypiea, la isla de los ángeles",arco:"sk",tema:"pueblo",mejoras:28,cielo:["#4f9ae0","#d8ecfa","#f4d8e6"],
+  silueta:[[0,30,40,4],[3,18,10,12],[4,14,8,4],[6,11,4,3],[16,12,11,18],[17,8,9,4],[19,5,5,3],[30,20,8,10],[31,16,6,4],[33,13,2,3]],
+  trae:"Una bahía de olas de nube para cruzarla en waver, conchas que guardan viento, luz y notas, y una calle muy bonita por la que hay que salir corriendo",
+  dificil:"Las Boinas encadenan y los rayos avisan menos",
+  ruta:"Con el waver, cae siempre en la bajada de la ola. Con las conchas, un golpe y suena. Con el rayo, no pares.",
+  hoja:[203,18,"He encontrado una concha que repite lo que le dices. Teo le ha contado un secreto y luego no se ha acordado de cuál era, así que le hemos preguntado a la concha. Decía: «Me da miedo la oscuridad, pero no se lo digas a Mila». Le he dicho que no había oído nada. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -455,7 +461,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.03";
+const VERSION="2.04";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -1367,7 +1373,7 @@ const manda=t=>{try{if(window.Movil){Movil.comparte(t);return true}}catch(e){}re
 // La copia corta (RAULQUIZ3) es la misma partida comprimida: la larga puede no caber en un mensaje. Si el móvil no sabe comprimir, sale la larga
 const pasaBytes=async(b,f)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(f)).arrayBuffer());
 const codigoCorto=async()=>{try{const b=await pasaBytes(new TextEncoder().encode(JSON.stringify(E)),new CompressionStream("deflate"));let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));const t=btoa(s),q="RAULQUIZ3:"+t+":"+suma(t);return(await leeCopia(q)).o?q:codigo()}catch(e){return codigo()}};
-async function leeCopia(txt){const m=/RAULQUIZ3:([A-Za-z0-9+\/=\s]+):\s*(\d+)/.exec(txt);if(!m)return lee(txt);const t=m[1].replace(/\s/g,"");if(suma(t)!==+m[2])return{e:"La copia está incompleta o cambiada. Cópiala otra vez entera."};
+async function leeCopia(txt){const m=/RAULQUIZ3:([A-Za-z0-9+\/=\s]+):([\d\s]+)/.exec(txt);if(!m)return lee(txt);const t=m[1].replace(/\s/g,"");if(!m[2].replace(/\s/g,"").startsWith(String(suma(t))))return{e:"La copia está incompleta o cambiada. Cópiala otra vez entera."};
   if(typeof DecompressionStream==="undefined")return{e:"Este móvil no sabe abrir la copia corta. Actualiza el navegador o Android System WebView."};
   try{const o=JSON.parse(new TextDecoder().decode(await pasaBytes(Uint8Array.from(atob(t),c=>c.charCodeAt(0)),new DecompressionStream("deflate"))));if(!o||o.v!==2)throw 0;return{o:sanea(o)}}catch(e){return{e:"No se ha podido leer la copia."}}}
 function copias(){let corto="";codigoCorto().then(t=>corto=t);const cod=()=>corto||codigo();const av=h("p",{cl:"sep"}),av2=h("p",{cl:"sep"}),ta=h("textarea",{rows:4,id:"pega",placeholder:"RAULQUIZ3:…"}),caja=h("div",{cl:"sep"});[av,av2].forEach(x=>x.setAttribute("role","status"));
