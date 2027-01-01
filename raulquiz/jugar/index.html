@@ -171,7 +171,7 @@ const SAGAS=[
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
   ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
   ["Jaya",["jaya_mocktown","jaya_forest"]],
-  ["Skypiea",["skypiea_stream","skypiea_angel"]]];
+  ["Skypiea",["skypiea_stream","skypiea_angel","skypiea_balls"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -352,6 +352,12 @@ MAPA({id:"skypiea_angel",nombre:"La isla de los ángeles",largo:"Skypiea, la isl
   dificil:"Las Boinas encadenan y los rayos avisan menos",
   ruta:"Con el waver, cae siempre en la bajada de la ola. Con las conchas, un golpe y suena. Con el rayo, no pares.",
   hoja:[203,18,"He encontrado una concha que repite lo que le dices. Teo le ha contado un secreto y luego no se ha acordado de cuál era, así que le hemos preguntado a la concha. Decía: «Me da miedo la oscuridad, pero no se lo digas a Mila». Le he dicho que no había oído nada. Mila."]});
+MAPA({id:"skypiea_balls",nombre:"La prueba de las bolas",largo:"Skypiea, el bosque y la prueba de las bolas",arco:"sk",tema:"bosque",mejoras:29,cielo:["#3f7f8a","#9fd0b8","#21483a"],
+  silueta:[[0,28,40,2],[2,10,8,18],[0,5,13,9],[30,8,8,20],[27,3,13,10],[14,16,6,6],[21,11,6,6],[17,23,5,5]],
+  trae:"Una barca que no se para, hachas colgadas de los árboles, un bosque lleno de bolas que no dicen lo que llevan dentro y alguien que sabe lo que vas a hacer antes que tú",
+  dificil:"Las hachas corren más, salta otro tiburón y Satori devuelve alguna de las bolas que le devuelves",
+  ruta:"Mira cada bola un segundo antes de pegarle. Y a Satori no le pegues tú: que le pegue el bosque.",
+  hoja:[240.5,18,"Hemos encontrado una bola blanca flotando en la playa. Teo ha dicho que dentro había un tesoro. Yo he dicho que una serpiente. Hemos estado toda la tarde sin abrirla, porque así teníamos las dos cosas. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -461,7 +467,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.04";
+const VERSION="2.05";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
