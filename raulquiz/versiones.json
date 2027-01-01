@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.85",
+  "archivo": "raulquiz-86.apk",
+  "novedades": "Si el móvil pierde los gráficos un momento, el juego los vuelve a pintar y sigues desde la última hoguera. El informe apunta más datos si algo se para. No cambia nada de cómo se juega."
+ },
+ {
   "version": "1.84",
   "archivo": "raulquiz-85.apk",
   "novedades": "Drum, la montaña: ya puedes pegar en la subida y abrir los 4 cofres. Castillo: ya no caes en bucle en el agujero de Wapol. El informe se escribe bien en la montaña y en el duelo."
