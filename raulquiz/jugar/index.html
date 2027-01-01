@@ -132,6 +132,7 @@ details{background:var(--mar2);border-radius:var(--r);padding:0 16px}summary{pad
 @media (max-width:379px){.pestas{padding:4px;gap:2px}.pestas button{font-size:.82rem;padding:8px 2px}.pestas i{margin-left:3px;min-width:17px;padding:0 3px;line-height:17px;font-size:.74rem}.fichas{gap:4px}.fichas b{font-size:.68rem}.fichas .retrato{width:42px;height:35px}.atajos .va{font-size:.9rem}}
 @media (max-height:520px){.avent.salir .escena,.avent.salir .girad{display:none}.avent.salir .tx{display:grid!important;grid-template-columns:1fr auto;column-gap:16px}.avent.salir .tx>*{grid-column:1}.avent.salir .tx .ya{grid-column:2;grid-row:1/5;align-self:center;margin:0;padding:16px 22px}}
 .botones{display:grid;gap:8px;margin-bottom:14px}.botones p{display:flex;gap:12px;align-items:baseline;background:#ffffff0d;border-radius:12px;padding:10px 12px;margin:0}.botones b{flex:0 0 84px}.botones span{color:var(--suave);font-size:.95rem;line-height:1.35}
+.filab.fija,.libro>.filab{position:sticky;bottom:-12px;z-index:1;background:var(--papel);margin:0 -20px -20px;padding:10px 20px 18px;border-radius:0 0 22px 22px}.papelon.libro>.filab{margin:0 -16px -12px;padding:10px 16px 12px}.papelon .filab:not(:last-child){margin-bottom:10px}.papelon .medallas span{opacity:1}.papelon .medallas span:not(.si){color:var(--tinta2);border-style:dashed;border-color:#0b2a4355}
 .papelon .sel{outline:4px solid var(--oro);outline-offset:-2px}.papelon .tocaya{background:var(--rojo);grid-column:1/-1}.papelon .sagam .mejoras{margin-top:8px}.papelon details.sagam{padding:0 12px}.papelon details.sagam summary{font-weight:700}
 /* Grand Line Adventure */
 #juego{position:fixed;inset:0;z-index:10;background:#0a1c2e;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}.conjuego{overflow:hidden}
@@ -321,7 +322,7 @@ MAPA({id:"alabasta_rainbase",nombre:"Rainbase",largo:"Alabasta, Rainbase",arco:"
   silueta:[[0,30,48,2],[14,18,20,12],[16,13,16,5],[19,8,10,5],[22,4,4,4],[20,2,9,2],[3,22,7,8],[38,21,7,9],[5,18,2,4],[41,17,2,4]],
   trae:"Un casino con ruletas que giran, una trampa, un trilero con dientes y una salida bajo el agua",
   dificil:"El trile va más deprisa, las ruletas también y el aire dura menos",
-  ruta:"En el trile, mira la llave y no la sueltes con los ojos. Bajo el agua, las burbujas son aire.",
+  ruta:"En el trile, mira la llave y no la sueltes con los ojos. Si el agua hierve a tus pies, quítate de ahí. Bajo el agua, las burbujas son aire.",
   hoja:[80,18,"Hemos entrado con veinte berries. Teo ha dicho que tenía un sistema. El sistema era parar la máquina cuando saliera la carne. Hemos salido sin berries y con tres filetes. No sé si hemos ganado. Mila."]});
 MAPA({id:"alabasta_sandora",nombre:"La carrera",largo:"Alabasta, la carrera a Alubarna",arco:"al",tema:"desierto",mejoras:23,cielo:["#4fa3d8","#cfe6e0","#d9a45c"],
   silueta:[[0,30,48,2],[6,20,16,8],[3,16,5,5],[21,16,5,5],[10,15,2,5],[16,15,2,5],[4,28,3,3],[22,28,3,3],[30,24,18,6],[36,19,8,5],[38,15,4,4]],
@@ -522,7 +523,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.14";
+const VERSION="2.15";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
