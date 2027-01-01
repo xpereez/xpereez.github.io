@@ -171,7 +171,7 @@ const SAGAS=[
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
   ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
   ["Jaya",["jaya_mocktown","jaya_forest"]],
-  ["Skypiea",["skypiea_stream","skypiea_angel","skypiea_balls","skypiea_altar","skypiea_ordeals","skypiea_beanstalk"]]];
+  ["Skypiea",["skypiea_stream","skypiea_angel","skypiea_balls","skypiea_altar","skypiea_ordeals","skypiea_beanstalk","skypiea_bell"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -376,6 +376,12 @@ MAPA({id:"skypiea_beanstalk",nombre:"Donde nacen los rayos",largo:"Skypiea, la p
   dificil:"Caen más rayos, la serpiente se gira más fuerte y el fuego de arriba corre más",
   ruta:"Ahora llevas a Luffy. Donde se pone la bola de oro, cae el rayo: eso también sirve para abrir camino.",
   hoja:[222,92,"Esta noche ha habido tormenta sin nubes. Teo ha contado los rayos: todos caían en el mismo sitio, muy arriba, y cada vez más arriba. «Están persiguiendo a alguien», ha dicho. «Y no le alcanzan.» Le he preguntado cómo lo sabe. «Porque siguen.» Mila."]});
+MAPA({id:"skypiea_bell",nombre:"La campana",largo:"Skypiea, la campana",arco:"sk",tema:"ruinas",mejoras:33,cielo:["#232848","#5a6498","#f0c88a"],
+  silueta:[[4,8,4,32],[32,8,4,32],[2,4,36,5],[12,12,16,12],[10,24,20,3],[17,27,6,4],[0,36,40,4]],
+  trae:"El arca por dentro, con cintas, prensas y bobinas; Enel, que te oye venir; una tormenta que hay que deshacer a golpes y una campana callada desde hace cuatrocientos años",
+  dificil:"Las prensas caen más seguidas, Enel rompe más suelo y la tormenta crece antes",
+  ruta:"Ahora llevas a Luffy. A Enel no le pegues de frente: pega a las placas de oro y que el puño rebote.",
+  hoja:[226,18,"Hoy ha sonado. Estábamos recogiendo redes y ha sonado, arriba, muy arriba, donde no hay nada. Mi padre se ha quitado el gorro. Teo no ha dicho ni una palabra en toda la tarde. Por la noche me ha preguntado si las campanas echan de menos. Le he dicho que esta sí. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -485,7 +491,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.09";
+const VERSION="2.10";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
