@@ -169,7 +169,7 @@ const SAGAS=[
   ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
   ["Little Garden",["little_garden_jungle","little_garden_wax"]],
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
-  ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora"]]];
+  ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -314,6 +314,12 @@ MAPA({id:"alabasta_sandora",nombre:"La carrera",largo:"Alabasta, la carrera a Al
   dificil:"El cangrejo corre más, los lomos se hunden antes y el reloj tiene menos arena",
   ruta:"En el cangrejo, arriba con las columnas y abajo con los arcos. En el pato, guarda el resuello para las rectas.",
   hoja:[238,18,"Hemos intentado alquilar un pato. El pato nos ha mirado de arriba abajo y se ha ido corriendo. Teo dice que era el precio. Seguimos a pie. Por el camino hemos contado cuarenta huellas de pato y una de cangrejo, enorme. Mila."]});
+MAPA({id:"alabasta_alubarna",nombre:"Alubarna",largo:"Alabasta, Alubarna",arco:"al",tema:"desierto",mejoras:23,cielo:["#8fb0c8","#f0d8a8","#d9a86a"],
+  silueta:[[0,30,48,2],[4,22,40,8],[16,10,16,12],[20,4,8,6],[22,0,4,4],[6,16,6,6],[36,16,6,6],[8,13,2,3],[38,13,2,3]],
+  trae:"Cuatro barrios, cuatro duelos y cuatro personajes: Usopp, Sanji, Nami y Zoro, cada uno con el suyo",
+  dificil:"Los cuatro agentes encadenan más golpes y el acero tarda más en escucharse",
+  ruta:"Ninguno de los cuatro cae a base de golpes. Mira qué hace cada uno cuando se confía.",
+  hoja:[107,18,"Alubarna no tiene recreo. Hay dos ejércitos y los dos gritan lo mismo. Teo ha preguntado a uno de cada lado por qué peleaba. Los dos han dicho que por la lluvia. Se lo hemos apuntado en un papel a los dos, por si luego se encuentran. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -392,7 +398,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.93";
+const VERSION="1.94";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
