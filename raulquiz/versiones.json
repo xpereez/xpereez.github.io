@@ -1,5 +1,10 @@
 [
  {
+  "version": "1.99",
+  "archivo": "raulquiz-100.apk",
+  "novedades": "Arregla la bala devuelta a los jefes, que desde la 1.96 no les quitaba vida. Momoo y Alvida encadenan más y duran menos; Gin repite menos la bola, las brasas de Pearl se apagan antes y Bellamy en difícil avisa un poco más. La cámara se corre en las peleas para que los botones no te tapen."
+ },
+ {
   "version": "1.98",
   "archivo": "raulquiz-99.apk",
   "novedades": "Mapa nuevo: el bosque del Ave del Sur y Bellamy. Tres claros con tres salidas, insectos gigantes, telarañas que rebotan y una pelea que se gana con un solo puñetazo"
