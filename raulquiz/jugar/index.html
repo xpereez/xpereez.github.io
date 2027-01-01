@@ -169,7 +169,7 @@ const SAGAS=[
   ["Whisky Peak",["whisky_welcome","whisky_zoro_battle"]],
   ["Little Garden",["little_garden_jungle","little_garden_wax"]],
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
-  ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna"]]];
+  ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -320,6 +320,12 @@ MAPA({id:"alabasta_alubarna",nombre:"Alubarna",largo:"Alabasta, Alubarna",arco:"
   dificil:"Los cuatro agentes encadenan más golpes y el acero tarda más en escucharse",
   ruta:"Ninguno de los cuatro cae a base de golpes. Mira qué hace cada uno cuando se confía.",
   hoja:[107,18,"Alubarna no tiene recreo. Hay dos ejércitos y los dos gritan lo mismo. Teo ha preguntado a uno de cada lado por qué peleaba. Los dos han dicho que por la lluvia. Se lo hemos apuntado en un papel a los dos, por si luego se encuentran. Mila."]});
+MAPA({id:"alabasta_palace",nombre:"La tumba",largo:"Alabasta, la tumba de los reyes",arco:"al",tema:"desierto",mejoras:24,cielo:["#7fa2c0","#e8cf9a","#c99a58"],
+  silueta:[[0,30,48,2],[6,14,36,16],[18,6,12,8],[22,0,4,6],[2,20,4,10],[42,20,4,10],[10,10,3,4],[35,10,3,4]],
+  trae:"El palacio real, una tumba que se hunde y Crocodile, dos veces. Los golpes lo atraviesan: hacen falta los puños mojados",
+  dificil:"Crocodile seca las fuentes más rato, encadena más y deja menos tiempo para pegarle",
+  ruta:"Es arena. La arena mojada no se escapa. Mira dónde hay agua antes de mirar dónde está él.",
+  hoja:[49,18,"Nos han dejado pasar al jardín del palacio porque nadie vigilaba la puerta. Había una fuente seca y otra que echaba agua. Teo ha llenado la cantimplora en la que echaba. Yo he dicho que eso lo sabe cualquiera. Teo ha dicho que hoy, aquí, no. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -398,7 +404,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.94";
+const VERSION="1.95";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
