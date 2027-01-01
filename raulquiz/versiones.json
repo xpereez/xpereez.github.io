@@ -1,5 +1,10 @@
 [
  {
+  "version": "2.00",
+  "archivo": "raulquiz-101.apk",
+  "novedades": "Fase 1 del plan: tu partida está más protegida. Con el móvil casi lleno podía dejar de guardarse en el archivo de Android, y ya no. Ahora hay también una copia de hace una semana, un aviso si el móvil no deja guardar, y al salir de la app se espera a que la partida quede escrita. La copia de seguridad en texto es unas ocho veces más corta (las antiguas siguen valiendo; para abrir una nueva en otro móvil, que tenga la 2.00). La estantería del Merry ya no amontona los recuerdos, y se ve el del duelo con Mihawk, que faltaba."
+ },
+ {
   "version": "1.99",
   "archivo": "raulquiz-100.apk",
   "novedades": "Arregla la bala devuelta a los jefes, que desde la 1.96 no les quitaba vida. Momoo y Alvida encadenan más y duran menos; Gin repite menos la bola, las brasas de Pearl se apagan antes y Bellamy en difícil avisa un poco más. La cámara se corre en las peleas para que los botones no te tapen."

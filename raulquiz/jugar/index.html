@@ -399,15 +399,17 @@ let E=nuevo();
 // Guardado: se escribe, se comprueba y, en Android, va también a un archivo propio. Si falla, se avisa
 const COPIA=CLAVE+"-copia",HORA=36e5,nativo=()=>{try{return window.Movil&&Movil.salva&&Movil.recupera?Movil:null}catch(e){return null}};
 const escribe=(k,t)=>{try{localStorage.setItem(k,t);return localStorage.getItem(k)===t}catch(e){return false}},saca=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-// En Android el archivo se escribe al momento, y como mucho una vez por segundo
-let enNativo=0,sucio=0;const vuelca=()=>{if(!sucio)return;sucio=0;const m=nativo();if(m)try{m.salva(JSON.stringify(E))}catch(e){}};
+// En Android el archivo se escribe al momento, y como mucho una vez por segundo. Al salir de la app (ya) se espera a que quede escrito
+let enNativo=0,sucio=0;const vuelca=ya=>{if(!sucio)return;sucio=0;const m=nativo();if(m)try{const t=JSON.stringify(E);if(!ya)m.salva(t);else if(m.salvaYa(t)!==true)sucio=1}catch(e){sucio=1}};
+// El archivo lleva tres guardados seguidos sin poder escribirse: la partida sigue en la página, pero sin su copia
+const archivoMal=()=>{const m=nativo();try{return!!(m&&m.fallos&&m.fallos()>2)}catch(e){return false}};
 const guarda=()=>{premios(true);E.g++;const t=JSON.stringify(E),m=nativo();let ok=escribe(CLAVE,t);if(m){if(!ok)try{ok=m.salvaYa(t)===true}catch(e){}else{sucio=1;if(!enNativo){vuelca();enNativo=setTimeout(()=>{enNativo=0;vuelca()},1000)}}}sinGuardar(!ok);return ok};
 // El aviso se queda hasta que un guardado sale bien
 function sinGuardar(si){let d=document.querySelector(".nosalva");if(!si){if(d)d.remove();return}if(d)return;const x=h("span",{textContent:"Tu partida no se está guardando. Copia la partida antes de cerrar."});
   d=h("div",{cl:"nosalva"},x,h("button",{textContent:"Copiar",on:()=>{x.textContent=copia(codigo())?"Copiada. Pégala en tus notas. Si el móvil no tiene espacio, libera un poco.":"No se ha podido copiar."}}),h("button",{textContent:"Reintentar",on:()=>{if(!guarda())x.textContent="Sigue sin guardarse. ¿Queda espacio en el móvil?"}}));d.setAttribute("role","alert");document.body.append(d)}
 // Al abrir: vale la más reciente de las dos; si están rotas o faltan, la copia anterior. Lo que no se pueda leer se aparta, nunca se pisa
 const entera=t=>{try{const o=JSON.parse(t);return o&&typeof o==="object"&&!Array.isArray(o)&&(o.v===2||Object.keys(o).length)?o:null}catch(e){return null}},copiaDe=()=>{const c=entera(saca(COPIA));return c&&typeof c.t==="string"&&entera(c.t)?c:null};
-function recobra(){const t=saca(CLAVE),m=nativo(),n=i=>{try{return m?m.recupera(i):""}catch(e){return""}},c=copiaDe(),v=t&&entera(t),l=[[v,0],[entera(n(0)),1]].filter(x=>x[0]).sort((a,b)=>(b[0].g||0)-(a[0].g||0));for(const x of[c&&entera(c.t),entera(n(1))])if(x)l.push([x,2]);
+function recobra(){const t=saca(CLAVE),m=nativo(),n=i=>{try{return m?m.recupera(i):""}catch(e){return""}},c=copiaDe(),v=t&&entera(t),l=[[v,0],[entera(n(0)),1]].filter(x=>x[0]).sort((a,b)=>(b[0].g||0)-(a[0].g||0));for(const x of[c&&entera(c.t),entera(n(1)),entera(n(2))])if(x)l.push([x,2]);
   if(t&&!v)escribe(CLAVE+"-rota",t);if(v&&v.v!==2)escribe(CLAVE+"-v1",t);if(v&&v.avt&&"v"in v.avt&&!saca(CLAVE+"-previa"))escribe(CLAVE+"-previa",t); // la partida tal como estaba antes de cambiar los mapas de letra a id
   
   for(const[o,de]of l)try{const e=sanea(migra(o));E=e;if(de&&!v)avisa("Partida recuperada",de===1?"La última no se podía leer. Sigues donde estabas.":"La última no se podía leer. Vuelves a la copia anterior: nivel "+miNivel()+".");else if(o.xp==null&&E.xp)avisa("Ahora tienes nivel","Por lo que ya has jugado, empiezas en el nivel "+miNivel()+".");return true}catch(e){}
@@ -415,9 +417,9 @@ function recobra(){const t=saca(CLAVE),m=nativo(),n=i=>{try{return m?m.recupera(
 // La copia anterior es la de hace un día o más, y no se cambia por una partida con mucho menos
 function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d<0||d>20*HORA&&(E.xp>=(o.xp||0)||d>14*24*HORA))escribe(COPIA,JSON.stringify({f:Date.now(),t:JSON.stringify(E)}))}
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
-const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
+const avisoCopia=()=>archivoMal()?h("p",{cl:"recuerda"},h("span",{textContent:"El móvil no deja guardar la copia de tu partida. Mira si queda espacio."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()})):tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.99";
+const VERSION="2.00";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -1274,7 +1276,7 @@ function compone(){if(pieza){while(sigNota<audio.currentTime+1.2)sigNota+=pieza(
   for(let i=0;i<6;i++)if(i%3===0||Math.random()<(calla?.12:.42))nota(audio,salida,l[Math.floor(Math.random()*4)]*(i%3?1:.5),sigNota+i*PULSO,1.1,i%3?.03:.022,"triangle",{filtro:1600});
   sigNota+=PULSO*6;compas++}}
 // Al salir de la app se calla todo
-window.pausa=si=>{if(si)vuelca();if(!audio)return;if(si)audio.suspend();else if(tocando)audio.resume()};
+window.pausa=si=>{if(si)vuelca(1);if(!audio)return;if(si)audio.suspend();else if(tocando)audio.resume()};
 document.addEventListener("visibilitychange",()=>{pausa(document.hidden)});
 
 // Personalización
@@ -1325,14 +1327,20 @@ function lee(txt){const m=/RAULQUIZ(\d+):([A-Za-z0-9+\/=\s]+):\s*(\d+)/.exec(txt
   const t=m[2].replace(/\s/g,"");if(suma(t)!==+m[3])return{e:"La copia está incompleta o cambiada. Cópiala otra vez entera."};
   try{return{o:sanea(JSON.parse(decodeURIComponent(escape(atob(t)))))}}catch(e){return{e:"No se ha podido leer la copia."}}}
 const manda=t=>{try{if(window.Movil){Movil.comparte(t);return true}}catch(e){}return false};
-function copias(){const av=h("p",{cl:"sep"}),av2=h("p",{cl:"sep"}),ta=h("textarea",{rows:4,id:"pega",placeholder:"RAULQUIZ2:…"}),caja=h("div",{cl:"sep"});[av,av2].forEach(x=>x.setAttribute("role","status"));
+// La copia corta (RAULQUIZ3) es la misma partida comprimida: la larga puede no caber en un mensaje. Si el móvil no sabe comprimir, sale la larga
+const pasaBytes=async(b,f)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(f)).arrayBuffer());
+const codigoCorto=async()=>{try{const b=await pasaBytes(new TextEncoder().encode(JSON.stringify(E)),new CompressionStream("deflate"));let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));const t=btoa(s),q="RAULQUIZ3:"+t+":"+suma(t);return(await leeCopia(q)).o?q:codigo()}catch(e){return codigo()}};
+async function leeCopia(txt){const m=/RAULQUIZ3:([A-Za-z0-9+\/=\s]+):\s*(\d+)/.exec(txt);if(!m)return lee(txt);const t=m[1].replace(/\s/g,"");if(suma(t)!==+m[2])return{e:"La copia está incompleta o cambiada. Cópiala otra vez entera."};
+  if(typeof DecompressionStream==="undefined")return{e:"Este móvil no sabe abrir la copia corta. Actualiza el navegador o Android System WebView."};
+  try{const o=JSON.parse(new TextDecoder().decode(await pasaBytes(Uint8Array.from(atob(t),c=>c.charCodeAt(0)),new DecompressionStream("deflate"))));if(!o||o.v!==2)throw 0;return{o:sanea(o)}}catch(e){return{e:"No se ha podido leer la copia."}}}
+function copias(){let corto="";codigoCorto().then(t=>corto=t);const cod=()=>corto||codigo();const av=h("p",{cl:"sep"}),av2=h("p",{cl:"sep"}),ta=h("textarea",{rows:4,id:"pega",placeholder:"RAULQUIZ3:…"}),caja=h("div",{cl:"sep"});[av,av2].forEach(x=>x.setAttribute("role","status"));
   const vieja=copiaDe(),vo=vieja&&sanea(migra(entera(vieja.t)));let antes=null;try{antes=localStorage.getItem(CLAVE+"-antes")}catch(e){}
   const pon=o=>{try{localStorage.setItem(CLAVE+"-antes",JSON.stringify(E))}catch(e){}o.g=Math.max(o.g,E.g);E=o;E.tuto=1;viva=false;premios(false);guarda();ponTema();portada()};
-  const mira=()=>{caja.textContent="";const r=lee(ta.value);av2.textContent=r.e||"";if(r.e)return;const t=r.o;
+  const mira=async()=>{caja.textContent="";const r=await leeCopia(ta.value);av2.textContent=r.e||"";if(r.e)return;const t=r.o;
     caja.append(h("div",{cl:"nota",style:"margin-top:0"},h("b",{textContent:"La copia tiene"}),"nivel "+nivelDe(t.xp)+", "+num(t.berries-t.gasto)+" berries y "+cuantos(t.logros)+" logros.\nAhora tienes nivel "+miNivel()+", "+num(bolsa())+" berries y "+cuantos(E.logros)+" logros."),h("button",{cl:"p",textContent:"Cambiar mi partida por la copia",on:()=>pon(t)}));caja.scrollIntoView({block:"end"})};
   pinta(inicio,cab(),h("h1",{cl:"texto",textContent:"Copia de seguridad"}),h("p",{cl:"texto",textContent:"Tu partida solo está en este móvil. Guarda el texto de la copia en tus notas o mándatelo, y podrás recuperarla aquí o en otro móvil."}),
-    h("div",{cl:"lista"},h("button",{cl:"p",textContent:"Copiar mi partida",on:()=>{av.textContent=copia(codigo())?(hechaCopia(),"Copiada. Pégala en un sitio seguro."):"No se ha podido copiar en este móvil."}}),
-      window.Movil?h("button",{textContent:"Enviar mi partida",on:()=>{if(manda(codigo()))hechaCopia()}}):null),av,
+    h("div",{cl:"lista"},h("button",{cl:"p",textContent:"Copiar mi partida",on:()=>{av.textContent=copia(cod())?(hechaCopia(),"Copiada. Pégala en un sitio seguro."):"No se ha podido copiar en este móvil."}}),
+      window.Movil?h("button",{textContent:"Enviar mi partida",on:()=>{if(manda(cod()))hechaCopia()}}):null),av,
     h("h2",{cl:"grupo",textContent:"Recuperar una copia"}),h("label",{htmlFor:"pega",cl:"rotulo",style:"margin-top:0",textContent:"Pega aquí el texto entero"}),ta,h("button",{cl:"sep",textContent:"Mirar la copia",on:mira}),av2,caja,
     vieja?h("div",{cl:"nota"},h("b",{textContent:"Copia del móvil, del "+fecha_(vieja.f)}),"Se hace sola y vale si algo se estropea. Tiene nivel "+nivelDe(vo.xp)+" y "+num(vo.berries-vo.gasto)+" berries.",h("button",{cl:"mini sep",textContent:"Volver a esa partida",on:()=>dialogo("¿Volver a la copia del "+fecha_(vieja.f)+"?","Tu partida de ahora se guarda aparte y podrás recuperarla en esta misma pantalla.",[["Volver a la copia",()=>pon(vo),"p"],["No",null]])})):null,
     antes?h("button",{cl:"mini",textContent:"Volver a la partida que tenía antes del último cambio",on:()=>{try{pon(sanea(JSON.parse(antes)))}catch(e){}}}):null)}

@@ -509,7 +509,7 @@ const HALCONES=HALCON.concat(HALCON.map(p=>({...p,neg:1})));
 function crea17(txt,hoja,uno){hoja("halconj",150,114,HALCONES,halconj);
   uno("tajon",34,96,x=>{for(let i=0;i<92;i++){const u=i/92,w=Math.sin(Math.PI*u)*15;r(x,"#17161f",4+w,2+i,7,1);r(x,"#7fe3a0",9+w,2+i,3,1);r(x,"#e6ffee",12+w,2+i,2,1)}},0);
   uno("tajob",44,18,x=>{for(let i=0;i<40;i++){const w=Math.sin(Math.PI*i/40)*11;r(x,"#17161f",2+i,16-w,1,3);r(x,"#7fe3a0",2+i,14-w,1,2);r(x,"#e6ffee",2+i,13-w,1,1)}},0);
-  for(const k of["tablac","rec17"])uno(k,k==="tablac"?22:14,k==="tablac"?16:11,x=>{const g=k==="tablac"?1:.64,R=(c,a,b,w,z)=>r(x,c,a*g,b*g,Math.max(1,w*g),Math.max(1,z*g));R("#8a5f3a",2,5,18,8);R("#a8794d",2,5,18,2);R("#6b452a",2,9,14,1);for(let i=0;i<8;i++)R("#efe6d0",16-i*.5,5+i,4+i*.5,1)});
+  for(const k of["tablac","rec_baratie_duel"])uno(k,k==="tablac"?22:14,k==="tablac"?16:11,x=>{const g=k==="tablac"?1:.64,R=(c,a,b,w,z)=>r(x,c,a*g,b*g,Math.max(1,w*g),Math.max(1,z*g));R("#8a5f3a",2,5,18,8);R("#a8794d",2,5,18,2);R("#6b452a",2,9,14,1);for(let i=0;i<8;i++)R("#efe6d0",16-i*.5,5+i,4+i*.5,1)});
   uno("galeonp",120,150,x=>{const g=caja(230,150);const C="#8a5f3a",C2="#6b452a";for(let i=0;i<54;i++)r(x,i<4?"#d9b25a":i%12<2?C2:C,8+Math.round(i*.5),94+i,78-Math.round(i*.35),1);linea(x,"#5f3d25",50,94,30,14,5);for(let i=0;i<40;i++)r(x,i%9<1?"#cfc6b4":"#efe6d0",16-Math.round(i*.1),24+i,44-Math.round(Math.sin(i)*2),1);for(let i=0;i<54;i++)r(x,"#efe6d0",84+Math.round(i*.15),94+i,3,1)})}
 // ---------- Jefes hechos por piezas: cada uno pone medidas, colores, cabeza y armas; los gestos son comunes ----------
 // Sanji de jugador: pega solo con las piernas. pt: la pierna que golpea, desde la cadera; inv: cabeza abajo, apoyado en las manos
