@@ -172,7 +172,7 @@ const SAGAS=[
   ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
   ["Jaya",["jaya_mocktown","jaya_forest"]],
   ["Skypiea",["skypiea_stream","skypiea_angel","skypiea_balls","skypiea_altar","skypiea_ordeals","skypiea_beanstalk","skypiea_bell"]],
-  ["Long Ring Long Land",["longring_race","longring_ring"]]];
+  ["Long Ring Long Land",["longring_race","longring_ring","longring_foxy"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -395,6 +395,12 @@ MAPA({id:"longring_ring",nombre:"El partido",largo:"Long Ring, el partido",arco:
   dificil:"Big Pan avisa menos, los otros dos se turnan antes y Zoro tarda más en querer ayudarte",
   ruta:"Ponte entre Big Pan y tu aro. Cuando levanta un pie, pierde el equilibrio. Y que se choquen entre ellos.",
   hoja:[46.5,6,"Teo quería un patito de la feria. El señor le ha dicho que se llevara el que no se hundiese. Se han hundido todos. Mila."]});
+MAPA({id:"longring_foxy",nombre:"El combate",largo:"Long Ring, el combate",arco:"lr",tema:"barco",mejoras:36,cielo:["#5fa8dc","#ffe0c0","#8fc89a"],
+  silueta:[[0,26,40,4],[6,18,18,8],[14,4,2,14],[10,6,10,7],[8,15,14,3],[28,18,10,8],[32,12,3,6]],
+  trae:"Un barco lleno de trampas, balas de cañón que se paran en el aire, espejos que devuelven el rayo y un peinado que da fuerza",
+  dificil:"Los rayos te dejan lento más tiempo, los falsos zorros barajan más deprisa y el hombre del hielo avisa menos",
+  ruta:"El rayo no duele: lo que duele es lo que viene después. Si tienes un espejo detrás, sáltalo. Y vuelve a saltar.",
+  hoja:[160.5,18,"Teo dice que el señor alto duerme de pie porque no cabe en la cama. Me ha parecido una buena respuesta. Hacía mucho frío. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -504,7 +510,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.12";
+const VERSION="2.13";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
