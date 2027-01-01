@@ -299,6 +299,7 @@ function crea(txt){const pon=(k,c)=>{if(!txt.exists(k))txt.addCanvas(k,c)},hoja=
   uno("onda",20,18,x=>{ovalo(x,"#d0a06c",9,12,8,4);r(x,"#fff0d0",7,3,3,8);r(x,"#fff0d0",12,6,2,6);r(x,"#fff0d0",3,7,2,5)});
   for(const[k,c,n]of[["chispa","#fff0b0",3],["polvo","#d9c7a0",3],["gota","#9fdcf2",2],["melena","#9c5636",3],["llama","#ff9a2e",4],["llama2","#ffd25a",3],["hierro","#8a93ad",4],["hoja","#6fbf52",3],["astilla","#b9824c",3]])uno(k,n,n,x=>r(x,c,0,0,n,n),0);
   uno("golpe",28,28,x=>{for(let i=0;i<8;i++){const a=i*Math.PI/4,l=i%2?8:12;linea(x,i%2?"#ffc94d":"#fff",14+Math.cos(a)*4,14+Math.sin(a)*4,14+Math.cos(a)*l,14+Math.sin(a)*l,2)}},0);
+  uno("raja",32,12,x=>{r(x,"rgba(30,20,30,.35)",0,0,32,5);for(const[a,b,c,d]of[[2,0,8,5],[8,5,13,1],[13,1,18,7],[18,7,24,2],[24,2,30,6],[8,5,6,10],[18,7,17,11],[24,2,27,0]])linea(x,"#1b1426",a,b,c,d,2);for(const[a,b]of[[5,2],[15,5],[22,7],[28,3]])r(x,"#fff0b0",a,b,1,1)},0);
   for(const n of[1,2,3])uno("reliq"+n,22,22,MEJORADAS["reliq"+n]);
   uno("aviso",8,16,x=>{r(x,"#ffd25a",2,1,4,9);r(x,"#ffd25a",2,12,4,3)});uno("marca",26,8,x=>{r(x,"#ff5a3c",1,3,24,2);r(x,"#ff5a3c",3,1,3,6);r(x,"#ff5a3c",20,1,3,6)},0);
   uno("agua",32,40,x=>{r(x,"#2b78ad",0,0,32,40);r(x,"#cfeefa",0,0,12,2);r(x,"#cfeefa",16,1,14,2);r(x,"#5fb4dc",0,2,32,2);r(x,"#5fb4dc",6,10,9,1);r(x,"#5fb4dc",20,17,8,1);r(x,"#246798",2,24,10,1);r(x,"#246798",17,31,10,1)},0);
