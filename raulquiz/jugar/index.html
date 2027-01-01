@@ -171,7 +171,7 @@ const SAGAS=[
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
   ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
   ["Jaya",["jaya_mocktown","jaya_forest"]],
-  ["Skypiea",["skypiea_stream","skypiea_angel","skypiea_balls","skypiea_altar"]]];
+  ["Skypiea",["skypiea_stream","skypiea_angel","skypiea_balls","skypiea_altar","skypiea_ordeals"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -364,6 +364,12 @@ MAPA({id:"skypiea_altar",nombre:"El altar y la noche",largo:"Skypiea, el altar y
   dificil:"El barco aguanta menos, las brasas prenden antes y Shura baja dos veces seguidas. Los lobos saltan dos veces",
   ruta:"Con el barco, primero los fuegos y luego él. Cuando el Caballero lo tire a la cubierta, entonces sí.",
   hoja:[176.5,18,"Teo ha encontrado media casa en un cuento: una cocina sin dormitorio. Dice que la otra media se fue volando y que alguien estará durmiendo allí sin desayunar. Le he dicho que eso no puede pasar. Hemos dejado pan en la ventana. Mila."]});
+MAPA({id:"skypiea_ordeals",nombre:"Los que queden en pie",largo:"Skypiea, los que queden en pie",arco:"sk",tema:"bosque",mejoras:31,cielo:["#6fa8b8","#d8e8c8","#2f5f4a"],
+  silueta:[[0,30,48,2],[3,10,6,20],[11,4,8,26],[22,14,5,16],[30,6,9,24],[42,12,5,18],[0,6,14,6],[24,3,20,6]],
+  trae:"Dos turnos y dos guardianes: Chopper en el pantano y Zoro en las ruinas de arriba. Se cruza un barranco andando por el lomo de una serpiente",
+  dificil:"El barro dura más, el hierro engaña con el ritmo y el perro vuelve dos veces",
+  ruta:"Uno se hunde en su propio barro. Al otro no se le rompe el muro de cerca: para su látigo tres veces y corta desde donde estés.",
+  hoja:[228,18,"Hoy en el bosque todos juegan a lo mismo y nadie se ríe. Teo ha contado a los que iban y a los que volvían y no le salen las cuentas. Un señor con gafas le ha dicho a su perro que se sentara. El perro se ha sentado. Es lo único bonito que hemos visto. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -473,7 +479,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.07";
+const VERSION="2.08";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
