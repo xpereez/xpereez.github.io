@@ -524,7 +524,7 @@ function partesDiario(){const l=MAPAS.map(m=>[m,mapaDiario(m.id)]).filter(x=>x[1
   return[h("h2",{cl:"grupo",textContent:"Tu aventura"}),h("div",{cl:"tabla"},...l.map(([m,r])=>{const c=masde(r.d,1)[0];return h("details",null,h("summary",{textContent:m.nombre+", "+minutos(r.t)}),h("p",{textContent:r.fin+" de "+r.n+(r.n===1?" partida terminada":" partidas terminadas")+" y "+r.der+(r.der===1?" derrota.":" derrotas.")+(c?" Lo que más vida te quita: "+c[0]+".":"")}))})),
     h("p",{textContent:"Solo está en este móvil. Si me lo pegas en la web, sabré qué mapas se atragantan."}),h("button",{textContent:"Copiar el diario",on:()=>{av.textContent=copia(textoDiario())?"Copiado.":"No se ha podido copiar en este móvil."}}),av]}
 //</diario>
-const VERSION="2.18";
+const VERSION="2.19";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
@@ -967,7 +967,7 @@ function intro(k,f,atras){const m=E.m[k];pinta(atras||inicio,cab(),h("div",{cl:"
 function antes(k,f){if(E.c["ex_"+k])return f();E.c["ex_"+k]=1;intro(k,f)}
 const TEMARIO=[["Lo básico",["guardada","berries","aventura","spoilers","favoritas","coleccion","progresion","reportar"]],["Jugar",["todo","reto","clasico","quien","retop","verdad","ordena","experto","casos","adivinanzas","vidas","supervivencia","duelo","repaso"]],["Explorar",["ruta","biblio"]]];
 function centro(){pinta(inicio,cab(),h("h1",{cl:"texto",textContent:"Ayuda"}),...TEMARIO.flatMap(([t,ks])=>[h("h2",{cl:"grupo",textContent:t}),h("div",{cl:"lista"},...ks.map(k=>h("details",null,h("summary",{textContent:AYUDA[k][0]}),h("p",{textContent:AYUDA[k][1]}))))]),h("button",{cl:"sep",textContent:"Ver el tutorial otra vez",on:()=>tutorial(0)}))}
-const PASOS=[["jugar","Así funciona","Contesta preguntas de One Piece y sube de nivel. Para ir directo, toca Partida rápida en Inicio. En Jugar eliges a qué, y en Explorar tienes el mapa y la biblioteca. Si dudas de las reglas, toca el botón ? de cada partida."],
+const PASOS=[["jugar","Así funciona","Aquí hay dos cosas. Grand Line Adventure es un juego de acción: eliges personaje, recorres mapas y derrotas jefes. El quiz son preguntas de One Piece: las rápidas están en Inicio y el resto en Jugar. Si algo no se entiende, toca el botón ? de arriba."],
 ["moneda","Nivel y berries","Juegues a lo que juegues, sumas experiencia para el mismo nivel. Con cada acierto ganas también berries, que sirven para comprar cartas y colores."],
 ["ojo","Sin spoilers y sin perder nada","Dinos hasta qué capítulo has leído y no saldrá nada posterior. Tu partida se guarda sola y puedes continuarla desde Inicio. En Mi pirata verás tu colección, tus logros y tus berries."]];
 function tutorial(i){const x=PASOS[i],ult=i===PASOS.length-1,sale=()=>{E.tuto=1;guarda();portada()};pinta(i?()=>tutorial(i-1):sale,h("div",{cl:"arriba"},h("span",{style:"margin:0",textContent:"Paso "+(i+1)+" de "+PASOS.length}),ult?null:h("button",{style:"margin-left:auto",textContent:"Saltar",on:sale})),

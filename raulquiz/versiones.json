@@ -1,5 +1,10 @@
 [
  {
+  "version": "2.19",
+  "archivo": "raulquiz-120.apk",
+  "novedades": "La bienvenida explica la aventura y el quiz. La primera partida enseña los mandos sin taparlos con desafíos."
+ },
+ {
   "version": "2.18",
   "archivo": "raulquiz-119.apk",
   "novedades": "Alvida y Arlong, peleas más cortas. Si haces que Alvida se estrelle, tienes más tiempo para pegarle."
