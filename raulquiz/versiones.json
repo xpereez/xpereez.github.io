@@ -1,5 +1,10 @@
 [
  {
+  "version": "2.20",
+  "archivo": "raulquiz-121.apk",
+  "novedades": "los mapas abren mucho antes, duelos de Alubarna ajustados y dos sitios injustos corregidos"
+ },
+ {
   "version": "2.19",
   "archivo": "raulquiz-120.apk",
   "novedades": "La bienvenida explica la aventura y el quiz. La primera partida enseña los mandos sin taparlos con desafíos."
