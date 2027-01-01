@@ -170,7 +170,7 @@ const SAGAS=[
   ["Little Garden",["little_garden_jungle","little_garden_wax"]],
   ["Drum",["drum_snow","drum_peak","drum_castle"]],
   ["Alabasta",["alabasta_nanohana","alabasta_yuba","alabasta_rainbase","alabasta_sandora","alabasta_alubarna","alabasta_palace"]],
-  ["Jaya",["jaya_mocktown"]]];
+  ["Jaya",["jaya_mocktown","jaya_forest"]]];
 const FMAPA={},MAPA=m=>{FMAPA[m.id]=m};
 MAPA({id:"dawn_coast",nombre:"Isla del Amanecer",arco:"rd",silueta:"isla",tema:"isla",mejoras:2,
   trae:"El bosque, la colina y el Señor de la Costa",
@@ -333,6 +333,12 @@ MAPA({id:"jaya_mocktown",nombre:"Mock Town",largo:"Jaya, Mock Town",arco:"ja",te
   dificil:"En la taberna hay menos respiro entre botella y botella, y las manzanas malas avisan la mitad",
   ruta:"En la calle, lo que quieras. En la taberna, ni un golpe: salta, apártate y aguanta.",
   hoja:[243.500,18,"En este pueblo nadie te pregunta el nombre, y a mí me viene bien. Teo ha visto caer un barco del cielo. Se lo ha contado a un señor en la taberna y el señor se ha reído tanto que se ha caído de la silla. Teo no se ha enfadado. Ha dicho: «Él no lo ha visto». Mila."]});
+MAPA({id:"jaya_forest",nombre:"El bosque del Ave del Sur",largo:"Jaya, el bosque y Bellamy",arco:"ja",tema:"bosque",mejoras:26,cielo:["#1b2450","#5a4a86","#22352f"],
+  silueta:[[0,26,40,2],[3,13,7,13],[1,9,11,6],[14,10,6,16],[12,5,10,8],[24,13,6,13],[22,8,10,7],[33,11,5,15],[31,6,9,7]],
+  trae:"Un bosque de noche en el que te pierdes a propósito, un pájaro que siempre mira al sur, insectos del tamaño de un perro y Bellamy rebotando por media calle",
+  dificil:"El pájaro se distrae más, los enjambres corren más y Bellamy corrige en el aire. El puñetazo deja la mitad de margen",
+  ruta:"Cuando no sepas por dónde, mira al pájaro. Y con Bellamy, paciencia: solo hace falta uno.",
+  hoja:[109.500,18,"Nos hemos perdido en el bosque. Teo no estaba preocupado. Ha dicho que perderse es ir a sitios sin pedir permiso. Luego un pájaro muy feo nos ha mirado, se ha dado la vuelta, y detrás de él estaba el mar. Mila."]});
 // MAPAS va en el orden de SAGAS; IX da el puesto de un id. Un id sin ficha se salta
 const MAPAS=SAGAS.flatMap(s=>s[1]).map(k=>FMAPA[k]).filter(Boolean),IX={};MAPAS.forEach((m,i)=>{IX[m.id]=i;m.clave="_"+m.id});
 // El mapa que abre otro: el anterior, saltando los que van aparte (aparte:1). Esos son opcionales y no cierran el paso
@@ -411,7 +417,7 @@ function rota(){const c=copiaDe(),o=c&&entera(c.t),d=c?Date.now()-c.f:0;if(!c||d
 const DIA=24*HORA,tocaCopia=()=>miNivel()>=5&&(E.cop>Date.now()+DIA||Date.now()-E.cop>14*DIA),hechaCopia=()=>{E.cop=Date.now();guarda()},fecha_=f=>new Date(f).toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 const avisoCopia=()=>tocaCopia()?h("p",{cl:"recuerda"},h("span",{textContent:E.cop?"Tu última copia es del "+fecha_(E.cop)+".":"No tienes copia de tu partida fuera del móvil."}),h("button",{cl:"mini",textContent:"Hacer copia",on:()=>copias()}),h("button",{cl:"mini",textContent:"Ahora no",on:()=>{E.cop=Date.now()-7*DIA;guarda();portada()}})):null;
 //</guardado>
-const VERSION="1.97";
+const VERSION="1.98";
 const M=1000000,num=n=>n.toLocaleString("es-ES");
 // Tu aventura pirata: un solo nivel para toda la app. El rango es el nombre del nivel. Rangos: [nivel, nombre]
 const RANGOS=[[1,"Desconocido"],[3,"Pirata novato"],[5,"Pirata con cartel"],[7,"Pirata famoso"],[10,"Amenaza para la Marina"],[14,"Enemigo del Gobierno Mundial"],[18,"Leyenda de los mares"]];
